@@ -1,0 +1,7 @@
+minh_router.home:
+  path: '/home'
+  defaults:
+    _title: 'Home'
+    _controller: '\Drupal\minh_router\Controller\MinhRouterController::home'
+  requirements:
+    _permission: 'access content'

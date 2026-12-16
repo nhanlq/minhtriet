@@ -1,0 +1,5 @@
+name: 'Minh Triet Theme'
+type: module
+description: 'Theme for project'
+package: Custom
+core_version_requirement: ^10 || ^11
