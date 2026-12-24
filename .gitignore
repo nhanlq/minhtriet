@@ -1,0 +1,18 @@
+vendor
+web/core
+web/modules/contrib
+web/themes/contrib
+web/profiles/contrib
+web/sites/default/files
+web/sites/default/private
+web/sites/default/settings.local.php
+web/sites/default/settings.ddev.php
+web/sites/default/settings.prod.php
+# Ignore the following files and directories in the root of the project
+/.idea
+/.vscode
+/.DS_Store
+/.env
+/.env.local
+recipes
+

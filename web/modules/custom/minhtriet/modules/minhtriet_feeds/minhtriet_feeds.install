@@ -1,0 +1,52 @@
+<?php
+
+/**
+ * @file
+ * Tạo kiểu nhập sản phẩm cho Feeds.
+ */
+
+use Drupal\minhtriet\ProductImporter;
+
+/**
+ * Implements hook_install().
+ */
+function minhtriet_feeds_install($is_syncing) {
+  $storage = \Drupal::entityTypeManager()->getStorage('feeds_feed_type');
+  if ($is_syncing || $storage->load('nhap_san_pham')) {
+    return;
+  }
+  $sources = [];
+  foreach (array_keys(ProductImporter::COLUMNS) as $k) {
+    $sources[$k] = ['value' => $k, 'label' => $k, 'machine_name' => $k, 'type' => 'csv'];
+  }
+  $storage->create([
+    'id' => 'nhap_san_pham',
+    'label' => 'Nhập sản phẩm (CSV)',
+    'description' => 'Thêm sản phẩm mới, cập nhật sản phẩm trùng mã.',
+    'help' => 'Dùng file mẫu tải ở trang Nhập / Xuất sản phẩm. Các cột ngoài mã và tên được tự điền theo tên cột.',
+    'import_period' => -1,
+    'fetcher' => 'upload',
+    'fetcher_configuration' => ['allowed_extensions' => 'csv txt', 'directory' => 'public://feeds'],
+    'parser' => 'csv',
+    'parser_configuration' => ['delimiter' => ',', 'no_headers' => FALSE, 'line_limit' => 50],
+    'processor' => 'entity:node',
+    'processor_configuration' => [
+      'values' => ['type' => 'san_pham'],
+      'langcode' => \Drupal::languageManager()->getDefaultLanguage()->getId(),
+      'insert_new' => 1,
+      'update_existing' => 2,
+      'update_non_existent' => '_keep',
+      'skip_hash_check' => FALSE,
+      'authorize' => TRUE,
+      'revision' => TRUE,
+      'expire' => -1,
+      'owner_feed_author' => TRUE,
+      'owner_id' => 0,
+    ],
+    'custom_sources' => $sources,
+    'mappings' => [
+      ['target' => 'field_sp_ma', 'map' => ['value' => 'ma_san_pham'], 'unique' => ['value' => TRUE], 'settings' => ['language' => NULL]],
+      ['target' => 'title', 'map' => ['value' => 'ten'], 'settings' => ['language' => NULL]],
+    ],
+  ])->save();
+}

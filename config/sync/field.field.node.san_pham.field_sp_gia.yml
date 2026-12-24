@@ -1,0 +1,23 @@
+uuid: 7016f97f-8cbc-4c11-b631-3ddea0703b74
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sp_gia
+    - node.type.san_pham
+id: node.san_pham.field_sp_gia
+field_name: field_sp_gia
+entity_type: node
+bundle: san_pham
+label: 'Giá bán (đ)'
+description: 'Bỏ trống để hiện "Liên hệ".'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

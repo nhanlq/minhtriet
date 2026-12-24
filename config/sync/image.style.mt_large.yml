@@ -1,0 +1,15 @@
+uuid: 948be51c-83d3-4322-9142-72d493ea1f60
+langcode: en
+status: true
+dependencies: {  }
+name: mt_large
+label: 'Minh Triết: ảnh lớn'
+effects:
+  dc729405-4799-42cf-86e9-df36399a5a87:
+    uuid: dc729405-4799-42cf-86e9-df36399a5a87
+    id: image_scale
+    weight: 1
+    data:
+      width: 1200
+      height: 1200
+      upscale: false

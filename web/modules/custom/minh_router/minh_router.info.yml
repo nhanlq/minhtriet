@@ -1,5 +1,0 @@
-name: 'Minh Triet Router'
-type: module
-description: 'Custom route for project'
-package: Custom
-core_version_requirement: ^10 || ^11

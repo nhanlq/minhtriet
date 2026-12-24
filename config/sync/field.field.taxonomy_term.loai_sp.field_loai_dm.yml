@@ -1,0 +1,25 @@
+uuid: 941f1b65-ae8d-46a5-aa52-08a3432f7268
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_loai_dm
+    - taxonomy.vocabulary.danh_muc_sp
+    - taxonomy.vocabulary.loai_sp
+id: taxonomy_term.loai_sp.field_loai_dm
+field_name: field_loai_dm
+entity_type: taxonomy_term
+bundle: loai_sp
+label: 'Thuộc danh mục'
+description: 'Loại này hiện trong menu xổ xuống của danh mục.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      danh_muc_sp: danh_muc_sp
+    auto_create: false
+field_type: entity_reference

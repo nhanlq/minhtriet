@@ -1,0 +1,495 @@
+uuid: 1c17a3ba-c67d-42b0-acc5-470c57eac3dc
+langcode: en
+status: true
+dependencies:
+  module:
+    - minhtriet
+    - user
+id: mt_don_hang
+label: 'Minh Triết: Đơn hàng'
+module: views
+description: 'Trang quản lý trong Minh Triet Dashboard.'
+tag: minhtriet
+base_table: minhtriet_order
+base_field: oid
+display:
+  default:
+    id: default
+    display_title: Default
+    display_plugin: default
+    position: 0
+    display_options:
+      title: 'Đơn hàng'
+      fields:
+        bulk:
+          id: bulk
+          table: minhtriet_order
+          field: bulk
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: minhtriet_bulk
+          label: ''
+          exclude: false
+        code:
+          id: code
+          table: minhtriet_order
+          field: code
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: minhtriet_cell
+          label: 'Mã đơn'
+          exclude: false
+        created:
+          id: created
+          table: minhtriet_order
+          field: created
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: minhtriet_cell
+          label: 'Thời gian'
+          exclude: false
+        name:
+          id: name
+          table: minhtriet_order
+          field: name
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: minhtriet_cell
+          label: 'Khách hàng'
+          exclude: false
+        phone:
+          id: phone
+          table: minhtriet_order
+          field: phone
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: minhtriet_cell
+          label: 'Điện thoại'
+          exclude: false
+        address:
+          id: address
+          table: minhtriet_order
+          field: address
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: minhtriet_cell
+          label: 'Địa chỉ'
+          exclude: false
+        items:
+          id: items
+          table: minhtriet_order
+          field: items
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: minhtriet_cell
+          label: 'Sản phẩm'
+          exclude: false
+        total:
+          id: total
+          table: minhtriet_order
+          field: total
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: minhtriet_cell
+          label: 'Tổng tiền'
+          exclude: false
+        status:
+          id: status
+          table: minhtriet_order
+          field: status
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: minhtriet_cell
+          label: 'Trạng thái'
+          exclude: false
+      pager:
+        type: full
+        options:
+          offset: 0
+          items_per_page: 50
+          total_pages: null
+          id: 0
+          tags:
+            next: 'Sau ›'
+            previous: '‹ Trước'
+            first: '« Đầu'
+            last: 'Cuối »'
+          expose:
+            items_per_page: true
+            items_per_page_label: 'Số dòng mỗi trang'
+            items_per_page_options: '20, 50, 100, 200'
+            items_per_page_options_all: false
+            items_per_page_options_all_label: '- Tất cả -'
+            offset: false
+            offset_label: Offset
+          quantity: 9
+      exposed_form:
+        type: basic
+        options:
+          submit_button: Lọc
+          reset_button: true
+          reset_button_label: 'Xoá lọc'
+          exposed_sorts_label: 'Sắp xếp'
+          expose_sort_order: true
+          sort_asc_label: 'Tăng dần'
+          sort_desc_label: 'Giảm dần'
+      access:
+        type: perm
+        options:
+          perm: 'manage minhtriet orders'
+      cache:
+        type: none
+        options: {  }
+      empty:
+        area_text_custom:
+          id: area_text_custom
+          table: views
+          field: area_text_custom
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text_custom
+          empty: true
+          content: 'Không có kết quả phù hợp.'
+          tokenize: false
+      sorts:
+        oid:
+          id: oid
+          table: minhtriet_order
+          field: oid
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: standard
+          order: DESC
+      arguments: {  }
+      filters:
+        tim:
+          id: tim
+          table: views
+          field: combine
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: combine
+          operator: allwords
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            operator_id: tim_op
+            label: 'Tìm kiếm'
+            description: ''
+            use_operator: false
+            operator: tim_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: tim
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            placeholder: 'Mã đơn, tên, số điện thoại, sản phẩm...'
+          is_grouped: false
+          fields:
+            code: code
+            name: name
+            phone: phone
+            address: address
+            items: items
+        trang_thai:
+          id: trang_thai
+          table: minhtriet_order
+          field: status
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: in_operator
+          operator: in
+          value: {  }
+          group: 1
+          exposed: true
+          expose:
+            operator_id: trang_thai_op
+            label: 'Trạng thái'
+            description: ''
+            use_operator: false
+            operator: trang_thai_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: trang_thai
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            reduce: false
+          is_grouped: false
+        cach_nhan:
+          id: cach_nhan
+          table: minhtriet_order
+          field: receive
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: in_operator
+          operator: in
+          value: {  }
+          group: 1
+          exposed: true
+          expose:
+            operator_id: cach_nhan_op
+            label: 'Cách nhận'
+            description: ''
+            use_operator: false
+            operator: cach_nhan_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: cach_nhan
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            reduce: false
+          is_grouped: false
+        tu_ngay:
+          id: tu_ngay
+          table: minhtriet_order
+          field: created_from
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: minhtriet_day
+          operator: '='
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            operator_id: tu_ngay_op
+            label: 'Từ ngày'
+            description: ''
+            use_operator: false
+            operator: tu_ngay_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: tu_ngay
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+          is_grouped: false
+        den_ngay:
+          id: den_ngay
+          table: minhtriet_order
+          field: created_to
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: minhtriet_day
+          operator: '='
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            operator_id: den_ngay_op
+            label: 'Đến ngày'
+            description: ''
+            use_operator: false
+            operator: den_ngay_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: den_ngay
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+          is_grouped: false
+        tien:
+          id: tien
+          table: minhtriet_order
+          field: total
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: numeric
+          operator: between
+          value:
+            min: ''
+            max: ''
+            value: ''
+          group: 1
+          exposed: true
+          expose:
+            operator_id: tien_op
+            label: 'Tổng tiền'
+            description: ''
+            use_operator: false
+            operator: tien_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: tien
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            min_placeholder: Từ
+            max_placeholder: Đến
+            placeholder: ''
+          is_grouped: false
+      filter_groups:
+        operator: AND
+        groups:
+          1: AND
+      style:
+        type: table
+        options:
+          grouping: {  }
+          row_class: ''
+          default_row_class: true
+          columns:
+            bulk: bulk
+            code: code
+            created: created
+            name: name
+            phone: phone
+            address: address
+            items: items
+            total: total
+            status: status
+          default: '-1'
+          info:
+            bulk:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            code:
+              sortable: true
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            created:
+              sortable: true
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            name:
+              sortable: true
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            phone:
+              sortable: true
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            address:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            items:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            total:
+              sortable: true
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            status:
+              sortable: true
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+          override: true
+          sticky: true
+          summary: ''
+          empty_table: true
+          caption: ''
+          description: ''
+      row:
+        type: fields
+      query:
+        type: views_query
+        options: {  }
+      relationships: {  }
+      header:
+        minhtriet_actions:
+          id: minhtriet_actions
+          table: views
+          field: minhtriet_actions
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: minhtriet_actions
+          empty: true
+        result:
+          id: result
+          table: views
+          field: result
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: result
+          empty: false
+          content: 'Có @total kết quả, đang xem @start - @end.'
+      footer: {  }
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - url
+        - url.query_args
+        - user.permissions
+      tags: {  }
+  page_1:
+    id: page_1
+    display_title: 'Đơn hàng'
+    display_plugin: page
+    position: 1
+    display_options:
+      display_extenders: {  }
+      path: admin/minhtriet/don-hang
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - url
+        - url.query_args
+        - user.permissions
+      tags: {  }

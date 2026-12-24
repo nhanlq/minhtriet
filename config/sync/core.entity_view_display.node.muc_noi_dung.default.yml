@@ -1,0 +1,67 @@
+uuid: 174b3784-9ab0-415f-b02e-bad25448c26c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.muc_noi_dung.field_mnd_ma
+    - field.field.node.muc_noi_dung.field_mnd_nhom
+    - field.field.node.muc_noi_dung.field_mnd_noi_dung
+    - field.field.node.muc_noi_dung.field_mnd_thu_tu
+    - field.field.node.muc_noi_dung.field_mnd_tieu_de
+    - node.type.muc_noi_dung
+  module:
+    - options
+    - text
+    - user
+id: node.muc_noi_dung.default
+targetEntityType: node
+bundle: muc_noi_dung
+mode: default
+content:
+  field_mnd_ma:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 17
+    region: content
+  field_mnd_nhom:
+    type: list_default
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 15
+    region: content
+  field_mnd_noi_dung:
+    type: text_default
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 18
+    region: content
+  field_mnd_thu_tu:
+    type: number_integer
+    label: inline
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 19
+    region: content
+  field_mnd_tieu_de:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 16
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

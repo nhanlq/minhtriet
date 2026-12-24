@@ -1,0 +1,23 @@
+uuid: 641d6db4-e7bc-4edb-b003-3e78ddbd57c9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sp_danh_gia
+    - node.type.san_pham
+id: node.san_pham.field_sp_danh_gia
+field_name: field_sp_danh_gia
+entity_type: node
+bundle: san_pham
+label: 'Số đánh giá'
+description: 'Bỏ trống sẽ không hiện sao.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

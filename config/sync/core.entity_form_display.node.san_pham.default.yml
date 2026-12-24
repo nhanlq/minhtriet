@@ -1,0 +1,196 @@
+uuid: f37ff6f4-0124-44c9-9d32-2a233f466906
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.san_pham.field_sp_anh
+    - field.field.node.san_pham.field_sp_ban_chay
+    - field.field.node.san_pham.field_sp_danh_gia
+    - field.field.node.san_pham.field_sp_danh_muc
+    - field.field.node.san_pham.field_sp_diem
+    - field.field.node.san_pham.field_sp_gia
+    - field.field.node.san_pham.field_sp_gia_cu
+    - field.field.node.san_pham.field_sp_gia_si
+    - field.field.node.san_pham.field_sp_giam
+    - field.field.node.san_pham.field_sp_loai
+    - field.field.node.san_pham.field_sp_ma
+    - field.field.node.san_pham.field_sp_mo_ta
+    - field.field.node.san_pham.field_sp_size
+    - field.field.node.san_pham.field_sp_thong_so
+    - field.field.node.san_pham.field_sp_thuong_hieu
+    - field.field.node.san_pham.field_sp_xuat_xu
+    - image.style.thumbnail
+    - node.type.san_pham
+  module:
+    - image
+    - minhtriet
+    - path
+    - text
+id: node.san_pham.default
+targetEntityType: node
+bundle: san_pham
+mode: default
+content:
+  created:
+    type: datetime_timestamp
+    weight: 11
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_sp_anh:
+    type: image_image
+    weight: 1
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_sp_ban_chay:
+    type: boolean_checkbox
+    weight: 15
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_sp_danh_gia:
+    type: number
+    weight: 14
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_sp_danh_muc:
+    type: options_select
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_sp_diem:
+    type: string_textfield
+    weight: 12
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_sp_gia:
+    type: number
+    weight: 6
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_sp_gia_cu:
+    type: number
+    weight: 7
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_sp_gia_si:
+    type: minhtriet_gia_si
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_sp_giam:
+    type: number
+    weight: 8
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_sp_loai:
+    type: entity_reference_autocomplete_tags
+    weight: 3
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_sp_ma:
+    type: string_textfield
+    weight: -4
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_sp_mo_ta:
+    type: text_textarea
+    weight: 11
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_sp_size:
+    type: string_textfield
+    weight: 9
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_sp_thong_so:
+    type: string_textfield
+    weight: 13
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_sp_thuong_hieu:
+    type: entity_reference_autocomplete
+    weight: 4
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_sp_xuat_xu:
+    type: string_textfield
+    weight: 5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 31
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 121
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  uid:
+    type: entity_reference_autocomplete
+    weight: 5
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  promote: true
+  sticky: true

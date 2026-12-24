@@ -1,0 +1,11 @@
+uuid: 7b6ed529-3805-45be-8918-2f6a2a76a7dc
+langcode: en
+status: true
+dependencies: {  }
+name: 'Sản phẩm'
+type: san_pham
+description: 'Sản phẩm bán tại cửa hàng.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

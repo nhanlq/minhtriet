@@ -1,0 +1,54 @@
+minhtriet.dashboard:
+  title: 'Minh Triet Dashboard'
+  description: 'Quản lý sản phẩm, đơn hàng, danh mục, nhập xuất.'
+  route_name: minhtriet.dashboard
+  parent: system.admin
+  weight: -30
+minhtriet.menu_products:
+  title: 'Sản phẩm'
+  description: 'Tìm, lọc và sửa sản phẩm.'
+  route_name: view.mt_san_pham.page_1
+  parent: minhtriet.dashboard
+  weight: 0
+minhtriet.menu_orders:
+  title: 'Đơn hàng'
+  description: 'Tìm, lọc và xử lý đơn hàng.'
+  route_name: view.mt_don_hang.page_1
+  parent: minhtriet.dashboard
+  weight: 1
+minhtriet.menu_terms:
+  title: 'Danh mục'
+  description: 'Danh mục sản phẩm.'
+  route_name: view.mt_danh_muc.page_1
+  parent: minhtriet.dashboard
+  weight: 2
+minhtriet.menu_types:
+  title: 'Loại sản phẩm'
+  description: 'Nhóm trong menu xổ xuống và bộ lọc.'
+  route_name: view.mt_danh_muc.page_2
+  parent: minhtriet.dashboard
+  weight: 3
+minhtriet.menu_brands:
+  title: 'Thương hiệu'
+  description: 'Thương hiệu sản phẩm.'
+  route_name: view.mt_danh_muc.page_3
+  parent: minhtriet.dashboard
+  weight: 4
+minhtriet.menu_import:
+  title: 'Nhập / Xuất sản phẩm'
+  description: 'Thêm, sửa hàng loạt bằng file CSV.'
+  route_name: minhtriet.import
+  parent: minhtriet.dashboard
+  weight: 5
+minhtriet.menu_messages:
+  title: 'Liên hệ, báo giá sỉ'
+  description: 'Tin gửi từ form Liên hệ và form Nhận báo giá sỉ.'
+  route_name: view.mt_loi_nhan.page_1
+  parent: minhtriet.dashboard
+  weight: 6
+minhtriet.menu_settings:
+  title: 'Thông tin cửa hàng'
+  description: 'Điện thoại, Zalo, địa chỉ, email nhận đơn.'
+  route_name: minhtriet.settings
+  parent: minhtriet.dashboard
+  weight: 7

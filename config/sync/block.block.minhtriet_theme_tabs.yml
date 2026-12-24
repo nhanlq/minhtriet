@@ -1,0 +1,22 @@
+uuid: df81ce71-9313-428f-b86e-d9d4e987a427
+langcode: en
+status: true
+dependencies:
+  theme:
+    - minhtriet_theme
+_core:
+  default_config_hash: UXE-XNb3mYs3OxT7hEnWluFIUtTz-5L9nuhzvU7iMMM
+id: minhtriet_theme_tabs
+theme: minhtriet_theme
+region: content
+weight: -5
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: tabs
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility: {  }

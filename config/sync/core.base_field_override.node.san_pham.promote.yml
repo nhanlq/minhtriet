@@ -1,0 +1,22 @@
+uuid: 2d1e9304-0bf3-4780-9466-6e6912f5a723
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.san_pham
+id: node.san_pham.promote
+field_name: promote
+entity_type: node
+bundle: san_pham
+label: 'Promoted to front page'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

@@ -1,0 +1,21 @@
+uuid: f7500c50-5b75-4973-8fe0-9f49be28630e
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_sp_size
+field_name: field_sp_size
+entity_type: node
+type: string
+settings:
+  max_length: 120
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

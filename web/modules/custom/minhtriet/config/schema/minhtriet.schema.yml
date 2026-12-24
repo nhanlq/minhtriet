@@ -1,0 +1,20 @@
+field.value.minhtriet_gia_si:
+  type: mapping
+  label: 'Giá sỉ mặc định'
+  mapping:
+    qty: { type: integer, label: 'Mua từ' }
+    price: { type: integer, label: 'Giá sỉ' }
+    size: { type: string, label: 'Size' }
+
+minhtriet.settings:
+  type: config_object
+  label: 'Thông tin cửa hàng'
+  mapping:
+    phone: { type: string, label: 'Điện thoại' }
+    zalo: { type: string, label: 'Zalo' }
+    email: { type: string, label: 'Email' }
+    address: { type: string, label: 'Địa chỉ' }
+    hours: { type: string, label: 'Giờ mở cửa' }
+    facebook: { type: string, label: 'Facebook' }
+    youtube: { type: string, label: 'YouTube' }
+    notify_email: { type: string, label: 'Email nhận thông báo đơn' }

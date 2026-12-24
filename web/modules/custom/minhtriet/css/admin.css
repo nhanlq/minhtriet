@@ -1,0 +1,20 @@
+.mt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 0 0 24px; }
+.mt-links { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.mt-card, .mt-link { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border: 1px solid #cfd9d5; border-radius: 10px; background: #fff; color: #16211d; text-decoration: none; }
+.mt-card:hover, .mt-link:hover, .mt-card:focus, .mt-link:focus { border-color: #0b6e42; color: #16211d; text-decoration: none; }
+.mt-card .mt-t { color: #4a5752; font-size: 14px; } .mt-card .mt-b { font-size: 27px; font-weight: 700; color: #0b6e42; line-height: 1.2; }
+.mt-link .mt-t { font-weight: 700; color: #0b6e42; } .mt-link .mt-b { font-size: 14px; color: #4a5752; }
+.mt-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; } .mt-buttons .button { margin: 0; }
+.mt-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.mt-tabs a { padding: 7px 14px; border: 1px solid #cfd9d5; border-radius: 18px; background: #fff; color: #16211d; text-decoration: none; font-size: 14px; } .mt-tabs a:hover { border-color: #0b6e42; } .mt-tabs a.is-active { background: #0b6e42; border-color: #0b6e42; color: #fff; }
+.mt-bulk { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-bottom: 12px; } .mt-bulk > * { margin: 0; }
+.mt-status { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 13px; white-space: nowrap; background: #e6ebe9; color: #16211d; }
+.mt-status--moi { background: #fde9a8; color: #4a3600; } .mt-status--xac_nhan { background: #d5e6fb; color: #0b3f80; } .mt-status--dang_giao { background: #e4dcfa; color: #45208c; } .mt-status--xong { background: #d2ebd6; color: #04583c; } .mt-status--huy { background: #f7d6d6; color: #8a1010; }
+.mt-sum { font-size: 16px; }
+.view-mt-san-pham td img { max-width: 56px; height: auto; } .view-mt-don-hang td, .view-mt-loi-nhan td { vertical-align: top; }
+.views-exposed-form input[type="text"], .views-exposed-form input[type="number"] { width: auto; max-width: 100%; }
+.view-mt-san-pham table td, .view-mt-san-pham table th, .view-mt-don-hang table td, .view-mt-don-hang table th { padding-left: 8px; padding-right: 8px; }
+.view-mt-san-pham .views-field-field-sp-ma, .view-mt-san-pham .views-field-field-sp-gia, .view-mt-san-pham .views-field-field-sp-gia-si, .view-mt-don-hang .views-field-code, .view-mt-don-hang .views-field-total { white-space: nowrap; }
+.view-mt-danh-muc td img { max-width: 64px; height: auto; }
+.view-mt-san-pham table td, .view-mt-don-hang table td { font-size: 14px; }
+.view-mt-san-pham table td, .view-mt-san-pham table th { padding-left: 6px; padding-right: 6px; }

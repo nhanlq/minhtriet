@@ -1,0 +1,21 @@
+uuid: 631fb0a7-e824-4e9b-9e7a-01d561bcdd1e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_mnd_nhom
+    - node.type.muc_noi_dung
+  module:
+    - options
+id: node.muc_noi_dung.field_mnd_nhom
+field_name: field_mnd_nhom
+entity_type: node
+bundle: muc_noi_dung
+label: Nhóm
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

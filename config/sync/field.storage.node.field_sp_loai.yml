@@ -1,0 +1,20 @@
+uuid: d40df076-33fa-4c1f-8a74-73a2c9c2f5a4
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+id: node.field_sp_loai
+field_name: field_sp_loai
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

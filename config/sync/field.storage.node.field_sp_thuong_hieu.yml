@@ -1,0 +1,20 @@
+uuid: 5af1c59d-95a4-4113-8ef3-b4bb9a348e58
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+id: node.field_sp_thuong_hieu
+field_name: field_sp_thuong_hieu
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

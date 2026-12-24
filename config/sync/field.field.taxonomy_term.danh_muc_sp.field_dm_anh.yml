@@ -1,0 +1,38 @@
+uuid: 82d86c1f-2a33-4890-96ba-aae24da0a6bf
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_dm_anh
+    - taxonomy.vocabulary.danh_muc_sp
+  module:
+    - image
+id: taxonomy_term.danh_muc_sp.field_dm_anh
+field_name: field_dm_anh
+entity_type: taxonomy_term
+bundle: danh_muc_sp
+label: Ảnh
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: danh-muc
+  file_extensions: 'png jpg jpeg webp gif'
+  max_filesize: '8 MB'
+  max_resolution: 3000x3000
+  min_resolution: ''
+  alt_field: true
+  alt_field_required: false
+  title_field: false
+  title_field_required: false
+  default_image:
+    uuid: null
+    alt: ''
+    title: ''
+    width: null
+    height: null
+field_type: image

@@ -1,0 +1,22 @@
+uuid: 9399300c-285e-441a-aef6-863b51df5d5f
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - minhtriet_theme
+_core:
+  default_config_hash: P4Tldr1-mPDhAhf4N4K3dkAyJUGn0xJnd1Uc3moS0NE
+id: minhtriet_theme_messages
+theme: minhtriet_theme
+region: content
+weight: -10
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: messages
+  label_display: '0'
+  provider: system
+visibility: {  }

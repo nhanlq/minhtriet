@@ -1,0 +1,19 @@
+uuid: 53c892d6-8074-4d6e-beee-634ac83db433
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sp_diem
+    - node.type.san_pham
+id: node.san_pham.field_sp_diem
+field_name: field_sp_diem
+entity_type: node
+bundle: san_pham
+label: 'Điểm nổi bật'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,15 @@
+uuid: 3721a4fc-f468-4baf-80cb-e53bf599c0ab
+langcode: en
+status: true
+dependencies: {  }
+name: mt_card
+label: 'Minh Triết: ảnh nhỏ'
+effects:
+  2eab2d8d-4e4f-4a44-b928-3ffc38eacc7d:
+    uuid: 2eab2d8d-4e4f-4a44-b928-3ffc38eacc7d
+    id: image_scale
+    weight: 1
+    data:
+      width: 520
+      height: 520
+      upscale: false

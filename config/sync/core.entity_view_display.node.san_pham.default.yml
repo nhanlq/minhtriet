@@ -1,0 +1,178 @@
+uuid: c949ce9c-93ee-4a42-b9ab-b9b52256db10
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.san_pham.field_sp_anh
+    - field.field.node.san_pham.field_sp_ban_chay
+    - field.field.node.san_pham.field_sp_danh_gia
+    - field.field.node.san_pham.field_sp_danh_muc
+    - field.field.node.san_pham.field_sp_diem
+    - field.field.node.san_pham.field_sp_gia
+    - field.field.node.san_pham.field_sp_gia_cu
+    - field.field.node.san_pham.field_sp_gia_si
+    - field.field.node.san_pham.field_sp_giam
+    - field.field.node.san_pham.field_sp_loai
+    - field.field.node.san_pham.field_sp_ma
+    - field.field.node.san_pham.field_sp_mo_ta
+    - field.field.node.san_pham.field_sp_size
+    - field.field.node.san_pham.field_sp_thong_so
+    - field.field.node.san_pham.field_sp_thuong_hieu
+    - field.field.node.san_pham.field_sp_xuat_xu
+    - node.type.san_pham
+  module:
+    - image
+    - minhtriet
+    - text
+    - user
+id: node.san_pham.default
+targetEntityType: node
+bundle: san_pham
+mode: default
+content:
+  field_sp_anh:
+    type: image
+    label: inline
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_sp_ban_chay:
+    type: boolean
+    label: inline
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 14
+    region: content
+  field_sp_danh_gia:
+    type: number_integer
+    label: inline
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 13
+    region: content
+  field_sp_danh_muc:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_sp_diem:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 11
+    region: content
+  field_sp_gia:
+    type: number_integer
+    label: inline
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_sp_gia_cu:
+    type: number_integer
+    label: inline
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_sp_gia_si:
+    type: minhtriet_gia_si
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 10
+    region: content
+  field_sp_giam:
+    type: number_integer
+    label: inline
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  field_sp_loai:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_sp_ma:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_sp_mo_ta:
+    type: text_default
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 10
+    region: content
+  field_sp_size:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 9
+    region: content
+  field_sp_thong_so:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 12
+    region: content
+  field_sp_thuong_hieu:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_sp_xuat_xu:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

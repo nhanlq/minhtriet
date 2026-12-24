@@ -1,0 +1,30 @@
+uuid: 5333bb9d-2ec3-450b-8b49-4bfc8ab1306b
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_mnd_nhom
+field_name: field_mnd_nhom
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: chinh_sach
+      label: 'Chính sách'
+    -
+      value: hoi_dap
+      label: 'Hỏi đáp'
+    -
+      value: gioi_thieu
+      label: 'Giới thiệu'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

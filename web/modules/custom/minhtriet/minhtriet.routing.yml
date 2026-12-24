@@ -1,0 +1,82 @@
+minhtriet.home:
+  path: '/trang-chu'
+  defaults: { _controller: '\Drupal\minhtriet\Controller\ShopController::home', _title: 'Sách, văn phòng phẩm, in ấn tại Tân Bình' }
+  requirements: { _permission: 'access content' }
+minhtriet.about:
+  path: '/gioi-thieu'
+  defaults: { _controller: '\Drupal\minhtriet\Controller\ShopController::about', _title: 'Giới thiệu, khuyến mãi và chính sách' }
+  requirements: { _permission: 'access content' }
+minhtriet.list:
+  path: '/san-pham'
+  defaults: { _controller: '\Drupal\minhtriet\Controller\ShopController::list', _title_callback: '\Drupal\minhtriet\Controller\ShopController::listTitle' }
+  requirements: { _permission: 'access content' }
+minhtriet.checkout:
+  path: '/dat-hang'
+  defaults: { _controller: '\Drupal\minhtriet\Controller\ShopController::checkout', _title: 'Đặt hàng online' }
+  requirements: { _permission: 'access content' }
+minhtriet.orders:
+  path: '/don-hang'
+  defaults: { _controller: '\Drupal\minhtriet\Controller\ShopController::orders', _title: 'Đơn hàng đã đặt' }
+  requirements: { _permission: 'access content' }
+minhtriet.contact:
+  path: '/lien-he'
+  defaults: { _controller: '\Drupal\minhtriet\Controller\ShopController::contact', _title: 'Liên hệ' }
+  requirements: { _permission: 'access content' }
+minhtriet.wholesale:
+  path: '/gia-si'
+  defaults: { _controller: '\Drupal\minhtriet\Controller\ShopController::wholesale', _title: 'Nhận báo giá sỉ' }
+  requirements: { _permission: 'access content' }
+minhtriet.wishlist:
+  path: '/yeu-thich'
+  defaults: { _controller: '\Drupal\minhtriet\Controller\ShopController::wishlist', _title: 'Sản phẩm yêu thích' }
+  requirements: { _permission: 'access content' }
+minhtriet.catalog:
+  path: '/minhtriet/san-pham.json'
+  defaults: { _controller: '\Drupal\minhtriet\Controller\ApiController::catalog' }
+  requirements: { _permission: 'access content' }
+minhtriet.submit_order:
+  path: '/minhtriet/gui-don'
+  methods: [POST]
+  defaults: { _controller: '\Drupal\minhtriet\Controller\ApiController::order' }
+  requirements: { _permission: 'access content', _content_type_format: json }
+minhtriet.submit_message:
+  path: '/minhtriet/gui-loi-nhan'
+  methods: [POST]
+  defaults: { _controller: '\Drupal\minhtriet\Controller\ApiController::message' }
+  requirements: { _permission: 'access content', _content_type_format: json }
+minhtriet.dashboard:
+  path: '/admin/minhtriet'
+  defaults: { _controller: '\Drupal\minhtriet\Controller\AdminController::dashboard', _title: 'Minh Triet Dashboard' }
+  requirements: { _permission: 'manage minhtriet orders+manage minhtriet products+administer minhtriet' }
+minhtriet.import:
+  path: '/admin/minhtriet/nhap-xuat'
+  defaults: { _form: '\Drupal\minhtriet\Form\ImportForm', _title: 'Nhập / Xuất sản phẩm' }
+  requirements: { _permission: 'manage minhtriet products' }
+minhtriet.export_products:
+  path: '/admin/minhtriet/xuat/san-pham.csv'
+  defaults: { _controller: '\Drupal\minhtriet\Controller\AdminController::exportProducts' }
+  requirements: { _permission: 'manage minhtriet products' }
+minhtriet.export_template:
+  path: '/admin/minhtriet/xuat/mau.csv'
+  defaults: { _controller: '\Drupal\minhtriet\Controller\AdminController::template' }
+  requirements: { _permission: 'manage minhtriet products' }
+minhtriet.export_orders:
+  path: '/admin/minhtriet/xuat/don-hang.csv'
+  defaults: { _controller: '\Drupal\minhtriet\Controller\AdminController::exportOrders' }
+  requirements: { _permission: 'manage minhtriet orders' }
+minhtriet.admin_order:
+  path: '/admin/minhtriet/don-hang/{oid}'
+  defaults: { _form: '\Drupal\minhtriet\Form\OrderForm', _title: 'Chi tiết đơn hàng' }
+  requirements: { _permission: 'manage minhtriet orders', oid: '\d+' }
+minhtriet.admin_order_delete:
+  path: '/admin/minhtriet/don-hang/{oid}/xoa'
+  defaults: { _form: '\Drupal\minhtriet\Form\OrderDeleteForm', _title: 'Xoá đơn hàng' }
+  requirements: { _permission: 'manage minhtriet orders', oid: '\d+' }
+minhtriet.old_orders:
+  path: '/admin/don-hang/{oid}'
+  defaults: { _controller: '\Drupal\minhtriet\Controller\AdminController::oldOrders', oid: null }
+  requirements: { _permission: 'manage minhtriet orders', oid: '\d+' }
+minhtriet.settings:
+  path: '/admin/minhtriet/cua-hang'
+  defaults: { _form: '\Drupal\minhtriet\Form\SettingsForm', _title: 'Thông tin cửa hàng' }
+  requirements: { _permission: 'administer minhtriet' }

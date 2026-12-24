@@ -1,0 +1,8 @@
+manage minhtriet orders:
+  title: 'Quản lý đơn hàng và lời nhắn'
+  restrict access: true
+administer minhtriet:
+  title: 'Sửa thông tin cửa hàng'
+manage minhtriet products:
+  title: 'Quản lý, nhập và xuất sản phẩm, danh mục'
+  restrict access: true

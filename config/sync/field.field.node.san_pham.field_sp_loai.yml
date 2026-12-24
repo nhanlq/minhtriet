@@ -1,0 +1,25 @@
+uuid: 2f0be7b9-b486-4e6d-a41f-a10e5dd30ea5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sp_loai
+    - node.type.san_pham
+    - taxonomy.vocabulary.loai_sp
+id: node.san_pham.field_sp_loai
+field_name: field_sp_loai
+entity_type: node
+bundle: san_pham
+label: 'Loại sản phẩm'
+description: 'Dùng cho bộ lọc và menu.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      loai_sp: loai_sp
+    auto_create: true
+field_type: entity_reference

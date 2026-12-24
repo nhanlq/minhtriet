@@ -1,0 +1,5 @@
+services:
+  minhtriet_feeds.subscriber:
+    class: Drupal\minhtriet_feeds\EventSubscriber\ProductFeed
+    arguments: ['@minhtriet.importer']
+    tags: [{ name: event_subscriber }]

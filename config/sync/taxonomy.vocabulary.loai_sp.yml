@@ -1,0 +1,9 @@
+uuid: b23c40eb-a00a-4e48-a5d2-ead7a025f3b3
+langcode: en
+status: true
+dependencies: {  }
+name: 'Loại sản phẩm (menu)'
+vid: loai_sp
+description: null
+weight: 0
+new_revision: false

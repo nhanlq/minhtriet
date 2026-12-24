@@ -1,0 +1,149 @@
+<?php
+
+/**
+ * @file
+ * Cài đặt module: bảng đơn hàng, loại nội dung và dữ liệu mẫu.
+ */
+
+use Drupal\minhtriet\Installer;
+use Drupal\minhtriet\ViewsInstaller;
+
+/**
+ * Implements hook_schema().
+ */
+function minhtriet_schema() {
+  $text = fn($n) => ['type' => 'varchar', 'length' => $n, 'not null' => TRUE, 'default' => ''];
+  $int = ['type' => 'int', 'not null' => TRUE, 'default' => 0];
+  return [
+    'minhtriet_order' => [
+      'description' => 'Đơn đặt hàng online.',
+      'fields' => [
+        'oid' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
+        'code' => $text(20),
+        'uid' => $int,
+        'created' => $int,
+        'status' => $text(16),
+        'name' => $text(120),
+        'phone' => $text(20),
+        'email' => $text(190),
+        'receive' => $text(16),
+        'address' => $text(500),
+        'payment' => $text(60),
+        'invoice' => $text(800),
+        'note' => ['type' => 'text', 'size' => 'normal'],
+        'items' => ['type' => 'text', 'size' => 'big'],
+        'total' => ['type' => 'int', 'size' => 'big', 'not null' => TRUE, 'default' => 0],
+      ],
+      'primary key' => ['oid'],
+      'unique keys' => ['code' => ['code']],
+      'indexes' => ['uid' => ['uid'], 'status' => ['status'], 'created' => ['created']],
+    ],
+    'minhtriet_message' => [
+      'description' => 'Lời nhắn từ form liên hệ.',
+      'fields' => [
+        'mid' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
+        'created' => $int,
+        'handled' => $int,
+        'name' => $text(120),
+        'phone' => $text(20),
+        'email' => $text(190),
+        'topic' => $text(120),
+        'body' => ['type' => 'text', 'size' => 'normal'],
+      ],
+      'primary key' => ['mid'],
+      'indexes' => ['created' => ['created']],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_install().
+ */
+function minhtriet_install($is_syncing) {
+  if ($is_syncing) {
+    return;
+  }
+  $installer = new Installer();
+  $installer->structure();
+  $installer->sampleData();
+  (new ViewsInstaller())->install();
+  $installer->site();
+}
+
+/**
+ * Thêm bảng giá sỉ theo số lượng cho sản phẩm.
+ */
+function minhtriet_update_10101() {
+  foreach (['field_type', 'widget', 'formatter'] as $type) {
+    \Drupal::service($type === 'field_type' ? 'plugin.manager.field.field_type' : "plugin.manager.field.$type")->clearCachedDefinitions();
+  }
+  (new Installer())->structure();
+  // Đặt ô giá sỉ ngay sau ô size, giữ nguyên thứ tự các ô khác.
+  $form = \Drupal::entityTypeManager()->getStorage('entity_form_display')->load('node.san_pham.default');
+  $size = $form ? $form->getComponent('field_sp_size') : NULL;
+  if ($size) {
+    $at = $size['weight'] + 1;
+    foreach ($form->getComponents() as $name => $c) {
+      if ($name !== 'field_sp_gia_si' && isset($c['weight']) && $c['weight'] >= $at) {
+        $form->setComponent($name, ['weight' => $c['weight'] + 1] + $c);
+      }
+    }
+    $form->setComponent('field_sp_gia_si', ['type' => 'minhtriet_gia_si', 'weight' => $at])->save();
+  }
+  return 'Đã thêm giá sỉ theo số lượng. Mở từng sản phẩm để nhập mức giá.';
+}
+
+/**
+ * Thêm mã sản phẩm và tạo mã cho sản phẩm đang có.
+ */
+function minhtriet_update_10201(&$sandbox) {
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  if (!isset($sandbox['ids'])) {
+    (new Installer())->structure();
+    $sandbox['ids'] = array_values($storage->getQuery()->accessCheck(FALSE)->condition('type', 'san_pham')->notExists('field_sp_ma')->sort('nid')->execute());
+    $sandbox['total'] = count($sandbox['ids']);
+  }
+  foreach ($storage->loadMultiple(array_splice($sandbox['ids'], 0, 25)) as $node) {
+    // Giữ nguyên ngày cập nhật và không tạo bản lưu mới.
+    $node->setNewRevision(FALSE);
+    $node->setSyncing(TRUE);
+    $node->save();
+  }
+  $sandbox['#finished'] = $sandbox['total'] ? 1 - count($sandbox['ids']) / $sandbox['total'] : 1;
+  return 'Đã tạo mã cho ' . $sandbox['total'] . ' sản phẩm.';
+}
+
+/**
+ * Tạo các trang quản lý trong Minh Triet Dashboard.
+ */
+function minhtriet_update_10202() {
+  \Drupal::service('module_installer')->install(['views']);
+  foreach (['field', 'filter', 'area'] as $type) {
+    \Drupal::service("plugin.manager.views.$type")->clearCachedDefinitions();
+  }
+  (new ViewsInstaller())->install();
+  // Ai đang được sửa sản phẩm thì được dùng trang quản lý sản phẩm.
+  foreach (\Drupal::entityTypeManager()->getStorage('user_role')->loadMultiple() as $role) {
+    if (!$role->isAdmin() && $role->hasPermission('edit any san_pham content')) {
+      $role->grantPermission('manage minhtriet products')->save();
+    }
+  }
+  return 'Đã tạo Minh Triet Dashboard.';
+}
+
+/**
+ * Đổi tên trang Lời nhắn thành Liên hệ, báo giá sỉ.
+ */
+function minhtriet_update_10401() {
+  $config = \Drupal::configFactory()->getEditable('views.view.mt_loi_nhan');
+  if ($config->isNew()) {
+    return;
+  }
+  if ($config->get('label') === 'Lời nhắn') {
+    $config->set('label', 'Liên hệ, báo giá sỉ');
+  }
+  if ($config->get('display.default.display_options.title') === 'Lời nhắn') {
+    $config->set('display.default.display_options.title', 'Liên hệ, báo giá sỉ');
+  }
+  $config->save();
+}

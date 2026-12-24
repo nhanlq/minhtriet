@@ -1,0 +1,15 @@
+global:
+  version: 1.4.1
+  css:
+    base:
+      vendor/bootstrap.min.css: { minified: true }
+      vendor/bootstrap-icons.min.css: { minified: true }
+      css/fonts.css: {}
+    theme:
+      css/style.css: {}
+  js:
+    vendor/bootstrap.bundle.min.js: { minified: true }
+    js/qrcode.js: {}
+    js/app.js: {}
+  dependencies:
+    - core/drupalSettings

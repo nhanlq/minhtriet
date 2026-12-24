@@ -1,0 +1,17 @@
+langcode: en
+status: true
+dependencies: { module: [system], theme: [minhtriet_theme] }
+id: minhtriet_theme_tabs
+theme: minhtriet_theme
+region: content
+weight: -5
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: tabs
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility: {  }
