@@ -79,7 +79,7 @@ class ShopController extends ControllerBase {
     $q = trim($request->query->getString('q'));
     $words = preg_split('/\s+/', Catalog::plain($q), -1, PREG_SPLIT_NO_EMPTY);
     $list = array_filter($this->catalog->products(), function ($p) use ($cat, $words) {
-      $text = Catalog::plain(implode(' ', [$p['ma'], $p['name'], ...$p['type'], $p['brand'], $p['catName']]));
+      $text = Catalog::plain(implode(' ', [$p['ma'], $p['name'], ...$p['type'], ...$p['sub'], $p['brand'], $p['catName']]));
       foreach ($words as $w) {
         if (!str_contains($text, $w)) {
           return FALSE;
@@ -87,6 +87,10 @@ class ShopController extends ControllerBase {
       }
       return !$cat || $p['cat'] === $cat['slug'];
     });
+    $con = $request->query->getString('con');
+    $in = $con === '' ? [] : array_filter($list, fn($p) => in_array($con, $p['sub'], TRUE));
+    $type = array_filter((array) ($request->query->all()['type'] ?? []), 'is_string');
+    $list = $in ?: ($type ? array_filter($list, fn($p) => array_intersect($type, $p['type'])) : $list);
     return $this->page('list', ['title' => $this->listTitle($request), 'cat' => $cat, 'products' => $list], ['contexts' => ['url.query_args'], 'tags' => Catalog::TAGS]);
   }
 
@@ -95,7 +99,8 @@ class ShopController extends ControllerBase {
    */
   public function listTitle(Request $request): string {
     $q = trim($request->query->getString('q'));
-    return $q !== '' ? 'Kết quả cho “' . $q . '”' : ($this->catalog->categories()[$request->query->getString('cat')]['name'] ?? ($request->query->get('sale') ? 'Khuyến mãi' : 'Tất cả sản phẩm'));
+    $con = trim($request->query->getString('con'));
+    return $q !== '' ? 'Kết quả cho “' . $q . '”' : ($con !== '' ? $con : NULL) ?? ($this->catalog->categories()[$request->query->getString('cat')]['name'] ?? ($request->query->get('sale') ? 'Khuyến mãi' : 'Tất cả sản phẩm'));
   }
 
   /**
@@ -125,6 +130,13 @@ class ShopController extends ControllerBase {
    */
   public function contact() {
     return $this->page('contact');
+  }
+
+  /**
+   * Nhận báo giá sỉ.
+   */
+  public function wholesale() {
+    return $this->page('wholesale');
   }
 
   /**

@@ -157,7 +157,7 @@ class ViewsInstaller {
     $t = 'minhtriet_message';
     $c = fn($n, $l, $x = []) => $this->cell($t, $n, $l, $x);
     $day = fn($n, $id, $l) => ['table' => $t, 'field' => $n, 'plugin_id' => 'minhtriet_day', 'operator' => '=', 'value' => ''] + $this->expose($id, $l);
-    return $this->view('mt_loi_nhan', 'Lời nhắn', $t, 'mid', 'manage minhtriet orders', [
+    return $this->view('mt_loi_nhan', 'Liên hệ, báo giá sỉ', $t, 'mid', 'manage minhtriet orders', [
       'bulk' => ['table' => $t, 'field' => 'bulk', 'plugin_id' => 'minhtriet_bulk', 'label' => '', 'nosort' => TRUE],
       'created' => $c('created', 'Thời gian'),
       'name' => $c('name', 'Người gửi'),

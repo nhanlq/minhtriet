@@ -18,6 +18,7 @@
   const offOf = (p) => p.old > p.price && p.price ? (p.off || Math.round((1 - p.price / p.old) * 100)) : 0;
   const pic = (p) => esc(p.images[0] || '');
   const zaloUrl = () => SHOP.zalo_url;
+  const askSi = (p, name = p.name) => `Chào ${SHOP.name}, tôi muốn hỏi giá sỉ: ${p.ma ? p.ma + ' ' : ''}${name}`;
 
   /* ---------- Lưu trữ trong trình duyệt ---------- */
   const mem = {};
@@ -81,10 +82,11 @@
       <div class="card-body d-flex flex-column">
         <h3 class="name"><a class="stretched" href="${esc(p.url)}">${esc(p.name)}</a></h3>
         <div class="d-flex justify-content-between align-items-end mt-auto gap-1">
-          <div><span class="price">${vnd(p.price)}</span>${offOf(p) ? ` <s class="old">${vnd(p.old)}</s>` : ''}${p.tiers.length ? `<div class="si">Giá sỉ từ ${vnd(p.tiers[p.tiers.length - 1].price)}</div>` : ''}</div>
+          <div><span class="price">${vnd(p.price)}</span>${offOf(p) ? ` <s class="old">${vnd(p.old)}</s>` : ''}</div>
           ${p.price != null ? `<button type="button" class="btn btn-primary cart" data-add="${p.id}" aria-label="Thêm ${esc(p.name)} vào giỏ"><i class="bi bi-cart3"></i></button>`
             : `<a class="btn btn-zalo cart" href="${zaloUrl()}" target="_blank" rel="noopener" data-zalo="Tôi muốn hỏi giá: ${esc(p.name)}" aria-label="Hỏi giá qua Zalo"><i class="bi bi-chat-dots"></i></a>`}
         </div>
+        <div class="si"><span>Giá sỉ: <strong>Liên hệ</strong></span><a class="zl" href="${zaloUrl()}" target="_blank" rel="noopener" data-zalo="${esc(askSi(p))}" aria-label="Hỏi giá sỉ ${esc(p.name)} qua Zalo">Zalo</a></div>
       </div>
     </article>`;
   const grid = (list) => list.map((p) => `<div class="col">${card(p)}</div>`).join('');
@@ -107,7 +109,9 @@
   function initShared() {
     $$('[data-qr]').forEach((e) => { const q = qrcode(0, 'M'); q.addData(e.dataset.qr); q.make(); e.innerHTML = q.createSvgTag({ cellSize: 4, margin: 8, scalable: true }); });
     const input = $('#q'), box = $('#goi-y');
-    input.value = params.get('q') || '';
+    // Khách gõ trước khi dữ liệu tải xong thì giữ nguyên chữ và gợi ý ngay.
+    const typed = document.activeElement === input && input.value;
+    if (!typed) input.value = params.get('q') || '';
     const close = () => { box.classList.remove('show'); box.innerHTML = ''; };
     input.addEventListener('input', () => {
       const r = input.value.trim() ? search(input.value).slice(0, 6) : [];
@@ -115,11 +119,12 @@
       box.innerHTML = r.map((p) => `<a class="dropdown-item d-flex align-items-center gap-3" href="${esc(p.url)}"><img src="${pic(p)}" alt="" width="44" height="40"><span class="text-wrap flex-grow-1">${esc(p.name)}</span><strong class="text-danger">${vnd(p.price)}</strong></a>`).join('');
       box.classList.add('show');
     });
+    if (typed && typed !== params.get('q')) input.dispatchEvent(new Event('input'));
     document.addEventListener('click', (e) => { if (!e.target.closest('.search')) close(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
     badges();
   }
-  const search = (q) => { const w = plain(q).split(/\s+/).filter(Boolean); return PRODUCTS.filter((p) => { const t = plain([p.ma, p.name, ...p.type, p.brand, p.catName].join(' ')); return w.every((x) => t.includes(x)); }); };
+  const search = (q) => { const w = plain(q).split(/\s+/).filter(Boolean); return PRODUCTS.filter((p) => { const t = plain([p.ma, p.name, ...p.type, ...(p.sub || []), p.brand, p.catName].join(' ')); return w.every((x) => t.includes(x)); }); };
 
   const pages = {
     /* ---------- Giới thiệu / khuyến mãi ---------- */
@@ -134,18 +139,26 @@
       const PRICES = [['all', 'Tất cả mức giá', 0, Infinity], ['1', 'Dưới 20.000đ', 0, 19999], ['2', '20.000đ - 50.000đ', 20000, 50000], ['3', '50.000đ - 100.000đ', 50001, 100000], ['4', '100.000đ - 500.000đ', 100001, 500000], ['5', 'Trên 500.000đ', 500001, Infinity]];
       const cat = catOf(params.get('cat')), q = (params.get('q') || '').trim();
       let base = q ? search(q) : PRODUCTS; if (cat) base = base.filter((p) => p.cat === cat.slug);
+      const con = params.get('con'), inCon = con ? base.filter((p) => (p.sub || []).includes(con)) : []; if (inCon.length) base = inCon;
       const keys = cat ? ['type', 'brand', 'origin'] : ['cat', 'brand', 'origin'];
       const names = { cat: 'Danh mục', type: 'Loại sản phẩm', brand: 'Thương hiệu', origin: 'Xuất xứ' };
       const label = (k, v) => k === 'cat' ? catOf(v).name : v;
       const st = { price: PRICES.some((r) => r[0] === params.get('price')) ? params.get('price') : 'all', sale: params.get('sale') === '1', sort: params.get('sort') || 'hot', page: Math.max(1, parseInt(params.get('page'), 10) || 1) };
       const vals = {}; keys.forEach((k) => { vals[k] = [...new Set(base.flatMap((p) => p[k]))].filter(Boolean); st[k] = k === 'cat' ? params.getAll('nhom') .filter((v) => vals[k].includes(v)) : params.getAll(k).filter((v) => vals[k].includes(v)); });
 
-      const title = q ? `Kết quả cho “${q}”` : cat ? cat.name : st.sale ? 'Khuyến mãi' : 'Tất cả sản phẩm';
+      const title = q ? `Kết quả cho “${q}”` : con ? con : cat ? cat.name : st.sale ? 'Khuyến mãi' : 'Tất cả sản phẩm';
       $('#ten-dm').textContent = title; $('#crumb').textContent = title;
       $('#mo-ta-dm').textContent = q ? 'Tìm trong tên, loại và thương hiệu sản phẩm.' : cat ? cat.desc : st.sale ? 'Sản phẩm đang giảm giá tại cửa hàng.' : 'Sách, văn phòng phẩm và thiết bị cho học tập, công việc.';
       const inPrice = (p, k) => { const r = PRICES.find((x) => x[0] === k); return k === 'all' || (p.price != null && p.price >= r[2] && p.price <= r[3]); };
       const opt = (type, k, v, text, n) => `<div class="form-check"><input class="form-check-input" type="${type}" name="${k}" value="${esc(v)}" id="f-${k}-${plain(v).replace(/\W+/g, '-')}"><label class="form-check-label d-flex justify-content-between" for="f-${k}-${plain(v).replace(/\W+/g, '-')}"><span>${esc(text)}</span><span class="text-secondary">${n}</span></label></div>`;
-      const group = (k) => `<fieldset><legend>${names[k]}</legend>${vals[k].map((v) => opt('checkbox', k, v, label(k, v), base.filter((p) => [].concat(p[k]).includes(v)).length)).join('')}</fieldset>`;
+      const SHOW = 10;
+      const group = (k) => {
+        const n = new Map(); base.forEach((p) => [].concat(p[k]).forEach((v) => n.set(v, (n.get(v) || 0) + 1)));
+        const list = [...vals[k]].sort((a, b) => st[k].includes(b) - st[k].includes(a) || n.get(b) - n.get(a)).map((v) => opt('checkbox', k, v, label(k, v), n.get(v)));
+        if (!list.length) return '';
+        const rest = list.slice(SHOW);
+        return `<fieldset><legend>${names[k]}</legend>${list.slice(0, SHOW).join('')}${rest.length ? `<details class="them"><summary>Xem thêm ${rest.length} mục</summary>${rest.join('')}</details>` : ''}</fieldset>`;
+      };
       const form = $('#bo-loc');
       form.innerHTML = group(keys[0]) + `<fieldset><legend>Khoảng giá</legend>${PRICES.map((r) => opt('radio', 'price', r[0], r[1], base.filter((p) => inPrice(p, r[0])).length)).join('')}</fieldset>` + keys.slice(1).map(group).join('') +
         '<div class="form-check pt-3 border-top"><input class="form-check-input" type="checkbox" name="sale" id="f-sale"><label class="form-check-label fw-bold" for="f-sale">Chỉ hàng đang giảm giá</label></div>';
@@ -165,8 +178,9 @@
         if (st.price !== 'all') chips.push(['price', '', PRICES.find((x) => x[0] === st.price)[1]]);
         if (st.sale) chips.push(['sale', '', 'Đang giảm giá']);
         $('#chips').innerHTML = chips.map((c) => `<button type="button" class="btn btn-sm chip" data-k="${c[0]}" data-v="${esc(c[1])}">${esc(c[2])} <i class="bi bi-x-lg" aria-label="Bỏ lọc"></i></button>`).join('');
-        $('#phan-trang').innerHTML = pagesN < 2 ? '' : Array.from({ length: pagesN }, (_, i) => `<li class="page-item ${i + 1 === st.page ? 'active' : ''}"><button type="button" class="page-link" data-page="${i + 1}" aria-label="Trang ${i + 1}">${i + 1}</button></li>`).join('');
-        const u = new URLSearchParams(); if (cat) u.set('cat', cat.slug); if (q) u.set('q', q);
+        $('#phan-trang').innerHTML = pagesN < 2 ? '' : Array.from({ length: pagesN }, (_, i) => i + 1).filter((i) => i === 1 || i === pagesN || Math.abs(i - st.page) <= (st.page === 1 || st.page === pagesN ? 2 : 1))
+          .map((i, x, a) => `${x && i - a[x - 1] > 1 ? '<li class="page-item disabled"><span class="page-link">…</span></li>' : ''}<li class="page-item ${i === st.page ? 'active' : ''}"><button type="button" class="page-link" data-page="${i}" aria-label="Trang ${i}"${i === st.page ? ' aria-current="page"' : ''}>${i}</button></li>`).join('');
+        const u = new URLSearchParams(); if (cat) u.set('cat', cat.slug); if (q) u.set('q', q); if (con) u.set('con', con);
         keys.forEach((k) => st[k].forEach((v) => u.append(k === 'cat' ? 'nhom' : k, v)));
         if (st.price !== 'all') u.set('price', st.price); if (st.sale) u.set('sale', '1'); if (st.sort !== 'hot') u.set('sort', st.sort); if (st.page > 1) u.set('page', st.page);
         try { history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : '')); } catch (e) { /* mở bằng file:// */ }
@@ -201,6 +215,7 @@
         $('#gia-cu').textContent = was ? vnd(was) : ''; $('#giam').textContent = '-' + cut + '%'; $('#giam').hidden = !cut;
         $('#tam-tinh').textContent = vnd(unit == null ? null : unit * n());
         $('#gia-si').hidden = v.price == null || !v.tiers.length;
+        $('#si-zalo').dataset.zalo = askSi(p, lineName(p, size));
         const steps = [{ qty: 1, price: v.price }, ...v.tiers];
         $('#muc-si').innerHTML = steps.map((t, i) => { const on = n() >= t.qty && (!steps[i + 1] || n() < steps[i + 1].qty), to = steps[i + 1] && steps[i + 1].qty - 1; return `<button type="button" data-muc="${t.qty}" aria-pressed="${on}"><span>${!to ? 'Từ ' + num(t.qty) : to === t.qty ? num(to) : num(t.qty) + ' - ' + num(to)}</span><strong>${vnd(t.price)}</strong></button>`; }).join('');
         $('#goi-y-si').textContent = hint(v, n());
@@ -275,7 +290,7 @@
     },
 
     /* ---------- Liên hệ ---------- */
-    contact() {
+    contact(quote) {
       const f = $('#form-lh');
       f.addEventListener('submit', async (e) => {
         e.preventDefault(); if (!valid(f)) return;
@@ -284,11 +299,19 @@
         const res = await post(URLS.message, d); b.disabled = false;
         if (!res.ok) { err.textContent = res.errors.join(' '); err.hidden = false; return; }
         f.hidden = true; $('#lh-xong').hidden = false;
-        $('#lh-tieude').textContent = 'Đã gửi lời nhắn';
-        $('#lh-loi').textContent = `Cảm ơn ${d.ten}. Cửa hàng sẽ liên hệ lại qua số ${d.sdt}.`;
+        $('#lh-tieude').textContent = quote ? 'Đã gửi yêu cầu báo giá sỉ' : 'Đã gửi lời nhắn';
+        $('#lh-loi').textContent = `Cảm ơn ${d.ten}. Cửa hàng sẽ ${quote ? 'gửi báo giá sỉ' : 'liên hệ lại'} qua số ${d.sdt}.`;
         $('#lh-nut').hidden = true;
       });
-      $('#lh-lai').addEventListener('click', () => { f.elements.nd.value = ''; f.classList.remove('was-validated'); f.hidden = false; $('#lh-xong').hidden = true; });
+      $('#lh-lai').addEventListener('click', () => { ['nd', 'sp', 'sl'].forEach((k) => { if (f.elements[k]) f.elements[k].value = ''; }); f.classList.remove('was-validated'); f.hidden = false; $('#lh-xong').hidden = true; });
+    },
+
+    /* ---------- Nhận báo giá sỉ ---------- */
+    wholesale() {
+      const f = $('#form-lh'), p = find(params.get('sp')), saved = store.get('khach', {});
+      ['ten', 'sdt', 'email'].forEach((k) => { if (saved[k]) f.elements[k].value = saved[k]; });
+      if (p) f.elements.sp.value = `${p.ma ? p.ma + ' ' : ''}${p.name}`;
+      pages.contact(true);
     },
 
     /* ---------- Yêu thích ---------- */

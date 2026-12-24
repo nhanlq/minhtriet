@@ -3,7 +3,7 @@ type: module
 description: 'Tạo sẵn kiểu nhập "Nhập sản phẩm (CSV)" cho module Feeds. Dùng cùng mẫu file với trang Nhập / Xuất.'
 package: 'Minh Triết'
 core_version_requirement: ^10.3 || ^11
-version: 1.2.0
+version: 1.4.1
 dependencies:
   - minhtriet:minhtriet
   - feeds:feeds (>=8.x-3.0)

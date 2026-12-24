@@ -1,5 +1,5 @@
 global:
-  version: 1.2.0
+  version: 1.4.1
   css:
     base:
       vendor/bootstrap.min.css: { minified: true }

@@ -17,7 +17,7 @@ use Drupal\node\NodeInterface;
  */
 function minhtriet_theme() {
   $out = [];
-  foreach (['home', 'about', 'list', 'checkout', 'orders', 'contact', 'wishlist'] as $k) {
+  foreach (['home', 'about', 'list', 'checkout', 'orders', 'contact', 'wholesale', 'wishlist'] as $k) {
     $out['mt_' . $k] = ['variables' => ['shop' => [], 'assets' => '', 'data' => []]];
   }
   return $out;
@@ -41,6 +41,7 @@ function minhtriet_page_attachments(array &$page) {
       'list' => $url('list'),
       'checkout' => $url('checkout'),
       'wishlist' => $url('wishlist'),
+      'wholesale' => $url('wholesale'),
     ],
   ];
   $page['#cache']['tags'] = array_merge($page['#cache']['tags'] ?? [], ['taxonomy_term_list', 'config:minhtriet.settings']);

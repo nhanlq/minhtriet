@@ -22,6 +22,10 @@ minhtriet.contact:
   path: '/lien-he'
   defaults: { _controller: '\Drupal\minhtriet\Controller\ShopController::contact', _title: 'Liên hệ' }
   requirements: { _permission: 'access content' }
+minhtriet.wholesale:
+  path: '/gia-si'
+  defaults: { _controller: '\Drupal\minhtriet\Controller\ShopController::wholesale', _title: 'Nhận báo giá sỉ' }
+  requirements: { _permission: 'access content' }
 minhtriet.wishlist:
   path: '/yeu-thich'
   defaults: { _controller: '\Drupal\minhtriet\Controller\ShopController::wishlist', _title: 'Sản phẩm yêu thích' }

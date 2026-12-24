@@ -112,15 +112,39 @@ class Catalog {
    * Tất cả sản phẩm đang đăng, bán chạy trước.
    */
   public function products(): array {
+    // Dựng một lần rồi giữ lại, tự làm mới khi sản phẩm, danh mục hoặc cài đặt thay đổi.
+    $cache = \Drupal::cache()->get('minhtriet:products:' . base_path());
+    if ($cache) {
+      return $cache->data;
+    }
     $storage = $this->etm->getStorage('node');
     $ids = $storage->getQuery()->accessCheck(TRUE)->condition('type', 'san_pham')->condition('status', 1)->sort('created', 'DESC')->execute();
     $list = [];
-    foreach (array_chunk($ids, 100) as $chunk) {
-      foreach ($storage->loadMultiple($chunk) as $n) {
-        $list[] = $this->product($n);
+    foreach (array_chunk($ids, 200) as $chunk) {
+      // Chỉ dựng lại sản phẩm vừa thay đổi, sản phẩm khác lấy từ bộ nhớ đệm.
+      $cids = [];
+      foreach ($chunk as $id) {
+        $cids[$id] = 'minhtriet:sp:' . $id . ':' . base_path();
       }
+      $need = $cids;
+      $hits = \Drupal::cache()->getMultiple($need);
+      $nodes = $need ? $storage->loadMultiple(array_keys($need)) : [];
+      $fresh = [];
+      foreach ($nodes as $id => $n) {
+        $fresh[$cids[$id]] = ['data' => $this->product($n), 'tags' => ['node:' . $id, 'taxonomy_term_list', 'config:minhtriet.settings']];
+      }
+      if ($fresh) {
+        \Drupal::cache()->setMultiple($fresh);
+      }
+      foreach ($cids as $cid) {
+        if ($p = $hits[$cid]->data ?? $fresh[$cid]['data'] ?? NULL) {
+          $list[] = $p;
+        }
+      }
+      $storage->resetCache(array_keys($nodes));
     }
     usort($list, fn($a, $b) => $b['reviews'] <=> $a['reviews']);
+    \Drupal::cache()->set('minhtriet:products:' . base_path(), $list, \Drupal\Core\Cache\Cache::PERMANENT, self::TAGS);
     return $list;
   }
 
@@ -136,10 +160,13 @@ class Catalog {
         [$slug, $cname] = [$c['slug'], $c['name']];
       }
     }
-    $types = [];
+    $types = $sub = [];
     foreach ($n->get('field_sp_loai')->referencedEntities() as $t) {
       $p = $t->get('parent')->entity;
       $types[] = $p ? $p->label() : $t->label();
+      if ($p) {
+        $sub[] = $t->label();
+      }
     }
     $variants = self::variants($n);
     $price = $variants[0]['price'];
@@ -158,6 +185,7 @@ class Catalog {
       'cat' => $slug,
       'catName' => $cname,
       'type' => array_values(array_unique($types)),
+      'sub' => array_values(array_unique($sub)),
       'brand' => $n->get('field_sp_thuong_hieu')->entity?->label() ?? 'Khác',
       'origin' => $n->get('field_sp_xuat_xu')->value ?: 'Đang cập nhật',
       'price' => $price,
@@ -241,7 +269,7 @@ class Catalog {
    */
   public function detail(NodeInterface $n): array {
     $p = $this->product($n);
-    $specs = array_filter(['Mã sản phẩm' => $p['ma'], 'Danh mục' => $p['catName'], 'Loại' => implode(', ', $p['type']), 'Thương hiệu' => $p['brand'], 'Xuất xứ' => $p['origin'], 'Size' => implode(', ', array_column($p['sizes'], 'name'))]);
+    $specs = array_filter(['Mã sản phẩm' => $p['ma'], 'Danh mục' => $p['catName'], 'Loại' => implode(', ', array_unique([...$p['type'], ...$p['sub']])), 'Thương hiệu' => $p['brand'], 'Xuất xứ' => $p['origin'], 'Size' => implode(', ', array_column($p['sizes'], 'name'))]);
     foreach ($n->get('field_sp_thong_so') as $item) {
       [$k, $v] = array_map('trim', explode('|', $item->value . '|'));
       $specs[$k] = $v;
@@ -326,7 +354,8 @@ class Catalog {
       $uri = $f->getFileUri();
       $out[] = $this->files->transformRelative($s && $s->supportsUri($uri) ? $s->buildUrl($uri) : $this->files->generateAbsoluteString($uri));
     }
-    return $out;
+    // Sản phẩm chưa có ảnh dùng hình tạm.
+    return $out ?: [base_path() . \Drupal::service('extension.list.module')->getPath('minhtriet') . '/images/chua-co-anh.svg'];
   }
 
 }
