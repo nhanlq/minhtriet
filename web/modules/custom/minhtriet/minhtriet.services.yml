@@ -1,0 +1,11 @@
+services:
+  minhtriet.catalog:
+    class: Drupal\minhtriet\Catalog
+    arguments: ['@entity_type.manager', '@file_url_generator', '@config.factory']
+  minhtriet.importer:
+    class: Drupal\minhtriet\ProductImporter
+    arguments: ['@entity_type.manager', '@file_system', '@file_url_generator', '@http_client']
+  minhtriet.term_redirect:
+    class: Drupal\minhtriet\EventSubscriber\TermRedirect
+    arguments: ['@current_route_match']
+    tags: [{ name: event_subscriber }]

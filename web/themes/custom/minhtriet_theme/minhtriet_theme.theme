@@ -1,0 +1,87 @@
+<?php
+
+/**
+ * @file
+ * Hàm chuẩn bị dữ liệu cho giao diện Minh Triết.
+ */
+
+/**
+ * Trang có tiêu đề riêng trong mẫu.
+ */
+function _minhtriet_theme_own_page(): bool {
+  $match = \Drupal::routeMatch();
+  $name = (string) $match->getRouteName();
+  $node = $match->getParameter('node');
+  return (str_starts_with($name, 'minhtriet.') && !str_starts_with($name, 'minhtriet.admin'))
+    || ($name === 'entity.node.canonical' && is_object($node) && $node->bundle() === 'san_pham');
+}
+
+/**
+ * Implements hook_preprocess_HOOK() cho page.
+ */
+function minhtriet_theme_preprocess_page(&$variables) {
+  $catalog = \Drupal::service('minhtriet.catalog');
+  $match = \Drupal::routeMatch();
+  $request = \Drupal::request();
+  $variables['shop'] = $catalog->shop();
+  $variables['assets'] = base_path() . \Drupal::service('extension.list.theme')->getPath('minhtriet_theme') . '/img';
+  $variables['mt_menu'] = $catalog->menu();
+  $variables['mt_register'] = \Drupal::config('user.settings')->get('register') !== 'admin_only';
+  $variables['mt_title'] = '';
+  if (!_minhtriet_theme_own_page() && $match->getRouteObject()) {
+    $variables['mt_title'] = \Drupal::service('title_resolver')->getTitle($request, $match->getRouteObject());
+  }
+  $node = $match->getParameter('node');
+  $active = ['minhtriet.home' => 'home', 'minhtriet.about' => 'about'][$match->getRouteName()] ?? '';
+  if ($match->getRouteName() === 'minhtriet.list') {
+    $active = $request->query->getString('cat') ?: ($request->query->get('sale') ? 'about' : '');
+  }
+  elseif (is_object($node) && $node->bundle() === 'san_pham' && ($term = $node->get('field_sp_danh_muc')->entity)) {
+    $active = $term->get('field_dm_ma')->value;
+  }
+  $variables['mt_active'] = $active;
+  $variables['#cache']['contexts'][] = 'route';
+  $variables['#cache']['contexts'][] = 'url.query_args';
+  $variables['#cache']['contexts'][] = 'user.roles:authenticated';
+  foreach (['taxonomy_term_list', 'config:minhtriet.settings', 'config:user.settings'] as $tag) {
+    $variables['#cache']['tags'][] = $tag;
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() cho html.
+ */
+function minhtriet_theme_preprocess_html(&$variables) {
+  $variables['page']['#attached']['html_head_link'][] = [['rel' => 'icon', 'href' => base_path() . \Drupal::service('extension.list.theme')->getPath('minhtriet_theme') . '/img/favicon.svg', 'type' => 'image/svg+xml']];
+}
+
+/**
+ * Implements hook_preprocess_HOOK() cho input: dùng kiểu Bootstrap.
+ */
+function minhtriet_theme_preprocess_input(&$variables) {
+  $type = $variables['element']['#type'] ?? '';
+  if (in_array($type, ['textfield', 'email', 'tel', 'password', 'number', 'url', 'search', 'entity_autocomplete', 'date'])) {
+    $variables['attributes']['class'][] = 'form-control';
+  }
+  elseif (in_array($type, ['submit', 'button'])) {
+    $variables['attributes']['class'][] = 'btn';
+    $variables['attributes']['class'][] = 'btn-primary';
+  }
+  elseif (in_array($type, ['checkbox', 'radio'])) {
+    $variables['attributes']['class'][] = 'form-check-input';
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() cho select.
+ */
+function minhtriet_theme_preprocess_select(&$variables) {
+  $variables['attributes']['class'][] = 'form-select';
+}
+
+/**
+ * Implements hook_preprocess_HOOK() cho textarea.
+ */
+function minhtriet_theme_preprocess_textarea(&$variables) {
+  $variables['attributes']['class'][] = 'form-control';
+}

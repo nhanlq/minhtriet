@@ -1,0 +1,14 @@
+name: 'Minh Triết'
+type: theme
+description: 'Giao diện Nhà Sách Minh Triết, Bootstrap 5.3.'
+package: 'Minh Triết'
+core_version_requirement: ^10.3 || ^11
+version: 1.2.0
+base theme: false
+screenshot: screenshot.png
+dependencies:
+  - minhtriet:minhtriet
+libraries:
+  - minhtriet_theme/global
+regions:
+  content: 'Nội dung'

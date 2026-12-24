@@ -1,0 +1,167 @@
+<?php
+
+/**
+ * @file
+ * Hook của module Minh Triết.
+ */
+
+use Drupal\Core\Entity\EntityTypeInterface;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Url;
+use Drupal\minhtriet\Catalog;
+use Drupal\minhtriet\Installer;
+use Drupal\node\NodeInterface;
+
+/**
+ * Implements hook_theme().
+ */
+function minhtriet_theme() {
+  $out = [];
+  foreach (['home', 'about', 'list', 'checkout', 'orders', 'contact', 'wishlist'] as $k) {
+    $out['mt_' . $k] = ['variables' => ['shop' => [], 'assets' => '', 'data' => []]];
+  }
+  return $out;
+}
+
+/**
+ * Implements hook_page_attachments().
+ */
+function minhtriet_page_attachments(array &$page) {
+  $catalog = \Drupal::service('minhtriet.catalog');
+  $url = fn($r) => Url::fromRoute('minhtriet.' . $r)->toString(TRUE)->getGeneratedUrl();
+  $cats = array_map(fn($c) => array_intersect_key($c, ['slug' => 1, 'name' => 1, 'desc' => 1]), $catalog->categories());
+  $page['#attached']['drupalSettings']['minhtriet'] = [
+    'shop' => $catalog->shop(),
+    'categories' => array_values($cats),
+    'user' => \Drupal::currentUser()->isAuthenticated(),
+    'urls' => [
+      'catalog' => $url('catalog'),
+      'order' => $url('submit_order'),
+      'message' => $url('submit_message'),
+      'list' => $url('list'),
+      'checkout' => $url('checkout'),
+      'wishlist' => $url('wishlist'),
+    ],
+  ];
+  $page['#cache']['tags'] = array_merge($page['#cache']['tags'] ?? [], ['taxonomy_term_list', 'config:minhtriet.settings']);
+  $page['#cache']['contexts'][] = 'user.roles:authenticated';
+}
+
+/**
+ * Implements hook_preprocess_HOOK() cho node.
+ */
+function minhtriet_preprocess_node(&$variables) {
+  $node = $variables['node'];
+  if ($node->bundle() === 'san_pham' && $variables['view_mode'] === 'full') {
+    $catalog = \Drupal::service('minhtriet.catalog');
+    $variables['p'] = $catalog->detail($node);
+    $variables['shop'] = $catalog->shop();
+    $variables['#cache']['tags'] = array_merge($variables['#cache']['tags'] ?? [], Catalog::TAGS);
+  }
+}
+
+/**
+ * Implements hook_page_attachments_alter(): mô tả cho công cụ tìm kiếm.
+ */
+function minhtriet_page_attachments_alter(array &$page) {
+  $node = \Drupal::routeMatch()->getParameter('node');
+  if ($node instanceof NodeInterface && $node->bundle() === 'san_pham' && !$node->get('field_sp_mo_ta')->isEmpty()) {
+    $text = trim(preg_replace('/\s+/u', ' ', strip_tags($node->get('field_sp_mo_ta')->value)));
+    $page['#attached']['html_head'][] = [['#tag' => 'meta', '#attributes' => ['name' => 'description', 'content' => mb_substr($text, 0, 160)]], 'mt_description'];
+  }
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter(): chữ tiếng Việt trong bộ lọc của các trang quản lý.
+ */
+function minhtriet_form_views_exposed_form_alter(&$form, FormStateInterface $form_state) {
+  $view = $form_state->get('view');
+  if (!$view || !str_starts_with((string) $view->id(), 'mt_')) {
+    return;
+  }
+  foreach (['hien_thi', 'ban_chay', 'da_tra_loi'] as $k) {
+    if (isset($form[$k]['#options'])) {
+      $form[$k]['#options'] = ['All' => 'Tất cả', '1' => 'Có', '0' => 'Không'];
+    }
+  }
+  foreach (['danh_muc', 'loai', 'thuong_hieu', 'trang_thai', 'cach_nhan'] as $k) {
+    if (isset($form[$k]['#options']['All'])) {
+      $form[$k]['#options']['All'] = 'Tất cả';
+    }
+  }
+  foreach (['gia', 'tien'] as $k) {
+    foreach (['min' => 'Từ', 'max' => 'Đến'] as $m => $label) {
+      foreach ([$k, $k . '_wrapper'] as $w) {
+        if ($w === $k && isset($form[$k][$m])) {
+          $form[$k][$m]['#title'] = $label;
+          $form[$k][$m]['#size'] = 10;
+        }
+        elseif (isset($form[$w][$k][$m])) {
+          $form[$w][$k][$m]['#title'] = $label;
+          $form[$w][$k][$m]['#size'] = 10;
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Các trạng thái đơn hàng cho bộ lọc.
+ */
+function minhtriet_order_status_options(): array {
+  return Catalog::STATUS;
+}
+
+/**
+ * Các cách nhận hàng cho bộ lọc.
+ */
+function minhtriet_order_receive_options(): array {
+  return ['ship' => 'Giao tận nơi', 'store' => 'Nhận tại cửa hàng'];
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_presave(): viết hoa mã, tự tạo mã nếu bỏ trống.
+ */
+function minhtriet_node_presave(NodeInterface $node) {
+  if ($node->bundle() === 'san_pham' && $node->hasField('field_sp_ma')) {
+    $code = mb_strtoupper(trim((string) $node->get('field_sp_ma')->value));
+    $node->set('field_sp_ma', $code !== '' ? $code : Installer::nextCode());
+    Catalog::fillPrice($node);
+  }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_insert(): tự tạo đường dẫn đẹp cho sản phẩm mới.
+ */
+function minhtriet_node_insert(NodeInterface $node) {
+  if ($node->bundle() !== 'san_pham' || !empty($node->path->alias)) {
+    return;
+  }
+  $slug = trim(preg_replace('/[^a-z0-9]+/', '-', Catalog::plain($node->label())), '-') ?: 'sp-' . $node->id();
+  $alias = '/san-pham/' . mb_substr($slug, 0, 90);
+  $storage = \Drupal::entityTypeManager()->getStorage('path_alias');
+  if ($storage->loadByProperties(['alias' => $alias])) {
+    $alias .= '-' . $node->id();
+  }
+  $storage->create(['path' => '/node/' . $node->id(), 'alias' => $alias, 'langcode' => $node->language()->getId()])->save();
+}
+
+/**
+ * Implements hook_entity_bundle_field_info_alter(): kiểm tra bảng giá sỉ khi lưu.
+ */
+function minhtriet_entity_bundle_field_info_alter(&$fields, EntityTypeInterface $entity_type, $bundle) {
+  if ($entity_type->id() === 'node' && $bundle === 'san_pham' && isset($fields['field_sp_ma'])) {
+    $fields['field_sp_ma']->addConstraint('MinhTrietMaSanPham');
+  }
+  if ($entity_type->id() === 'node' && $bundle === 'san_pham' && isset($fields['field_sp_gia_si'])) {
+    $fields['field_sp_gia_si']->addConstraint('MinhTrietGiaSi');
+  }
+}
+
+/**
+ * Implements hook_mail().
+ */
+function minhtriet_mail($key, &$message, $params) {
+  $message['subject'] = $params['subject'];
+  $message['body'][] = $params['body'];
+}

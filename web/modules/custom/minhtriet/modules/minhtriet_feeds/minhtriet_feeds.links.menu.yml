@@ -1,0 +1,12 @@
+minhtriet_feeds.add:
+  title: 'Nhập bằng Feeds'
+  description: 'Tải file CSV lên và nhập bằng Feeds.'
+  url: 'internal:/feed/add/nhap_san_pham'
+  parent: minhtriet.dashboard
+  weight: 6
+minhtriet_feeds.list:
+  title: 'Các lần nhập Feeds'
+  description: 'Chạy lại, xem nhật ký các lần nhập.'
+  url: 'internal:/admin/content/feed'
+  parent: minhtriet.dashboard
+  weight: 7

@@ -1,0 +1,137 @@
+<?php
+
+namespace Drupal\minhtriet\Controller;
+
+use Drupal\Core\Controller\ControllerBase;
+use Drupal\minhtriet\Catalog;
+use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\HttpFoundation\Request;
+
+/**
+ * Các trang của cửa hàng.
+ */
+class ShopController extends ControllerBase {
+
+  public function __construct(protected Catalog $catalog) {}
+
+  /**
+   * {@inheritdoc}
+   */
+  public static function create(ContainerInterface $container) {
+    return new static($container->get('minhtriet.catalog'));
+  }
+
+  /**
+   * Khung dựng chung.
+   */
+  protected function page(string $name, array $data = [], array $cache = []): array {
+    return [
+      '#theme' => 'mt_' . $name,
+      '#shop' => $this->catalog->shop(),
+      '#assets' => base_path() . \Drupal::service('extension.list.theme')->getPath('minhtriet_theme') . '/img',
+      '#data' => $data,
+      '#cache' => $cache + ['tags' => array_merge(Catalog::TAGS, ['node_list:muc_noi_dung'])],
+    ];
+  }
+
+  /**
+   * Link dịch vụ in ấn: sản phẩm đầu tiên của danh mục in ấn.
+   */
+  protected function printing(array $products): string {
+    foreach ($products as $p) {
+      if ($p['cat'] === 'in-an-photocopy') {
+        return $p['url'];
+      }
+    }
+    return \Drupal\Core\Url::fromRoute('minhtriet.contact')->toString();
+  }
+
+  /**
+   * Trang chủ.
+   */
+  public function home() {
+    $all = $this->catalog->products();
+    return $this->page('home', ['cats' => $this->catalog->categories(), 'hot' => array_slice(array_filter($all, fn($p) => $p['hot']), 0, 9), 'printing' => $this->printing($all)]);
+  }
+
+  /**
+   * Giới thiệu, khuyến mãi, chính sách.
+   */
+  public function about() {
+    $all = $this->catalog->products();
+    $sale = array_filter($all, fn($p) => $p['off']);
+    usort($sale, fn($a, $b) => $b['off'] <=> $a['off']);
+    return $this->page('about', [
+      'sale' => array_slice($sale, 0, 8),
+      'max' => $sale ? $sale[0]['off'] : 0,
+      'printing' => $this->printing($all),
+      'policies' => $this->catalog->sections('chinh_sach'),
+      'faqs' => $this->catalog->sections('hoi_dap'),
+      'intro' => $this->catalog->sections('gioi_thieu'),
+    ]);
+  }
+
+  /**
+   * Danh sách sản phẩm. Bộ lọc chạy bằng app.js, máy chủ dựng sẵn kết quả ban đầu.
+   */
+  public function list(Request $request) {
+    $cat = $this->catalog->categories()[$request->query->getString('cat')] ?? NULL;
+    $q = trim($request->query->getString('q'));
+    $words = preg_split('/\s+/', Catalog::plain($q), -1, PREG_SPLIT_NO_EMPTY);
+    $list = array_filter($this->catalog->products(), function ($p) use ($cat, $words) {
+      $text = Catalog::plain(implode(' ', [$p['ma'], $p['name'], ...$p['type'], $p['brand'], $p['catName']]));
+      foreach ($words as $w) {
+        if (!str_contains($text, $w)) {
+          return FALSE;
+        }
+      }
+      return !$cat || $p['cat'] === $cat['slug'];
+    });
+    return $this->page('list', ['title' => $this->listTitle($request), 'cat' => $cat, 'products' => $list], ['contexts' => ['url.query_args'], 'tags' => Catalog::TAGS]);
+  }
+
+  /**
+   * Tiêu đề trang danh sách.
+   */
+  public function listTitle(Request $request): string {
+    $q = trim($request->query->getString('q'));
+    return $q !== '' ? 'Kết quả cho “' . $q . '”' : ($this->catalog->categories()[$request->query->getString('cat')]['name'] ?? ($request->query->get('sale') ? 'Khuyến mãi' : 'Tất cả sản phẩm'));
+  }
+
+  /**
+   * Đặt hàng.
+   */
+  public function checkout() {
+    $user = $this->currentUser();
+    return $this->page('checkout', ['email' => $user->isAuthenticated() ? $user->getEmail() : ''], ['contexts' => ['user'], 'tags' => Catalog::TAGS]);
+  }
+
+  /**
+   * Đơn hàng: tài khoản đăng nhập xem đơn trên máy chủ, khách xem đơn lưu ở trình duyệt.
+   */
+  public function orders() {
+    $rows = [];
+    if ($this->currentUser()->isAuthenticated()) {
+      $res = \Drupal::database()->select('minhtriet_order', 'o')->fields('o')->condition('uid', $this->currentUser()->id())->orderBy('oid', 'DESC')->range(0, 100)->execute();
+      foreach ($res as $o) {
+        $rows[] = ['items' => json_decode($o->items, TRUE), 'status' => Catalog::STATUS[$o->status] ?? $o->status, 'date' => Catalog::date((int) $o->created)] + (array) $o;
+      }
+    }
+    return $this->page('orders', ['user' => $this->currentUser()->isAuthenticated(), 'rows' => $rows], ['max-age' => 0]);
+  }
+
+  /**
+   * Liên hệ.
+   */
+  public function contact() {
+    return $this->page('contact');
+  }
+
+  /**
+   * Yêu thích.
+   */
+  public function wishlist() {
+    return $this->page('wishlist');
+  }
+
+}

@@ -1,0 +1,858 @@
+{
+ "CATEGORIES": [
+  {
+   "slug": "sach-giao-trinh",
+   "name": "Sách - Giáo trình",
+   "short": "Sách - Giáo trình",
+   "img": "sach-dm.jpg",
+   "desc": "Sách giáo khoa, giáo trình và sách tham khảo."
+  },
+  {
+   "slug": "van-phong-pham",
+   "name": "Văn phòng phẩm",
+   "short": "Văn phòng phẩm",
+   "img": "vpp-dm.jpg",
+   "desc": "Bút viết, tập vở, giấy in, bấm kim, keo dán và phụ kiện bàn làm việc."
+  },
+  {
+   "slug": "do-dung-hoc-tap",
+   "name": "Đồ dùng học tập",
+   "short": "Đồ dùng học tập",
+   "img": "dodung-dm.jpg",
+   "desc": "Máy tính, thước, ê ke và dụng cụ cho học sinh."
+  },
+  {
+   "slug": "dung-cu-ve",
+   "name": "Dụng cụ vẽ - Mỹ thuật",
+   "short": "Dụng cụ vẽ Mỹ thuật",
+   "img": "ve-dm.jpg",
+   "desc": "Màu nước, cọ vẽ, bảng pha màu."
+  },
+  {
+   "slug": "thiet-bi-van-phong",
+   "name": "Thiết bị văn phòng",
+   "short": "Thiết bị văn phòng",
+   "img": "tb-dm.jpg",
+   "desc": "Máy in và thiết bị cho văn phòng."
+  },
+  {
+   "slug": "in-an-photocopy",
+   "name": "In ấn - Photocopy",
+   "short": "In ấn Photocopy - Scan",
+   "img": "copy-dm.jpg",
+   "desc": "In màu, in trắng đen, photocopy, scan, ép plastic, đóng gáy."
+  },
+  {
+   "slug": "do-nhua",
+   "name": "Đồ nhựa - Đồ dùng khác",
+   "short": "Đồ nhựa Đồ dùng khác",
+   "img": "nhua-dm.jpg",
+   "desc": "Rổ, khay và đồ dùng gia đình."
+  },
+  {
+   "slug": "balo-cap-tui",
+   "name": "Balo - Cặp - Túi",
+   "short": "Balo - Cặp - Túi",
+   "img": "balo-dm.jpg",
+   "desc": "Balo, cặp và túi cho học sinh, sinh viên."
+  },
+  {
+   "slug": "qua-tang",
+   "name": "Quà tặng",
+   "short": "Quà tặng Đồ lưu niệm",
+   "img": "qua-dm.jpg",
+   "desc": "Quà tặng, đồ lưu niệm và dịch vụ gói quà."
+  }
+ ],
+ "PRODUCTS": [
+  {
+   "id": "tap-hoc-sinh-96-trang",
+   "name": "Tập học sinh 96 trang",
+   "cat": "van-phong-pham",
+   "type": [
+    "Sổ - Tập - Vở"
+   ],
+   "brand": "Khác",
+   "origin": "Việt Nam",
+   "price": 8000,
+   "old": 9000,
+   "off": 10,
+   "reviews": 32,
+   "hot": true,
+   "images": [
+    "notebook.jpg"
+   ],
+   "sizes": [
+    {
+     "name": "96 trang",
+     "price": 8000,
+     "old": 9000
+    },
+    {
+     "name": "200 trang",
+     "price": 15000,
+     "old": 0
+    }
+   ],
+   "desc": "Tập kẻ ô ly cho học sinh, bìa in hình nhiều màu. Giấy viết không lem với bút bi và bút máy thông dụng.",
+   "points": [
+    "Bìa nhiều màu, giao ngẫu nhiên",
+    "Có thể chọn màu khi ghi chú đơn hàng"
+   ],
+   "wholesale": [
+    {
+     "qty": 20,
+     "price": 7500,
+     "size": "96 trang"
+    },
+    {
+     "qty": 100,
+     "price": 7000,
+     "size": "96 trang"
+    },
+    {
+     "qty": 20,
+     "price": 14000,
+     "size": "200 trang"
+    }
+   ]
+  },
+  {
+   "id": "but-bi-thien-long-tl-027",
+   "name": "Bút bi Thiên Long TL-027",
+   "cat": "van-phong-pham",
+   "type": [
+    "Bút viết"
+   ],
+   "brand": "Thiên Long",
+   "origin": "Việt Nam",
+   "price": 5000,
+   "reviews": 58,
+   "hot": true,
+   "images": [
+    "pens.jpg"
+   ],
+   "desc": "Bút bi bấm, thân trong, nét thanh. Phù hợp ghi chép hằng ngày ở lớp học và văn phòng.",
+   "points": [
+    "Mực xanh",
+    "Có đệm cao su chỗ cầm bút"
+   ],
+   "wholesale": [
+    {
+     "qty": 20,
+     "price": 4500,
+     "size": null
+    },
+    {
+     "qty": 100,
+     "price": 4200,
+     "size": null
+    }
+   ]
+  },
+  {
+   "id": "giay-double-a-70gsm",
+   "name": "Giấy A4 Double A 70gsm",
+   "cat": "van-phong-pham",
+   "type": [
+    "Giấy in"
+   ],
+   "brand": "Double A",
+   "origin": "Thái Lan",
+   "price": 115000,
+   "old": 121000,
+   "off": 5,
+   "reviews": 41,
+   "hot": true,
+   "images": [
+    "paper.jpg",
+    "thung.png",
+    "kho-giay.png"
+   ],
+   "sizes": [
+    {
+     "name": "A4",
+     "price": 115000,
+     "old": 121000
+    },
+    {
+     "name": "A3",
+     "price": 230000,
+     "old": 242000
+    },
+    {
+     "name": "A5",
+     "price": 59000,
+     "old": 62000
+    }
+   ],
+   "desc": "Giấy in Double A 70gsm dùng hằng ngày cho văn phòng, trường học và gia đình. Bề mặt láng, giấy trắng, chạy được trên máy in laser, máy in phun và máy photocopy.",
+   "points": [
+    "In tài liệu, đề thi, hợp đồng",
+    "In một mặt hoặc hai mặt",
+    "Để nơi khô ráo, tránh nắng trực tiếp"
+   ],
+   "specs": {
+    "Định lượng": "70 g/m²",
+    "Quy cách": "500 tờ / ream, 5 ream / thùng"
+   },
+   "wholesale": [
+    {
+     "qty": 10,
+     "price": 112000,
+     "size": "A4"
+    },
+    {
+     "qty": 50,
+     "price": 109000,
+     "size": "A4"
+    },
+    {
+     "qty": 10,
+     "price": 224000,
+     "size": "A3"
+    },
+    {
+     "qty": 20,
+     "price": 56000,
+     "size": "A5"
+    }
+   ]
+  },
+  {
+   "id": "balo-hoc-sinh-cao-cap",
+   "name": "Balo học sinh cao cấp",
+   "cat": "balo-cap-tui",
+   "type": [
+    "Balo"
+   ],
+   "brand": "Khác",
+   "origin": "Việt Nam",
+   "price": 320000,
+   "old": 380000,
+   "off": 15,
+   "reviews": 19,
+   "hot": true,
+   "images": [
+    "balo.jpg"
+   ],
+   "sizes": [
+    {
+     "name": "M",
+     "price": 320000,
+     "old": 380000
+    },
+    {
+     "name": "L",
+     "price": 350000,
+     "old": 410000
+    }
+   ],
+   "desc": "Balo nhiều ngăn cho học sinh, quai đeo có đệm, có ngăn bình nước hai bên.",
+   "points": [
+    "Ngăn chính rộng, đựng được sách khổ A4",
+    "Ngăn phụ phía trước có khóa kéo"
+   ]
+  },
+  {
+   "id": "bo-mau-nuoc-24-mau",
+   "name": "Bộ màu nước 24 màu",
+   "cat": "dung-cu-ve",
+   "type": [
+    "Màu vẽ"
+   ],
+   "brand": "Khác",
+   "origin": "Trung Quốc",
+   "price": 95000,
+   "reviews": 26,
+   "hot": true,
+   "images": [
+    "mau.jpg"
+   ],
+   "desc": "Bộ màu nước dạng nén trong hộp nhựa, nắp hộp dùng làm khay pha màu.",
+   "points": [
+    "Phù hợp học sinh tập vẽ",
+    "Dễ rửa cọ bằng nước"
+   ]
+  },
+  {
+   "id": "may-in-da-nang-canon",
+   "name": "Máy in đa năng Canon",
+   "cat": "thiet-bi-van-phong",
+   "type": [
+    "Máy in"
+   ],
+   "brand": "Canon",
+   "origin": "Việt Nam",
+   "price": 2950000,
+   "old": 3200000,
+   "off": 8,
+   "reviews": 12,
+   "hot": true,
+   "images": [
+    "mayin.jpg"
+   ],
+   "desc": "Máy in đa năng in, scan và photocopy cho gia đình và văn phòng nhỏ.",
+   "points": [
+    "In màu và trắng đen",
+    "Hỗ trợ cài đặt khi mua tại cửa hàng"
+   ]
+  },
+  {
+   "id": "but-da-quang-3-mau",
+   "name": "Bút dạ quang Thiên Long, bộ 3 màu",
+   "cat": "van-phong-pham",
+   "type": [
+    "Bút viết"
+   ],
+   "brand": "Thiên Long",
+   "origin": "Việt Nam",
+   "price": 27000,
+   "reviews": 24,
+   "images": [
+    "daquang.png"
+   ],
+   "desc": "Bộ 3 bút dạ quang vàng, xanh lá, hồng để đánh dấu tài liệu.",
+   "points": [
+    "Đầu bút xiên, tô được nét to và nhỏ"
+   ]
+  },
+  {
+   "id": "but-long-bang-3-mau",
+   "name": "Bút lông bảng Thiên Long, bộ 3 màu",
+   "cat": "van-phong-pham",
+   "type": [
+    "Bút viết"
+   ],
+   "brand": "Thiên Long",
+   "origin": "Việt Nam",
+   "price": 30000,
+   "old": 33000,
+   "reviews": 21,
+   "images": [
+    "longbang.png"
+   ],
+   "desc": "Bộ 3 bút lông viết bảng trắng màu xanh, đỏ, đen.",
+   "points": [
+    "Xóa được bằng bông lau bảng"
+   ]
+  },
+  {
+   "id": "bam-kim-so-10-max",
+   "name": "Bấm kim số 10 MAX",
+   "cat": "van-phong-pham",
+   "type": [
+    "Bấm kim - Bấm lỗ",
+    "Sản phẩm MAX"
+   ],
+   "brand": "MAX",
+   "origin": "Nhật Bản",
+   "price": 85000,
+   "reviews": 17,
+   "images": [
+    "bamkim.png"
+   ],
+   "desc": "Bấm kim cầm tay dùng kim số 10, gọn nhẹ cho bàn làm việc.",
+   "points": [
+    "Dùng kim số 10"
+   ]
+  },
+  {
+   "id": "kep-buom",
+   "name": "Kẹp bướm, hộp 12 cái",
+   "cat": "van-phong-pham",
+   "type": [
+    "Các loại khác"
+   ],
+   "brand": "Deli",
+   "origin": "Trung Quốc",
+   "price": 18000,
+   "reviews": 15,
+   "images": [
+    "kepbuom.png"
+   ],
+   "sizes": [
+    {
+     "name": "19 mm",
+     "price": 18000
+    },
+    {
+     "name": "25 mm",
+     "price": 22000
+    },
+    {
+     "name": "32 mm",
+     "price": 28000
+    }
+   ],
+   "desc": "Kẹp bướm thép kẹp tài liệu, dùng lại nhiều lần.",
+   "points": [
+    "Hộp 12 cái"
+   ]
+  },
+  {
+   "id": "giay-note-3-mau",
+   "name": "Giấy note 3 màu 76 x 76 mm",
+   "cat": "van-phong-pham",
+   "type": [
+    "Các loại khác"
+   ],
+   "brand": "Deli",
+   "origin": "Trung Quốc",
+   "price": 22000,
+   "old": 25000,
+   "reviews": 28,
+   "images": [
+    "note.png"
+   ],
+   "desc": "Giấy ghi chú có keo dán, 3 màu vàng, hồng, xanh.",
+   "points": [
+    "Dán và gỡ không để lại vết keo trên giấy"
+   ]
+  },
+  {
+   "id": "bang-keo-trong",
+   "name": "Băng keo trong 48 mm",
+   "cat": "van-phong-pham",
+   "type": [
+    "Các loại khác"
+   ],
+   "brand": "Khác",
+   "origin": "Việt Nam",
+   "price": 15000,
+   "reviews": 36,
+   "images": [
+    "bangkeo.png"
+   ],
+   "desc": "Băng keo trong bản 48 mm để dán thùng và gói hàng.",
+   "points": [
+    "Bản rộng 48 mm"
+   ],
+   "wholesale": [
+    {
+     "qty": 12,
+     "price": 13500,
+     "size": null
+    },
+    {
+     "qty": 72,
+     "price": 12500,
+     "size": null
+    }
+   ]
+  },
+  {
+   "id": "keo-kho-ho-nuoc",
+   "name": "Keo khô và hồ nước, bộ 2 món",
+   "cat": "van-phong-pham",
+   "type": [
+    "Các loại khác"
+   ],
+   "brand": "Thiên Long",
+   "origin": "Việt Nam",
+   "price": 16000,
+   "reviews": 13,
+   "images": [
+    "keo.png"
+   ],
+   "desc": "Một thỏi keo khô và một chai hồ nước cho học sinh làm thủ công.",
+   "points": [
+    "Dán giấy, bìa"
+   ]
+  },
+  {
+   "id": "keo-van-phong-18cm",
+   "name": "Kéo văn phòng lưỡi thép 18 cm",
+   "cat": "van-phong-pham",
+   "type": [
+    "Dao - Kéo - Thước"
+   ],
+   "brand": "Deli",
+   "origin": "Trung Quốc",
+   "price": 35000,
+   "old": 39000,
+   "reviews": 19,
+   "images": [
+    "keoc.png"
+   ],
+   "desc": "Kéo lưỡi thép, cán nhựa, cắt giấy và bìa.",
+   "points": [
+    "Dài 18 cm",
+    "Để xa tầm tay trẻ nhỏ"
+   ]
+  },
+  {
+   "id": "the-ten-day-deo",
+   "name": "Thẻ tên kèm dây đeo",
+   "cat": "van-phong-pham",
+   "type": [
+    "Bảng tên"
+   ],
+   "brand": "Khác",
+   "origin": "Việt Nam",
+   "price": 12000,
+   "reviews": 22,
+   "images": [
+    "thten.png"
+   ],
+   "desc": "Bao thẻ nhựa trong kèm dây đeo cho nhân viên, học sinh, sự kiện.",
+   "points": [
+    "Nhận in thẻ theo yêu cầu"
+   ],
+   "wholesale": [
+    {
+     "qty": 50,
+     "price": 10500,
+     "size": null
+    },
+    {
+     "qty": 200,
+     "price": 9500,
+     "size": null
+    }
+   ]
+  },
+  {
+   "id": "but-chi-mau",
+   "name": "Bút chì màu kèm hộp cắm bút",
+   "cat": "van-phong-pham",
+   "type": [
+    "Bút viết"
+   ],
+   "brand": "Khác",
+   "origin": "Việt Nam",
+   "price": 49000,
+   "reviews": 14,
+   "images": [
+    "vpp-dm.jpg"
+   ],
+   "desc": "Bút chì màu kèm hộp cắm bút lưới kim loại để bàn.",
+   "points": [
+    "Hộp cắm dùng lại được"
+   ]
+  },
+  {
+   "id": "bo-sach-tham-khao",
+   "name": "Bộ sách tham khảo theo lớp",
+   "cat": "sach-giao-trinh",
+   "type": [
+    "Sách tham khảo"
+   ],
+   "brand": "Khác",
+   "origin": "Việt Nam",
+   "price": null,
+   "reviews": 9,
+   "images": [
+    "sach-dm.jpg"
+   ],
+   "desc": "Sách tham khảo theo từng lớp và môn học. Nhắn tên sách hoặc lớp để cửa hàng báo giá và tình trạng còn hàng.",
+   "points": [
+    "Nhận đặt sách theo danh sách của trường"
+   ]
+  },
+  {
+   "id": "bo-may-tinh-thuoc-eke",
+   "name": "Bộ máy tính, thước và ê ke",
+   "cat": "do-dung-hoc-tap",
+   "type": [
+    "Bộ dụng cụ"
+   ],
+   "brand": "Khác",
+   "origin": "Trung Quốc",
+   "price": 89000,
+   "old": 99000,
+   "reviews": 16,
+   "images": [
+    "dodung-dm.jpg"
+   ],
+   "desc": "Bộ gồm máy tính bỏ túi, thước thẳng và ê ke cho học sinh.",
+   "points": [
+    "Máy tính 4 phép tính cơ bản"
+   ]
+  },
+  {
+   "id": "bo-co-ve-bang-pha-mau",
+   "name": "Bộ cọ vẽ kèm bảng pha màu",
+   "cat": "dung-cu-ve",
+   "type": [
+    "Cọ vẽ"
+   ],
+   "brand": "Khác",
+   "origin": "Trung Quốc",
+   "price": 75000,
+   "reviews": 11,
+   "images": [
+    "ve-dm.jpg"
+   ],
+   "desc": "Bộ cọ nhiều cỡ và bảng pha màu bằng gỗ cho lớp vẽ.",
+   "points": [
+    "Dùng với màu nước hoặc acrylic"
+   ]
+  },
+  {
+   "id": "may-in-phun-mau",
+   "name": "Máy in phun màu để bàn",
+   "cat": "thiet-bi-van-phong",
+   "type": [
+    "Máy in"
+   ],
+   "brand": "Canon",
+   "origin": "Việt Nam",
+   "price": 2450000,
+   "reviews": 8,
+   "images": [
+    "tb-dm.jpg"
+   ],
+   "desc": "Máy in phun màu khổ A4 cho gia đình và văn phòng nhỏ.",
+   "points": [
+    "In khổ A4"
+   ]
+  },
+  {
+   "id": "dich-vu-photocopy",
+   "name": "Photocopy, in tài liệu theo yêu cầu",
+   "cat": "in-an-photocopy",
+   "type": [
+    "Dịch vụ in"
+   ],
+   "brand": "Minh Triết",
+   "origin": "Việt Nam",
+   "price": null,
+   "reviews": 27,
+   "images": [
+    "copy-dm.jpg",
+    "copier.jpg"
+   ],
+   "desc": "Photocopy, in màu, in trắng đen, scan, ép plastic và đóng gáy. Gửi file qua Zalo, ghi rõ khổ giấy, số bản và cách đóng gáy.",
+   "points": [
+    "Số lượng nhiều có giá riêng",
+    "Không áp dụng đổi trả với tài liệu in theo yêu cầu"
+   ]
+  },
+  {
+   "id": "ro-nhua-3-mau",
+   "name": "Rổ nhựa đựng đồ, bộ 3 màu",
+   "cat": "do-nhua",
+   "type": [
+    "Rổ - Khay"
+   ],
+   "brand": "Khác",
+   "origin": "Việt Nam",
+   "price": 69000,
+   "reviews": 10,
+   "images": [
+    "nhua-dm.jpg"
+   ],
+   "desc": "Bộ 3 rổ nhựa màu hồng, xanh dương, xanh lá để đựng đồ dùng.",
+   "points": [
+    "Rửa được bằng nước"
+   ]
+  },
+  {
+   "id": "balo-hoc-sinh-co-ban",
+   "name": "Balo học sinh cơ bản",
+   "cat": "balo-cap-tui",
+   "type": [
+    "Balo"
+   ],
+   "brand": "Khác",
+   "origin": "Việt Nam",
+   "price": 240000,
+   "reviews": 15,
+   "images": [
+    "balo-dm.jpg"
+   ],
+   "desc": "Balo gọn nhẹ một ngăn chính, một ngăn trước.",
+   "points": [
+    "Màu xanh đậm, viền đỏ"
+   ]
+  },
+  {
+   "id": "hop-qua-goi-san",
+   "name": "Hộp quà gói sẵn",
+   "cat": "qua-tang",
+   "type": [
+    "Hộp quà"
+   ],
+   "brand": "Minh Triết",
+   "origin": "Việt Nam",
+   "price": 45000,
+   "reviews": 18,
+   "images": [
+    "qua-dm.jpg"
+   ],
+   "desc": "Hộp quà thắt nơ, có thể chọn món bên trong tại cửa hàng.",
+   "points": [
+    "Giá chưa gồm món quà bên trong"
+   ]
+  }
+ ],
+ "MENU": [
+  "sach-giao-trinh",
+  "van-phong-pham",
+  "do-dung-hoc-tap",
+  "thiet-bi-van-phong",
+  "in-an-photocopy",
+  "balo-cap-tui",
+  "qua-tang"
+ ],
+ "TYPES": [
+  {
+   "name": "Bút viết",
+   "cat": "van-phong-pham",
+   "children": [
+    "Bút bi",
+    "Bút chì",
+    "Bút máy",
+    "Bút dạ quang",
+    "Bút lông bảng",
+    "Bút lông dầu",
+    "Bút kim",
+    "Bút xoá",
+    "Mực bút"
+   ]
+  },
+  {
+   "name": "Bảng tên",
+   "cat": "van-phong-pham",
+   "children": [
+    "Thẻ tên",
+    "Dây đeo - kẹp",
+    "Bảng tên bìa",
+    "Bảng tên mica"
+   ]
+  },
+  {
+   "name": "Sổ - Tập - Vở",
+   "cat": "van-phong-pham",
+   "children": [
+    "Tập học sinh",
+    "Vở ô ly",
+    "Sổ lò xo",
+    "Sổ tay"
+   ]
+  },
+  {
+   "name": "Bấm kim - Bấm lỗ",
+   "cat": "van-phong-pham",
+   "children": [
+    "Bấm kim số 10",
+    "Bấm kim số 3",
+    "Bấm kim đại",
+    "Bấm lỗ",
+    "Kim bấm",
+    "Kim bấm chuyên dụng"
+   ]
+  },
+  {
+   "name": "Giấy in",
+   "cat": "van-phong-pham",
+   "children": [
+    "Giấy A4",
+    "Giấy A3",
+    "Giấy A5"
+   ]
+  },
+  {
+   "name": "Dao - Kéo - Thước",
+   "cat": "van-phong-pham",
+   "children": [
+    "Thước kẻ",
+    "Ê ke",
+    "Thước đo",
+    "Dao rọc giấy",
+    "Dao NT Cutter",
+    "Kéo",
+    "Kéo văn phòng"
+   ]
+  },
+  {
+   "name": "Sản phẩm MAX",
+   "cat": "van-phong-pham",
+   "children": [
+    "Dập ghim MAX",
+    "Bấm kim MAX",
+    "Kim bấm MAX"
+   ]
+  },
+  {
+   "name": "Các loại khác",
+   "cat": "van-phong-pham",
+   "children": [
+    "Băng keo - Băng dính",
+    "Keo dán",
+    "Hồ khô - Hồ nước",
+    "Giấy note",
+    "Giấy nhãn - Decal",
+    "Ghim - Kẹp bướm",
+    "Hộp cắm bút",
+    "Khay đựng tài liệu"
+   ]
+  }
+ ],
+ "SECTIONS": [
+  {
+   "nhom": "chinh_sach",
+   "ten": "Giao hàng",
+   "tieude": "Giao hàng toàn quốc",
+   "ma": "cs-giao-hang",
+   "html": "<ul><li>Nhận giao hàng đến tất cả tỉnh, thành trong nước, hoặc nhận trực tiếp tại cửa hàng.</li><li>Nội thành TP.HCM: [thời gian giao]. Tỉnh thành khác: [thời gian giao].</li><li>Phí giao hàng: [mức phí]. Miễn phí cho đơn từ [giá trị đơn].</li><li>Nhân viên gọi xác nhận đơn và phí giao trước khi gửi hàng.</li></ul>"
+  },
+  {
+   "nhom": "chinh_sach",
+   "ten": "Đổi trả",
+   "tieude": "Đổi trả trong 7 ngày",
+   "ma": "cs-doi-tra",
+   "html": "<ul><li>Đổi trả trong 7 ngày kể từ ngày nhận hàng.</li><li>Sản phẩm còn nguyên tem, bao bì, chưa qua sử dụng và có hóa đơn hoặc mã đơn hàng.</li><li>Hàng lỗi hoặc giao sai: cửa hàng chịu phí vận chuyển hai chiều.</li><li>Không áp dụng cho tài liệu in ấn, photocopy theo yêu cầu.</li></ul>"
+  },
+  {
+   "nhom": "chinh_sach",
+   "ten": "Thanh toán",
+   "tieude": "Hình thức thanh toán",
+   "ma": "cs-thanh-toan",
+   "html": "<ul><li>Tiền mặt khi nhận hàng (COD) hoặc tại quầy.</li><li>Chuyển khoản ngân hàng: [tên ngân hàng, số tài khoản, chủ tài khoản].</li><li>Xuất hóa đơn cho công ty, trường học: ghi thông tin xuất hóa đơn khi đặt hàng.</li></ul>"
+  },
+  {
+   "nhom": "chinh_sach",
+   "ten": "Bảo mật",
+   "tieude": "Bảo mật thông tin",
+   "ma": "cs-bao-mat",
+   "html": "<ul><li>Họ tên, số điện thoại và địa chỉ chỉ dùng để xác nhận và giao đơn hàng.</li><li>Không bán hoặc chia sẻ thông tin cho bên thứ ba ngoài đơn vị vận chuyển.</li><li>Giỏ hàng, yêu thích và thông tin người nhận được lưu trên trình duyệt của bạn để lần sau không phải nhập lại.</li></ul>"
+  },
+  {
+   "nhom": "chinh_sach",
+   "ten": "Điều khoản",
+   "tieude": "Điều khoản sử dụng",
+   "ma": "cs-dieu-khoan",
+   "html": "<ul><li>Giá trên website là giá bán lẻ, có thể thay đổi theo chương trình khuyến mãi.</li><li>Đơn hàng có hiệu lực sau khi nhân viên xác nhận qua điện thoại hoặc Zalo.</li><li>Nếu sản phẩm tạm hết, cửa hàng báo lại và đề xuất sản phẩm tương đương.</li></ul>"
+  },
+  {
+   "nhom": "hoi_dap",
+   "ten": "Đặt hàng trên website như thế nào?",
+   "tieude": "",
+   "ma": "",
+   "html": "<p>Chọn sản phẩm, bấm \"Đặt hàng online qua Zalo\" hoặc thêm vào giỏ rồi điền form đặt hàng. Nhân viên gọi lại để xác nhận số lượng, phí giao và thời gian nhận.</p>"
+  },
+  {
+   "nhom": "hoi_dap",
+   "ten": "Tôi có thể gửi file để in từ xa không?",
+   "tieude": "",
+   "ma": "",
+   "html": "<p>Được. Gửi file qua Zalo hoặc email, ghi rõ khổ giấy, in màu hay trắng đen, số bản và cách đóng gáy.</p>"
+  },
+  {
+   "nhom": "hoi_dap",
+   "ten": "Cửa hàng có xuất hóa đơn không?",
+   "tieude": "",
+   "ma": "",
+   "html": "<p>Có. Đánh dấu \"Xuất hóa đơn\" trong form đặt hàng và điền tên đơn vị, mã số thuế, địa chỉ.</p>"
+  },
+  {
+   "nhom": "gioi_thieu",
+   "ten": "Về Nhà Sách Minh Triết",
+   "tieude": "",
+   "ma": "",
+   "html": "<p>Công ty TNHH Giáo dục và Văn phòng phẩm Minh Triết là nhà sách kiêm cửa hàng văn phòng phẩm tại Tân Bình, TP. Hồ Chí Minh. Từ quyển tập, cây bút cho học sinh đến giấy in, máy in và vật tư cho văn phòng, bạn có thể tìm đủ ở một nơi.</p><p>Cửa hàng còn nhận in màu, in trắng đen, photocopy, scan, ép plastic và đóng gáy tài liệu.</p>"
+  }
+ ]
+}

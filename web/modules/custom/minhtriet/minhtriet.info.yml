@@ -1,0 +1,17 @@
+name: 'Minh Triết – Cửa hàng'
+type: module
+description: 'Sản phẩm, danh mục, đơn hàng, lời nhắn và dữ liệu mẫu cho Nhà Sách Minh Triết. Bật module này sẽ bật luôn giao diện.'
+package: 'Minh Triết'
+core_version_requirement: ^10.3 || ^11
+version: 1.2.0
+configure: minhtriet.dashboard
+dependencies:
+  - drupal:node
+  - drupal:taxonomy
+  - drupal:image
+  - drupal:file
+  - drupal:text
+  - drupal:options
+  - drupal:path
+  - drupal:block
+  - drupal:views
