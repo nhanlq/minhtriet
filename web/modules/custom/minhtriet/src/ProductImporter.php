@@ -25,7 +25,7 @@ class ProductImporter {
     'ma_san_pham' => 'Mã sản phẩm. Trùng mã đã có thì cập nhật, mã mới thì thêm sản phẩm. Bỏ trống sẽ thêm mới và tự tạo mã.',
     'ten' => 'Tên sản phẩm. Bắt buộc khi thêm mới.',
     'danh_muc' => 'Tên danh mục, đúng như trong trang Danh mục.',
-    'loai' => 'Loại sản phẩm, nhiều loại cách nhau bằng dấu ;',
+    'loai' => 'Loại sản phẩm, nhiều loại cách nhau bằng dấu ; Loại hai cấp ghi: Kẹp hồ sơ > Kẹp bướm. Loại mới sẽ được tạo thêm.',
     'thuong_hieu' => 'Thương hiệu. Tên mới sẽ được tạo thêm.',
     'xuat_xu' => 'Xuất xứ.',
     'gia' => 'Giá bán lẻ. Bỏ trống để hiện "Liên hệ".',
@@ -49,6 +49,11 @@ class ProductImporter {
    * Mục phân loại đã đọc, theo nhóm và tên viết thường.
    */
   protected array $terms = [];
+
+  /**
+   * Có tự tạo danh mục chưa có hay không.
+   */
+  public bool $createCategories = FALSE;
 
   public function __construct(
     protected EntityTypeManagerInterface $etm,
@@ -150,6 +155,10 @@ class ProductImporter {
     $errors = [];
     foreach ($node->validate() as $v) {
       $field = strtok($v->getPropertyPath(), '.');
+      if ($field === 'field_sp_danh_muc' && $dry && $node->get($field)->entity?->isNew()) {
+        // Danh mục sẽ được tạo khi nhập thật.
+        continue;
+      }
       $label = $node->hasField($field) ? $node->getFieldDefinition($field)->getLabel() . ': ' : '';
       $errors[] = strip_tags($label . ($v->getConstraint() instanceof NotNull ? 'bắt buộc phải có.' : $v->getMessage()));
     }
@@ -167,6 +176,11 @@ class ProductImporter {
         $node->setRevisionLogMessage('Nhập từ file CSV');
       }
       $node->save();
+      $cat = $node->get('field_sp_danh_muc')->entity;
+      if ($cat && $cat->get('field_dm_anh')->isEmpty() && !$node->get('field_sp_anh')->isEmpty()) {
+        // Danh mục chưa có ảnh thì mượn ảnh sản phẩm đầu tiên.
+        $cat->set('field_dm_anh', ['target_id' => $node->get('field_sp_anh')->target_id, 'alt' => ''])->save();
+      }
       $name = trim($node->get('field_sp_ma')->value . ' ' . $node->label());
     }
     return ['status' => $new ? 'moi' : 'cap_nhat', 'name' => $name, 'messages' => $warn];
@@ -190,16 +204,22 @@ class ProductImporter {
     }
     if ($has('danh_muc')) {
       $t = $get('danh_muc') === '' ? NULL : $this->term('danh_muc_sp', $get('danh_muc'), FALSE);
+      if (!$t && $get('danh_muc') !== '' && $this->createCategories) {
+        $t = $this->term('danh_muc_sp', $get('danh_muc'), TRUE, $dry, $this->categoryValues($get('danh_muc')));
+        $warn[] = ($dry ? 'Sẽ tạo danh mục mới "' : 'Đã tạo danh mục mới "') . $t->label() . '".';
+      }
       if (!$t && $get('danh_muc') !== '') {
         $warn[] = 'Không có danh mục "' . $get('danh_muc') . '". Hãy tạo danh mục trước hoặc sửa lại tên.';
       }
-      $n->set('field_sp_danh_muc', $t);
+      $n->set('field_sp_danh_muc', $t && $t->isNew() ? ['entity' => $t] : $t);
     }
     if ($has('loai')) {
-      $n->set('field_sp_loai', array_map(fn($x) => ['entity' => $this->term('loai_sp', $x, TRUE)], self::split($get('loai'))));
+      $cat = $n->get('field_sp_danh_muc')->entity;
+      $in = $cat && !$cat->isNew() ? ['field_loai_dm' => $cat->id()] : [];
+      $n->set('field_sp_loai', array_map(fn($x) => ['entity' => $this->term('loai_sp', $x, TRUE, $dry, $in)], self::split($get('loai'))));
     }
     if ($has('thuong_hieu')) {
-      $n->set('field_sp_thuong_hieu', $get('thuong_hieu') === '' ? NULL : ['entity' => $this->term('thuong_hieu', $get('thuong_hieu'), TRUE)]);
+      $n->set('field_sp_thuong_hieu', $get('thuong_hieu') === '' ? NULL : ['entity' => $this->term('thuong_hieu', $get('thuong_hieu'), TRUE, $dry)]);
     }
     if ($has('xuat_xu')) {
       $n->set('field_sp_xuat_xu', $get('xuat_xu') ?: NULL);
@@ -423,7 +443,11 @@ class ProductImporter {
       'ma_san_pham' => $v('field_sp_ma'),
       'ten' => (string) $n->label(),
       'danh_muc' => implode('', $label('field_sp_danh_muc')),
-      'loai' => self::join($label('field_sp_loai')),
+      'loai' => self::join(array_values(array_filter(array_map(function ($i) {
+        $t = $i->entity;
+        $up = $t?->get('parent')->entity;
+        return $t ? ($up ? $up->label() . ' > ' : '') . $t->label() : NULL;
+      }, iterator_to_array($n->get('field_sp_loai')))))),
       'thuong_hieu' => implode('', $label('field_sp_thuong_hieu')),
       'xuat_xu' => $v('field_sp_xuat_xu'),
       'gia' => $v('field_sp_gia'),
@@ -442,25 +466,63 @@ class ProductImporter {
   }
 
   /**
-   * Tìm mục phân loại theo tên, không phân biệt hoa thường.
+   * Khoá so tên: không phân biệt hoa thường và khoảng trắng thừa.
    */
-  protected function term(string $vid, string $name, bool $create): ?TermInterface {
+  protected static function key(string $name): string {
+    return mb_strtolower(trim(preg_replace('/\s+/u', ' ', $name)));
+  }
+
+  /**
+   * Tìm mục phân loại theo tên hoặc "Nhóm > Mục con".
+   */
+  protected function term(string $vid, string $name, bool $create, bool $dry = FALSE, array $values = [], bool $top = FALSE): ?TermInterface {
     if (!isset($this->terms[$vid])) {
       $this->terms[$vid] = [];
       $s = $this->etm->getStorage('taxonomy_term');
       foreach ($s->loadMultiple($s->getQuery()->accessCheck(FALSE)->condition('vid', $vid)->sort('tid', 'DESC')->execute()) as $t) {
-        $k = mb_strtolower($t->label());
+        $k = self::key($t->label());
+        $up = $t->get('parent')->entity;
+        if ($up) {
+          $this->terms[$vid][self::key($up->label()) . '>' . $k] = $t;
+        }
+        else {
+          $this->terms[$vid]['^' . $k] = $t;
+        }
         // Nhóm cấp trên được ưu tiên khi trùng tên với mục con.
-        if (!isset($this->terms[$vid][$k]) || !$t->get('parent')->target_id) {
+        if (!isset($this->terms[$vid][$k]) || !$up) {
           $this->terms[$vid][$k] = $t;
         }
       }
     }
-    $k = mb_strtolower($name);
+    $path = array_values(array_filter(array_map('trim', explode('>', $name)), fn($x) => $x !== ''));
+    $child = count($path) > 1;
+    $k = implode('>', array_map([self::class, 'key'], $child ? [$path[0], end($path)] : $path));
+    if ($top) {
+      // Đang tìm nhóm cha: chỉ nhận mục cấp trên cùng.
+      $k = '^' . $k;
+    }
     if (!isset($this->terms[$vid][$k]) && $create) {
-      $this->terms[$vid][$k] = $this->etm->getStorage('taxonomy_term')->create(['vid' => $vid, 'name' => $name]);
+      $parent = $child ? $this->term($vid, $path[0], TRUE, $dry, $values, TRUE) : NULL;
+      $t = $this->etm->getStorage('taxonomy_term')->create(['vid' => $vid, 'name' => preg_replace('/\s+/u', ' ', end($path))] + ($parent ? ['parent' => $parent->isNew() ? [['entity' => $parent]] : [$parent->id()]] : $values));
+      if (!$dry) {
+        $t->save();
+      }
+      $this->terms[$vid][$k] = $t;
+      if (!$child) {
+        $this->terms[$vid]['^' . ltrim($k, '^')] = $this->terms[$vid][ltrim($k, '^')] = $t;
+      }
     }
     return $this->terms[$vid][$k] ?? NULL;
+  }
+
+  /**
+   * Giá trị cho danh mục mới: mã đường dẫn, chưa đưa lên menu chính.
+   */
+  protected function categoryValues(string $name): array {
+    $slug = trim(preg_replace('/[^a-z0-9]+/', '-', Catalog::plain($name)), '-');
+    $s = $this->etm->getStorage('taxonomy_term');
+    $used = (bool) $s->getQuery()->accessCheck(FALSE)->condition('vid', 'danh_muc_sp')->condition('field_dm_ma', $slug)->range(0, 1)->execute();
+    return ['field_dm_ma' => mb_substr($slug, 0, 50) . ($used || $slug === '' ? '-' . random_int(100, 999) : ''), 'field_dm_menu' => FALSE, 'weight' => 20];
   }
 
   /**

@@ -42,6 +42,7 @@ class ImportForm extends FormBase {
     $form['import'] = ['#type' => 'details', '#title' => 'Nhập sản phẩm từ file CSV', '#open' => TRUE];
     $form['import']['csv'] = ['#type' => 'file', '#title' => 'File CSV', '#description' => 'Lưu từ Excel dưới dạng "CSV UTF-8". Tối đa ' . self::MAX_ROWS . ' sản phẩm một lần.', '#attributes' => ['accept' => '.csv,.txt']];
     $form['import']['zip'] = ['#type' => 'file', '#title' => 'File ZIP chứa ảnh (không bắt buộc)', '#description' => 'Tên file ảnh trong ZIP phải trùng với cột hinh_anh. Dung lượng tối đa máy chủ cho phép: ' . ini_get('upload_max_filesize') . '.', '#attributes' => ['accept' => '.zip']];
+    $form['import']['tao_dm'] = ['#type' => 'checkbox', '#title' => 'Tự tạo danh mục chưa có', '#description' => 'Bỏ chọn thì dòng có danh mục lạ sẽ báo lỗi. Danh mục mới chưa hiện trên menu chính, bật trong trang Danh mục.'];
     $form['import']['actions'] = ['#type' => 'actions'];
     $form['import']['actions']['check'] = ['#type' => 'submit', '#value' => 'Kiểm tra trước', '#button_type' => 'primary', '#name' => 'check'];
     $form['import']['actions']['run'] = ['#type' => 'submit', '#value' => 'Nhập ngay', '#name' => 'run'];
@@ -105,7 +106,7 @@ class ImportForm extends FormBase {
         $form_state->setErrorByName('csv', 'File đã kiểm tra không còn. Hãy chọn lại file.');
         return;
       }
-      [$csv, $zip] = [$r['csv'], $r['zip']];
+      [$csv, $zip, $make] = [$r['csv'], $r['zip'], !empty($r['make'])];
     }
     else {
       $up = fn($name, $ext) => file_save_upload($name, ['FileExtension' => ['extensions' => $ext]], 'temporary://', 0, FileExists::Rename);
@@ -115,6 +116,7 @@ class ImportForm extends FormBase {
         return;
       }
       $csv = $file->getFileUri();
+      $make = (bool) $form_state->getValue('tao_dm');
       $z = $up('zip', 'zip');
       if ($z === FALSE) {
         $form_state->setErrorByName('zip', 'Không nhận được file ZIP.');
@@ -143,7 +145,7 @@ class ImportForm extends FormBase {
       }
       $seen[$code] = $line;
     }
-    $form_state->set('job', ['csv' => $csv, 'zip' => $zip, 'names' => $names, 'lines' => array_keys($rows)]);
+    $form_state->set('job', ['csv' => $csv, 'zip' => $zip, 'names' => $names, 'lines' => array_keys($rows), 'make' => $make, 'links' => (bool) array_filter($rows, fn($x) => str_contains($x['hinh_anh'] ?? '', '://'))]);
   }
 
   /**
@@ -156,8 +158,8 @@ class ImportForm extends FormBase {
       \Drupal::service('minhtriet.importer')->unzip($job['zip']);
     }
     $batch = (new BatchBuilder())->setTitle($dry ? 'Đang kiểm tra' : 'Đang nhập sản phẩm')->setFinishCallback([static::class, 'finish']);
-    foreach (array_chunk($job['lines'], 25) as $lines) {
-      $batch->addOperation([static::class, 'step'], [$job['csv'], $lines, $dry, $job['names'], $job['zip']]);
+    foreach (array_chunk($job['lines'], !$dry && $job['links'] ? 4 : 25) as $lines) {
+      $batch->addOperation([static::class, 'step'], [$job['csv'], $lines, $dry, $job['names'], $job['zip'], $job['make']]);
     }
     batch_set($batch->toArray());
   }
@@ -172,10 +174,11 @@ class ImportForm extends FormBase {
   /**
    * Nhập một nhóm dòng.
    */
-  public static function step(string $csv, array $lines, bool $dry, array $names, ?string $zip, &$context) {
+  public static function step(string $csv, array $lines, bool $dry, array $names, ?string $zip, bool $make, &$context) {
     $res = &$context['results'];
-    $res += ['dry' => $dry, 'csv' => $csv, 'zip' => $zip, 'count' => [], 'log' => [], 'more' => 0];
+    $res += ['dry' => $dry, 'csv' => $csv, 'zip' => $zip, 'make' => $make, 'count' => [], 'log' => [], 'more' => 0];
     $importer = \Drupal::service('minhtriet.importer');
+    $importer->createCategories = $make;
     $rows = $importer->read($csv);
     foreach ($lines as $line) {
       try {

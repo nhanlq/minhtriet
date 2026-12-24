@@ -26,7 +26,7 @@ h1, h2, h3 { font-weight: 700; }
 /* Đầu trang */
 .topbar { background: var(--mt-green); color: #fff; font-size: 14px; } .topbar a { color: #fff; text-decoration: none; }
 .logo { width: 340px; max-width: 100%; height: auto; }
-.search { position: relative; } .search .dropdown-menu { width: 100%; top: 100%; }
+.search { position: relative; } .search .dropdown-menu { width: 100%; top: 100%; z-index:10000;}
 .search .dropdown-item img { object-fit: contain; }
 .quick { color: #16211d; text-decoration: none; font-size: 14px; line-height: 1.25; display: flex; align-items: center; gap: 9px; min-height: 44px; position: relative; } .quick i { font-size: 27px; line-height: 1; }
 .quick .badge { position: absolute; left: 17px; top: -2px; background: #d91414; }
@@ -136,3 +136,6 @@ em.placeholder { all: unset; font-style: italic; }
 .tiers button span { display: block; font-size: 14px; } .tiers button strong { color: var(--mt-red); font-size: 17px; }
 .tiers button:hover { border-color: #0b6e42; } .tiers button[aria-pressed="true"] { border-color: #0b6e42; background: var(--mt-mint); }
 #goi-y-si { color: #0b6e42; font-weight: 500; }
+.mega { max-height: 78vh; overflow-y: auto; }
+details.them summary { cursor: pointer; color: var(--mt-btn); font-weight: 700; padding: 6px 0; }
+#phan-trang { flex-wrap: wrap; }
