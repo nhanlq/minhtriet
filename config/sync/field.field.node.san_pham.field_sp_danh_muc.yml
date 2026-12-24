@@ -1,0 +1,25 @@
+uuid: 592c5581-ec5b-4b51-97cf-18bc287ee9c3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sp_danh_muc
+    - node.type.san_pham
+    - taxonomy.vocabulary.danh_muc_sp
+id: node.san_pham.field_sp_danh_muc
+field_name: field_sp_danh_muc
+entity_type: node
+bundle: san_pham
+label: 'Danh mục'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      danh_muc_sp: danh_muc_sp
+    auto_create: false
+field_type: entity_reference

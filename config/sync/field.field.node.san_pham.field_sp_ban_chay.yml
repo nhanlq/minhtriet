@@ -1,0 +1,21 @@
+uuid: a1cbb6b9-8811-420b-9a53-69a414a0d2f3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sp_ban_chay
+    - node.type.san_pham
+id: node.san_pham.field_sp_ban_chay
+field_name: field_sp_ban_chay
+entity_type: node
+bundle: san_pham
+label: 'Hiện ở "Sản phẩm bán chạy" trên trang chủ'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: Có
+  off_label: Không
+field_type: boolean

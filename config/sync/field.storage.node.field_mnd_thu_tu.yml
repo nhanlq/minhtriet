@@ -1,0 +1,20 @@
+uuid: 524d70f6-8c66-4bd4-a997-ffb974111ef4
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_mnd_thu_tu
+field_name: field_mnd_thu_tu
+entity_type: node
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

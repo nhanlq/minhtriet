@@ -1,0 +1,22 @@
+uuid: 3645545e-3345-4dac-a354-b98b0a1b1433
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_mnd_noi_dung
+    - node.type.muc_noi_dung
+  module:
+    - text
+id: node.muc_noi_dung.field_mnd_noi_dung
+field_name: field_mnd_noi_dung
+entity_type: node
+bundle: muc_noi_dung
+label: 'Nội dung'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

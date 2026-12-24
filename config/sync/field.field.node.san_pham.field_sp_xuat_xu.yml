@@ -1,0 +1,19 @@
+uuid: a3e23d3c-d3fe-46ef-9c92-d6a320bd01be
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sp_xuat_xu
+    - node.type.san_pham
+id: node.san_pham.field_sp_xuat_xu
+field_name: field_sp_xuat_xu
+entity_type: node
+bundle: san_pham
+label: 'Xuất xứ'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

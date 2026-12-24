@@ -1,0 +1,81 @@
+uuid: fa94f985-b2c2-49be-be42-a4c93d710dc3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.danh_muc_sp.field_dm_anh
+    - field.field.taxonomy_term.danh_muc_sp.field_dm_ma
+    - field.field.taxonomy_term.danh_muc_sp.field_dm_menu
+    - field.field.taxonomy_term.danh_muc_sp.field_dm_ten_ngan
+    - image.style.thumbnail
+    - taxonomy.vocabulary.danh_muc_sp
+  module:
+    - image
+    - path
+    - text
+id: taxonomy_term.danh_muc_sp.default
+targetEntityType: taxonomy_term
+bundle: danh_muc_sp
+mode: default
+content:
+  description:
+    type: text_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_dm_anh:
+    type: image_image
+    weight: 22
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_dm_ma:
+    type: string_textfield
+    weight: 20
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_dm_menu:
+    type: boolean_checkbox
+    weight: 23
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_dm_ten_ngan:
+    type: string_textfield
+    weight: 21
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  name:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 30
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 100
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+hidden: {  }

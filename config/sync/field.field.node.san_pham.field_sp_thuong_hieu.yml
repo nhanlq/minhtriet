@@ -1,0 +1,25 @@
+uuid: 740999c0-c0da-4d84-b2a2-e2042f916b08
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sp_thuong_hieu
+    - node.type.san_pham
+    - taxonomy.vocabulary.thuong_hieu
+id: node.san_pham.field_sp_thuong_hieu
+field_name: field_sp_thuong_hieu
+entity_type: node
+bundle: san_pham
+label: 'Thương hiệu'
+description: 'Gõ tên mới để thêm thương hiệu.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      thuong_hieu: thuong_hieu
+    auto_create: true
+field_type: entity_reference

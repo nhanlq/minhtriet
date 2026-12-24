@@ -1,0 +1,9 @@
+uuid: 8910ae1e-31a0-4d8c-8ed5-711d3005047f
+langcode: en
+status: true
+dependencies: {  }
+name: 'Danh mục sản phẩm'
+vid: danh_muc_sp
+description: null
+weight: 0
+new_revision: false

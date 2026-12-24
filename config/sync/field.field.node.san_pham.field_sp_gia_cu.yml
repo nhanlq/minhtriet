@@ -1,0 +1,23 @@
+uuid: f827b6c2-67f1-417b-b410-69ff79619f7c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sp_gia_cu
+    - node.type.san_pham
+id: node.san_pham.field_sp_gia_cu
+field_name: field_sp_gia_cu
+entity_type: node
+bundle: san_pham
+label: 'Giá cũ (đ)'
+description: 'Điền khi đang giảm giá.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

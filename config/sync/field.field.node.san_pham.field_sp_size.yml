@@ -1,0 +1,19 @@
+uuid: f8719bb6-c71c-47c3-943e-390255be2a9d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sp_size
+    - node.type.san_pham
+id: node.san_pham.field_sp_size
+field_name: field_sp_size
+entity_type: node
+bundle: san_pham
+label: Size
+description: 'Mỗi dòng một size: Tên | Giá | Giá cũ. Ví dụ: A4 | 115000 | 121000. Chỉ ghi tên thì dùng giá bán chung.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,22 @@
+uuid: 202914da-8d41-471d-8c0a-ecb7394c5494
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.muc_noi_dung
+id: node.muc_noi_dung.promote
+field_name: promote
+entity_type: node
+bundle: muc_noi_dung
+label: 'Promoted to front page'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

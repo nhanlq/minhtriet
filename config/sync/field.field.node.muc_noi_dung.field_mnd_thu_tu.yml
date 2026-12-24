@@ -1,0 +1,23 @@
+uuid: c844866b-3336-4dbe-a37b-108ccbf8f6ff
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_mnd_thu_tu
+    - node.type.muc_noi_dung
+id: node.muc_noi_dung.field_mnd_thu_tu
+field_name: field_mnd_thu_tu
+entity_type: node
+bundle: muc_noi_dung
+label: 'Thứ tự'
+description: 'Số nhỏ hiện trước.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

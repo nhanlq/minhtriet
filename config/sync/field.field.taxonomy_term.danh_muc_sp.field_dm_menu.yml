@@ -1,0 +1,21 @@
+uuid: 00ed133d-df8c-4a1a-a8c3-af839d65f203
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_dm_menu
+    - taxonomy.vocabulary.danh_muc_sp
+id: taxonomy_term.danh_muc_sp.field_dm_menu
+field_name: field_dm_menu
+entity_type: taxonomy_term
+bundle: danh_muc_sp
+label: 'Hiện trên menu chính'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: Có
+  off_label: Không
+field_type: boolean

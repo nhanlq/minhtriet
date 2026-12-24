@@ -1,0 +1,22 @@
+uuid: bc61971d-02d9-4c86-adb9-61fa675d849a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sp_mo_ta
+    - node.type.san_pham
+  module:
+    - text
+id: node.san_pham.field_sp_mo_ta
+field_name: field_sp_mo_ta
+entity_type: node
+bundle: san_pham
+label: 'Mô tả'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

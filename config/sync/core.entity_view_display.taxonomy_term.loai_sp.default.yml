@@ -1,0 +1,30 @@
+uuid: 028d9ebf-b50b-4cc5-8f94-4876de161a39
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.loai_sp.field_loai_dm
+    - taxonomy.vocabulary.loai_sp
+  module:
+    - text
+id: taxonomy_term.loai_sp.default
+targetEntityType: taxonomy_term
+bundle: loai_sp
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_loai_dm:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 24
+    region: content
+hidden: {  }

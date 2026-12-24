@@ -1,0 +1,22 @@
+uuid: c6ec6807-914c-43fa-aee8-e00149ec92cd
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - minhtriet_theme
+_core:
+  default_config_hash: D7l2auP1SNQevNgMh782oJQX0gygvpiY3pj93jzD5UQ
+id: minhtriet_theme_content
+theme: minhtriet_theme
+region: content
+weight: 0
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: content
+  label_display: '0'
+  provider: system
+visibility: {  }

@@ -1,0 +1,19 @@
+uuid: beca9c0c-8f62-42d1-a5a7-bdbeff76b912
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sp_ma
+    - node.type.san_pham
+id: node.san_pham.field_sp_ma
+field_name: field_sp_ma
+entity_type: node
+bundle: san_pham
+label: 'Mã sản phẩm'
+description: 'Dùng để tìm kiếm, nhập và xuất. Bỏ trống sẽ tự tạo, ví dụ SP0025.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

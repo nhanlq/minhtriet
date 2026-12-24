@@ -1,0 +1,19 @@
+uuid: 651fb60a-403d-48ac-ab47-0ec97742348c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_mnd_ma
+    - node.type.muc_noi_dung
+id: node.muc_noi_dung.field_mnd_ma
+field_name: field_mnd_ma
+entity_type: node
+bundle: muc_noi_dung
+label: 'Mã liên kết'
+description: 'Dùng cho link ở cuối trang, ví dụ cs-doi-tra.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

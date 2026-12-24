@@ -1,0 +1,21 @@
+uuid: 952ac56b-1ea4-4832-a7f6-f14482dddb71
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sp_gia_si
+    - node.type.san_pham
+  module:
+    - minhtriet
+id: node.san_pham.field_sp_gia_si
+field_name: field_sp_gia_si
+entity_type: node
+bundle: san_pham
+label: 'Giá sỉ theo số lượng'
+description: 'Mỗi dòng một mức. Khách mua đủ số lượng thì mọi sản phẩm trong dòng đó được tính giá sỉ. Sản phẩm có nhiều size thì ghi rõ size. Xoá trắng cả ba ô để bỏ một mức.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: minhtriet_gia_si

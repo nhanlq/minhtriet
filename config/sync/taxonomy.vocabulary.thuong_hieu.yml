@@ -1,0 +1,9 @@
+uuid: cae61cf3-40c1-4e81-b3a0-00a307cd2349
+langcode: en
+status: true
+dependencies: {  }
+name: 'Thương hiệu'
+vid: thuong_hieu
+description: null
+weight: 0
+new_revision: false

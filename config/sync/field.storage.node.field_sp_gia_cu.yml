@@ -1,0 +1,20 @@
+uuid: e2825cc2-0da7-41a1-90b9-d76d749ca98c
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_sp_gia_cu
+field_name: field_sp_gia_cu
+entity_type: node
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

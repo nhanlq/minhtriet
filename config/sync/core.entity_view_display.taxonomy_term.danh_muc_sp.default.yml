@@ -1,0 +1,65 @@
+uuid: ab79a17d-eb20-474f-a508-291b11b57e8d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.danh_muc_sp.field_dm_anh
+    - field.field.taxonomy_term.danh_muc_sp.field_dm_ma
+    - field.field.taxonomy_term.danh_muc_sp.field_dm_menu
+    - field.field.taxonomy_term.danh_muc_sp.field_dm_ten_ngan
+    - taxonomy.vocabulary.danh_muc_sp
+  module:
+    - image
+    - text
+id: taxonomy_term.danh_muc_sp.default
+targetEntityType: taxonomy_term
+bundle: danh_muc_sp
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_dm_anh:
+    type: image
+    label: inline
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 22
+    region: content
+  field_dm_ma:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 20
+    region: content
+  field_dm_menu:
+    type: boolean
+    label: inline
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 23
+    region: content
+  field_dm_ten_ngan:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 21
+    region: content
+hidden: {  }

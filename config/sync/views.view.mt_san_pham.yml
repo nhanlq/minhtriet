@@ -1,0 +1,696 @@
+uuid: 0e398e1b-6170-4742-9131-10d454edf827
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sp_anh
+    - field.storage.node.field_sp_danh_muc
+    - field.storage.node.field_sp_gia
+    - field.storage.node.field_sp_gia_si
+    - field.storage.node.field_sp_ma
+    - field.storage.node.field_sp_thuong_hieu
+    - image.style.thumbnail
+    - node.type.san_pham
+    - taxonomy.vocabulary.danh_muc_sp
+    - taxonomy.vocabulary.loai_sp
+    - taxonomy.vocabulary.thuong_hieu
+  module:
+    - image
+    - minhtriet
+    - node
+    - taxonomy
+    - user
+id: mt_san_pham
+label: 'Minh Triết: Sản phẩm'
+module: views
+description: 'Trang quản lý trong Minh Triet Dashboard.'
+tag: minhtriet
+base_table: node_field_data
+base_field: nid
+display:
+  default:
+    id: default
+    display_title: Default
+    display_plugin: default
+    position: 0
+    display_options:
+      title: 'Sản phẩm'
+      fields:
+        node_bulk_form:
+          id: node_bulk_form
+          table: node
+          field: node_bulk_form
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: node
+          plugin_id: node_bulk_form
+          label: ''
+          exclude: false
+          action_title: 'Với các dòng đã chọn'
+          include_exclude: include
+          selected_actions:
+            - node_publish_action
+            - node_unpublish_action
+            - node_delete_action
+        field_sp_anh:
+          id: field_sp_anh
+          table: node__field_sp_anh
+          field: field_sp_anh
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: field
+          label: Ảnh
+          exclude: false
+          type: image
+          settings:
+            image_link: ''
+            image_style: thumbnail
+            image_loading:
+              attribute: lazy
+          group_rows: true
+          delta_limit: 1
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ''
+        field_sp_ma:
+          id: field_sp_ma
+          table: node__field_sp_ma
+          field: field_sp_ma
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: field
+          label: 'Mã SP'
+          exclude: false
+          type: string
+          settings:
+            link_to_entity: false
+        title:
+          id: title
+          table: node_field_data
+          field: title
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: node
+          entity_field: title
+          plugin_id: field
+          label: Tên
+          exclude: false
+          type: string
+          settings:
+            link_to_entity: true
+        field_sp_danh_muc:
+          id: field_sp_danh_muc
+          table: node__field_sp_danh_muc
+          field: field_sp_danh_muc
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: field
+          label: 'Danh mục'
+          exclude: false
+          type: entity_reference_label
+          settings:
+            link: false
+        field_sp_thuong_hieu:
+          id: field_sp_thuong_hieu
+          table: node__field_sp_thuong_hieu
+          field: field_sp_thuong_hieu
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: field
+          label: 'Thương hiệu'
+          exclude: false
+          type: entity_reference_label
+          settings:
+            link: false
+        field_sp_gia:
+          id: field_sp_gia
+          table: node__field_sp_gia
+          field: field_sp_gia
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: field
+          label: 'Giá bán'
+          exclude: false
+          empty: 'Liên hệ'
+          hide_empty: false
+          type: number_integer
+          settings:
+            thousand_separator: .
+            prefix_suffix: false
+        field_sp_gia_si:
+          id: field_sp_gia_si
+          table: node__field_sp_gia_si
+          field: field_sp_gia_si
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: field
+          label: 'Giá sỉ'
+          exclude: false
+          type: minhtriet_gia_si
+          settings: {  }
+          group_rows: true
+          delta_limit: 0
+          multi_type: separator
+          separator: '<br>'
+        status:
+          id: status
+          table: node_field_data
+          field: status
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: node
+          entity_field: status
+          plugin_id: field
+          label: 'Trạng thái'
+          exclude: false
+          type: boolean
+          settings:
+            format: custom
+            format_custom_false: 'Đang ẩn'
+            format_custom_true: 'Đang bán'
+        changed:
+          id: changed
+          table: node_field_data
+          field: changed
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: node
+          entity_field: changed
+          plugin_id: field
+          label: 'Cập nhật'
+          exclude: false
+          type: timestamp
+          settings:
+            date_format: custom
+            custom_date_format: d/m/Y
+            timezone: Asia/Ho_Chi_Minh
+            tooltip:
+              date_format: ''
+              custom_date_format: ''
+            time_diff:
+              enabled: false
+              future_format: '@interval hence'
+              past_format: '@interval ago'
+              granularity: 2
+              refresh: 60
+        operations:
+          id: operations
+          table: node
+          field: operations
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: node
+          plugin_id: entity_operations
+          label: 'Thao tác'
+          exclude: false
+          destination: true
+      pager:
+        type: full
+        options:
+          offset: 0
+          items_per_page: 50
+          total_pages: null
+          id: 0
+          tags:
+            next: 'Sau ›'
+            previous: '‹ Trước'
+            first: '« Đầu'
+            last: 'Cuối »'
+          expose:
+            items_per_page: true
+            items_per_page_label: 'Số dòng mỗi trang'
+            items_per_page_options: '20, 50, 100, 200'
+            items_per_page_options_all: false
+            items_per_page_options_all_label: '- Tất cả -'
+            offset: false
+            offset_label: Offset
+          quantity: 9
+      exposed_form:
+        type: basic
+        options:
+          submit_button: Lọc
+          reset_button: true
+          reset_button_label: 'Xoá lọc'
+          exposed_sorts_label: 'Sắp xếp'
+          expose_sort_order: true
+          sort_asc_label: 'Tăng dần'
+          sort_desc_label: 'Giảm dần'
+      access:
+        type: perm
+        options:
+          perm: 'manage minhtriet products'
+      cache:
+        type: tag
+        options: {  }
+      empty:
+        area_text_custom:
+          id: area_text_custom
+          table: views
+          field: area_text_custom
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text_custom
+          empty: true
+          content: 'Không có kết quả phù hợp.'
+          tokenize: false
+      sorts:
+        changed:
+          id: changed
+          table: node_field_data
+          field: changed
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: node
+          entity_field: changed
+          plugin_id: date
+          order: DESC
+          granularity: second
+      arguments: {  }
+      filters:
+        tim:
+          id: tim
+          table: views
+          field: combine
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: combine
+          operator: allwords
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            operator_id: tim_op
+            label: 'Tìm mã hoặc tên'
+            description: ''
+            use_operator: false
+            operator: tim_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: tim
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            placeholder: 'SP0001, giấy A4...'
+          is_grouped: false
+          fields:
+            field_sp_ma: field_sp_ma
+            title: title
+        danh_muc:
+          id: danh_muc
+          table: node__field_sp_danh_muc
+          field: field_sp_danh_muc_target_id
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: taxonomy_index_tid
+          operator: or
+          value: {  }
+          group: 1
+          exposed: true
+          expose:
+            operator_id: danh_muc_op
+            label: 'Danh mục'
+            description: ''
+            use_operator: false
+            operator: danh_muc_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: danh_muc
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            reduce: false
+          is_grouped: false
+          reduce_duplicates: false
+          vid: danh_muc_sp
+          type: select
+          hierarchy: false
+          limit: true
+          error_message: true
+        loai:
+          id: loai
+          table: node__field_sp_loai
+          field: field_sp_loai_target_id
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: taxonomy_index_tid
+          operator: or
+          value: {  }
+          group: 1
+          exposed: true
+          expose:
+            operator_id: loai_op
+            label: 'Loại sản phẩm'
+            description: ''
+            use_operator: false
+            operator: loai_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: loai
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            reduce: false
+          is_grouped: false
+          reduce_duplicates: false
+          vid: loai_sp
+          type: select
+          hierarchy: true
+          limit: true
+          error_message: true
+        thuong_hieu:
+          id: thuong_hieu
+          table: node__field_sp_thuong_hieu
+          field: field_sp_thuong_hieu_target_id
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: taxonomy_index_tid
+          operator: or
+          value: {  }
+          group: 1
+          exposed: true
+          expose:
+            operator_id: thuong_hieu_op
+            label: 'Thương hiệu'
+            description: ''
+            use_operator: false
+            operator: thuong_hieu_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: thuong_hieu
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            reduce: false
+          is_grouped: false
+          reduce_duplicates: false
+          vid: thuong_hieu
+          type: select
+          hierarchy: false
+          limit: true
+          error_message: true
+        gia:
+          id: gia
+          table: node__field_sp_gia
+          field: field_sp_gia_value
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: numeric
+          operator: between
+          value:
+            min: ''
+            max: ''
+            value: ''
+          group: 1
+          exposed: true
+          expose:
+            operator_id: gia_op
+            label: 'Giá bán'
+            description: ''
+            use_operator: false
+            operator: gia_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: gia
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            min_placeholder: Từ
+            max_placeholder: Đến
+            placeholder: ''
+          is_grouped: false
+        hien_thi:
+          id: hien_thi
+          table: node_field_data
+          field: status
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: node
+          entity_field: status
+          plugin_id: boolean
+          operator: '='
+          value: All
+          group: 1
+          exposed: true
+          expose:
+            operator_id: hien_thi_op
+            label: 'Đang bán'
+            description: ''
+            use_operator: false
+            operator: hien_thi_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: hien_thi
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+          is_grouped: false
+        ban_chay:
+          id: ban_chay
+          table: node__field_sp_ban_chay
+          field: field_sp_ban_chay_value
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: boolean
+          operator: '='
+          value: All
+          group: 1
+          exposed: true
+          expose:
+            operator_id: ban_chay_op
+            label: 'Bán chạy'
+            description: ''
+            use_operator: false
+            operator: ban_chay_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: ban_chay
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+          is_grouped: false
+        type:
+          id: type
+          table: node_field_data
+          field: type
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: node
+          entity_field: type
+          plugin_id: bundle
+          operator: in
+          value:
+            san_pham: san_pham
+          group: 1
+          exposed: false
+      filter_groups:
+        operator: AND
+        groups:
+          1: AND
+      style:
+        type: table
+        options:
+          grouping: {  }
+          row_class: ''
+          default_row_class: true
+          columns:
+            node_bulk_form: node_bulk_form
+            field_sp_anh: field_sp_anh
+            field_sp_ma: field_sp_ma
+            title: title
+            field_sp_danh_muc: field_sp_danh_muc
+            field_sp_thuong_hieu: field_sp_thuong_hieu
+            field_sp_gia: field_sp_gia
+            field_sp_gia_si: field_sp_gia_si
+            status: status
+            changed: changed
+            operations: operations
+          default: '-1'
+          info:
+            node_bulk_form:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            field_sp_anh:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            field_sp_ma:
+              sortable: true
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            title:
+              sortable: true
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            field_sp_danh_muc:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            field_sp_thuong_hieu:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            field_sp_gia:
+              sortable: true
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            field_sp_gia_si:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            status:
+              sortable: true
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            changed:
+              sortable: true
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            operations:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+          override: true
+          sticky: true
+          summary: ''
+          empty_table: true
+          caption: ''
+          description: ''
+      row:
+        type: fields
+      query:
+        type: views_query
+        options: {  }
+      relationships: {  }
+      header:
+        minhtriet_actions:
+          id: minhtriet_actions
+          table: views
+          field: minhtriet_actions
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: minhtriet_actions
+          empty: true
+        result:
+          id: result
+          table: views
+          field: result
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: result
+          empty: false
+          content: 'Có @total kết quả, đang xem @start - @end.'
+      footer: {  }
+      display_extenders: {  }
+    cache_metadata:
+      max-age: 0
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - url
+        - url.query_args
+        - 'user.node_grants:view'
+        - user.permissions
+      tags:
+        - 'config:field.storage.node.field_sp_anh'
+        - 'config:field.storage.node.field_sp_danh_muc'
+        - 'config:field.storage.node.field_sp_gia'
+        - 'config:field.storage.node.field_sp_gia_si'
+        - 'config:field.storage.node.field_sp_ma'
+        - 'config:field.storage.node.field_sp_thuong_hieu'
+  page_1:
+    id: page_1
+    display_title: 'Sản phẩm'
+    display_plugin: page
+    position: 1
+    display_options:
+      display_extenders: {  }
+      path: admin/minhtriet/san-pham
+    cache_metadata:
+      max-age: 0
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - url
+        - url.query_args
+        - 'user.node_grants:view'
+        - user.permissions
+      tags:
+        - 'config:field.storage.node.field_sp_anh'
+        - 'config:field.storage.node.field_sp_danh_muc'
+        - 'config:field.storage.node.field_sp_gia'
+        - 'config:field.storage.node.field_sp_gia_si'
+        - 'config:field.storage.node.field_sp_ma'
+        - 'config:field.storage.node.field_sp_thuong_hieu'

@@ -1,0 +1,23 @@
+uuid: b98bffe3-5e42-4596-b375-a8da57c32e57
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sp_giam
+    - node.type.san_pham
+id: node.san_pham.field_sp_giam
+field_name: field_sp_giam
+entity_type: node
+bundle: san_pham
+label: 'Phần trăm giảm'
+description: 'Bỏ trống sẽ tự tính từ giá cũ.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: 99
+  prefix: ''
+  suffix: ''
+field_type: integer

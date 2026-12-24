@@ -1,0 +1,19 @@
+uuid: 97f1fc0c-02f7-4246-984f-c4e9e032e5b0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_dm_ma
+    - taxonomy.vocabulary.danh_muc_sp
+id: taxonomy_term.danh_muc_sp.field_dm_ma
+field_name: field_dm_ma
+entity_type: taxonomy_term
+bundle: danh_muc_sp
+label: 'Mã trên đường dẫn'
+description: 'Không dấu, ví dụ van-phong-pham.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
