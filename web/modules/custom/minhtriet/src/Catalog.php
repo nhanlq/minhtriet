@@ -120,10 +120,28 @@ class Catalog {
     $storage = $this->etm->getStorage('node');
     $ids = $storage->getQuery()->accessCheck(TRUE)->condition('type', 'san_pham')->condition('status', 1)->sort('created', 'DESC')->execute();
     $list = [];
-    foreach (array_chunk($ids, 100) as $chunk) {
-      foreach ($storage->loadMultiple($chunk) as $n) {
-        $list[] = $this->product($n);
+    foreach (array_chunk($ids, 200) as $chunk) {
+      // Chỉ dựng lại sản phẩm vừa thay đổi, sản phẩm khác lấy từ bộ nhớ đệm.
+      $cids = [];
+      foreach ($chunk as $id) {
+        $cids[$id] = 'minhtriet:sp:' . $id . ':' . base_path();
       }
+      $need = $cids;
+      $hits = \Drupal::cache()->getMultiple($need);
+      $nodes = $need ? $storage->loadMultiple(array_keys($need)) : [];
+      $fresh = [];
+      foreach ($nodes as $id => $n) {
+        $fresh[$cids[$id]] = ['data' => $this->product($n), 'tags' => ['node:' . $id, 'taxonomy_term_list', 'config:minhtriet.settings']];
+      }
+      if ($fresh) {
+        \Drupal::cache()->setMultiple($fresh);
+      }
+      foreach ($cids as $cid) {
+        if ($p = $hits[$cid]->data ?? $fresh[$cid]['data'] ?? NULL) {
+          $list[] = $p;
+        }
+      }
+      $storage->resetCache(array_keys($nodes));
     }
     usort($list, fn($a, $b) => $b['reviews'] <=> $a['reviews']);
     \Drupal::cache()->set('minhtriet:products:' . base_path(), $list, \Drupal\Core\Cache\Cache::PERMANENT, self::TAGS);
@@ -336,7 +354,8 @@ class Catalog {
       $uri = $f->getFileUri();
       $out[] = $this->files->transformRelative($s && $s->supportsUri($uri) ? $s->buildUrl($uri) : $this->files->generateAbsoluteString($uri));
     }
-    return $out;
+    // Sản phẩm chưa có ảnh dùng hình tạm.
+    return $out ?: [base_path() . \Drupal::service('extension.list.module')->getPath('minhtriet') . '/images/chua-co-anh.svg'];
   }
 
 }

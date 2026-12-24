@@ -129,14 +129,25 @@ class ApiController extends ControllerBase {
     }
     $get = $this->reader($d);
     $errors = $this->person($get);
-    if ($get('nd', 4000) === '') {
+    $quote = $get('loai', 20) === 'gia-si';
+    $topic = $quote ? 'Nhận báo giá sỉ' : $get('can', 120);
+    $text = $get('nd', 4000);
+    if ($quote) {
+      if ($get('sp', 2000) === '') {
+        $errors[] = 'Vui lòng nhập sản phẩm cần báo giá.';
+      }
+      $lines = ['Sản phẩm' => $get('sp', 2000), 'Số lượng dự kiến' => $get('sl', 120), 'Đơn vị' => $get('dv', 190), 'Ghi chú' => $get('nd', 1500)];
+      $lines = array_filter($lines, fn($v) => $v !== '');
+      $text = implode("\n", array_map(fn($k, $v) => "$k: $v", array_keys($lines), $lines));
+    }
+    elseif ($text === '') {
       $errors[] = 'Vui lòng nhập nội dung.';
     }
     if ($errors) {
       return new JsonResponse(['ok' => FALSE, 'errors' => $errors], 422);
     }
     \Drupal::flood()->register('minhtriet.message', 3600);
-    $row = ['created' => \Drupal::time()->getRequestTime(), 'handled' => 0, 'name' => $get('ten', 120), 'phone' => $this->phone($get('sdt', 30)), 'email' => $get('email', 190), 'topic' => $get('can', 120), 'body' => $get('nd', 4000)];
+    $row = ['created' => \Drupal::time()->getRequestTime(), 'handled' => 0, 'name' => $get('ten', 120), 'phone' => $this->phone($get('sdt', 30)), 'email' => $get('email', 190), 'topic' => $topic, 'body' => $text];
     \Drupal::database()->insert('minhtriet_message')->fields($row)->execute();
     $this->notify('Lời nhắn mới: ' . $row['topic'], "{$row['name']} - {$row['phone']} {$row['email']}\n\n{$row['body']}");
     return new JsonResponse(['ok' => TRUE]);

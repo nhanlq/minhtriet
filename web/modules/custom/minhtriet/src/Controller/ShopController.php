@@ -133,6 +133,13 @@ class ShopController extends ControllerBase {
   }
 
   /**
+   * Nhận báo giá sỉ.
+   */
+  public function wholesale() {
+    return $this->page('wholesale');
+  }
+
+  /**
    * Yêu thích.
    */
   public function wishlist() {

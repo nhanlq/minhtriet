@@ -35,8 +35,9 @@ class AdminController extends ControllerBase {
       $cards[] = ['Đơn hôm nay', $count(['created >= :t', [':t' => $today]]), $page('don-hang', ['tu_ngay' => date_create('today', $tz)->format('Y-m-d')])];
       $cards[] = ['Tiền hàng tháng này, trừ đơn huỷ', Catalog::vnd($sum), $page('don-hang', ['tu_ngay' => date_create('first day of this month', $tz)->format('Y-m-d')])];
       $cards[] = ['Lời nhắn chưa trả lời', (int) $db->query('SELECT COUNT(*) FROM {minhtriet_message} WHERE handled = 0')->fetchField(), $page('loi-nhan', ['da_tra_loi' => 0])];
+      $cards[] = ['Yêu cầu báo giá sỉ chưa trả lời', (int) $db->query("SELECT COUNT(*) FROM {minhtriet_message} WHERE handled = 0 AND topic = 'Nhận báo giá sỉ'")->fetchField(), $page('loi-nhan', ['da_tra_loi' => 0, 'tim' => 'báo giá sỉ'])];
       $links[] = ['Đơn hàng', 'Tìm, lọc, đổi trạng thái nhiều đơn, xuất CSV', $page('don-hang')];
-      $links[] = ['Lời nhắn', 'Tin gửi từ form Liên hệ', $page('loi-nhan')];
+      $links[] = ['Liên hệ, báo giá sỉ', 'Tin gửi từ form Liên hệ và form Nhận báo giá sỉ', $page('loi-nhan')];
       foreach ($db->select('minhtriet_order', 'o')->fields('o')->orderBy('oid', 'DESC')->range(0, 6)->execute() as $o) {
         $recent[] = [['data' => ['#type' => 'link', '#title' => $o->code, '#url' => Url::fromRoute('minhtriet.admin_order', ['oid' => $o->oid])]], Catalog::date((int) $o->created), $o->name, $o->phone, Catalog::vnd((int) $o->total), Catalog::STATUS[$o->status] ?? $o->status];
       }

@@ -5,9 +5,10 @@
   <div class="card-body d-flex flex-column">
     <h3 class="name"><a href="{{ p.url }}">{{ p.name }}</a></h3>
     <div class="d-flex justify-content-between align-items-end mt-auto gap-1">
-      <div><span class="price">{{ p.price is null ? 'Liên hệ' : p.price|number_format(0, ',', '.') ~ 'đ' }}</span>{% if p.off %} <s class="old">{{ p.old|number_format(0, ',', '.') }}đ</s>{% endif %}{% if p.tiers %}<div class="si">Giá sỉ từ {{ (p.tiers|last).price|number_format(0, ',', '.') }}đ</div>{% endif %}</div>
+      <div><span class="price">{{ p.price is null ? 'Liên hệ' : p.price|number_format(0, ',', '.') ~ 'đ' }}</span>{% if p.off %} <s class="old">{{ p.old|number_format(0, ',', '.') }}đ</s>{% endif %}</div>
       {% if p.price is not null %}<button type="button" class="btn btn-primary cart" data-add="{{ p.id }}" aria-label="Thêm {{ p.name }} vào giỏ"><i class="bi bi-cart3"></i></button>
       {% else %}<a class="btn btn-primary cart" href="{{ p.url }}" aria-label="Xem {{ p.name }}"><i class="bi bi-chat-dots"></i></a>{% endif %}
     </div>
+    <div class="si"><span>Giá sỉ: <strong>Liên hệ</strong></span><a class="zl" href="{{ shop.zalo_url }}" target="_blank" rel="noopener" data-zalo="Chào {{ shop.name }}, tôi muốn hỏi giá sỉ: {{ p.ma }} {{ p.name }}" aria-label="Hỏi giá sỉ {{ p.name }} qua Zalo">Zalo</a></div>
   </div>
 </article>

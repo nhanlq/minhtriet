@@ -41,8 +41,8 @@ minhtriet.menu_import:
   parent: minhtriet.dashboard
   weight: 5
 minhtriet.menu_messages:
-  title: 'Lời nhắn'
-  description: 'Tin gửi từ form Liên hệ.'
+  title: 'Liên hệ, báo giá sỉ'
+  description: 'Tin gửi từ form Liên hệ và form Nhận báo giá sỉ.'
   route_name: view.mt_loi_nhan.page_1
   parent: minhtriet.dashboard
   weight: 6

@@ -130,3 +130,20 @@ function minhtriet_update_10202() {
   }
   return 'Đã tạo Minh Triet Dashboard.';
 }
+
+/**
+ * Đổi tên trang Lời nhắn thành Liên hệ, báo giá sỉ.
+ */
+function minhtriet_update_10401() {
+  $config = \Drupal::configFactory()->getEditable('views.view.mt_loi_nhan');
+  if ($config->isNew()) {
+    return;
+  }
+  if ($config->get('label') === 'Lời nhắn') {
+    $config->set('label', 'Liên hệ, báo giá sỉ');
+  }
+  if ($config->get('display.default.display_options.title') === 'Lời nhắn') {
+    $config->set('display.default.display_options.title', 'Liên hệ, báo giá sỉ');
+  }
+  $config->save();
+}

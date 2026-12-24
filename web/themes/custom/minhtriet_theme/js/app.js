@@ -18,6 +18,7 @@
   const offOf = (p) => p.old > p.price && p.price ? (p.off || Math.round((1 - p.price / p.old) * 100)) : 0;
   const pic = (p) => esc(p.images[0] || '');
   const zaloUrl = () => SHOP.zalo_url;
+  const askSi = (p, name = p.name) => `Chào ${SHOP.name}, tôi muốn hỏi giá sỉ: ${p.ma ? p.ma + ' ' : ''}${name}`;
 
   /* ---------- Lưu trữ trong trình duyệt ---------- */
   const mem = {};
@@ -81,10 +82,11 @@
       <div class="card-body d-flex flex-column">
         <h3 class="name"><a class="stretched" href="${esc(p.url)}">${esc(p.name)}</a></h3>
         <div class="d-flex justify-content-between align-items-end mt-auto gap-1">
-          <div><span class="price">${vnd(p.price)}</span>${offOf(p) ? ` <s class="old">${vnd(p.old)}</s>` : ''}${p.tiers.length ? `<div class="si">Giá sỉ từ ${vnd(p.tiers[p.tiers.length - 1].price)}</div>` : ''}</div>
+          <div><span class="price">${vnd(p.price)}</span>${offOf(p) ? ` <s class="old">${vnd(p.old)}</s>` : ''}</div>
           ${p.price != null ? `<button type="button" class="btn btn-primary cart" data-add="${p.id}" aria-label="Thêm ${esc(p.name)} vào giỏ"><i class="bi bi-cart3"></i></button>`
             : `<a class="btn btn-zalo cart" href="${zaloUrl()}" target="_blank" rel="noopener" data-zalo="Tôi muốn hỏi giá: ${esc(p.name)}" aria-label="Hỏi giá qua Zalo"><i class="bi bi-chat-dots"></i></a>`}
         </div>
+        <div class="si"><span>Giá sỉ: <strong>Liên hệ</strong></span><a class="zl" href="${zaloUrl()}" target="_blank" rel="noopener" data-zalo="${esc(askSi(p))}" aria-label="Hỏi giá sỉ ${esc(p.name)} qua Zalo">Zalo</a></div>
       </div>
     </article>`;
   const grid = (list) => list.map((p) => `<div class="col">${card(p)}</div>`).join('');
@@ -107,7 +109,9 @@
   function initShared() {
     $$('[data-qr]').forEach((e) => { const q = qrcode(0, 'M'); q.addData(e.dataset.qr); q.make(); e.innerHTML = q.createSvgTag({ cellSize: 4, margin: 8, scalable: true }); });
     const input = $('#q'), box = $('#goi-y');
-    input.value = params.get('q') || '';
+    // Khách gõ trước khi dữ liệu tải xong thì giữ nguyên chữ và gợi ý ngay.
+    const typed = document.activeElement === input && input.value;
+    if (!typed) input.value = params.get('q') || '';
     const close = () => { box.classList.remove('show'); box.innerHTML = ''; };
     input.addEventListener('input', () => {
       const r = input.value.trim() ? search(input.value).slice(0, 6) : [];
@@ -115,6 +119,7 @@
       box.innerHTML = r.map((p) => `<a class="dropdown-item d-flex align-items-center gap-3" href="${esc(p.url)}"><img src="${pic(p)}" alt="" width="44" height="40"><span class="text-wrap flex-grow-1">${esc(p.name)}</span><strong class="text-danger">${vnd(p.price)}</strong></a>`).join('');
       box.classList.add('show');
     });
+    if (typed && typed !== params.get('q')) input.dispatchEvent(new Event('input'));
     document.addEventListener('click', (e) => { if (!e.target.closest('.search')) close(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
     badges();
@@ -210,6 +215,7 @@
         $('#gia-cu').textContent = was ? vnd(was) : ''; $('#giam').textContent = '-' + cut + '%'; $('#giam').hidden = !cut;
         $('#tam-tinh').textContent = vnd(unit == null ? null : unit * n());
         $('#gia-si').hidden = v.price == null || !v.tiers.length;
+        $('#si-zalo').dataset.zalo = askSi(p, lineName(p, size));
         const steps = [{ qty: 1, price: v.price }, ...v.tiers];
         $('#muc-si').innerHTML = steps.map((t, i) => { const on = n() >= t.qty && (!steps[i + 1] || n() < steps[i + 1].qty), to = steps[i + 1] && steps[i + 1].qty - 1; return `<button type="button" data-muc="${t.qty}" aria-pressed="${on}"><span>${!to ? 'Từ ' + num(t.qty) : to === t.qty ? num(to) : num(t.qty) + ' - ' + num(to)}</span><strong>${vnd(t.price)}</strong></button>`; }).join('');
         $('#goi-y-si').textContent = hint(v, n());
@@ -284,7 +290,7 @@
     },
 
     /* ---------- Liên hệ ---------- */
-    contact() {
+    contact(quote) {
       const f = $('#form-lh');
       f.addEventListener('submit', async (e) => {
         e.preventDefault(); if (!valid(f)) return;
@@ -293,11 +299,19 @@
         const res = await post(URLS.message, d); b.disabled = false;
         if (!res.ok) { err.textContent = res.errors.join(' '); err.hidden = false; return; }
         f.hidden = true; $('#lh-xong').hidden = false;
-        $('#lh-tieude').textContent = 'Đã gửi lời nhắn';
-        $('#lh-loi').textContent = `Cảm ơn ${d.ten}. Cửa hàng sẽ liên hệ lại qua số ${d.sdt}.`;
+        $('#lh-tieude').textContent = quote ? 'Đã gửi yêu cầu báo giá sỉ' : 'Đã gửi lời nhắn';
+        $('#lh-loi').textContent = `Cảm ơn ${d.ten}. Cửa hàng sẽ ${quote ? 'gửi báo giá sỉ' : 'liên hệ lại'} qua số ${d.sdt}.`;
         $('#lh-nut').hidden = true;
       });
-      $('#lh-lai').addEventListener('click', () => { f.elements.nd.value = ''; f.classList.remove('was-validated'); f.hidden = false; $('#lh-xong').hidden = true; });
+      $('#lh-lai').addEventListener('click', () => { ['nd', 'sp', 'sl'].forEach((k) => { if (f.elements[k]) f.elements[k].value = ''; }); f.classList.remove('was-validated'); f.hidden = false; $('#lh-xong').hidden = true; });
+    },
+
+    /* ---------- Nhận báo giá sỉ ---------- */
+    wholesale() {
+      const f = $('#form-lh'), p = find(params.get('sp')), saved = store.get('khach', {});
+      ['ten', 'sdt', 'email'].forEach((k) => { if (saved[k]) f.elements[k].value = saved[k]; });
+      if (p) f.elements.sp.value = `${p.ma ? p.ma + ' ' : ''}${p.name}`;
+      pages.contact(true);
     },
 
     /* ---------- Yêu thích ---------- */
