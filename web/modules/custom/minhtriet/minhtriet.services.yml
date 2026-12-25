@@ -2,6 +2,9 @@ services:
   minhtriet.catalog:
     class: Drupal\minhtriet\Catalog
     arguments: ['@entity_type.manager', '@file_url_generator', '@config.factory']
+  minhtriet.seo:
+    class: Drupal\minhtriet\Seo
+    arguments: ['@minhtriet.catalog', '@current_route_match', '@request_stack']
   minhtriet.importer:
     class: Drupal\minhtriet\ProductImporter
     arguments: ['@entity_type.manager', '@file_system', '@file_url_generator', '@http_client']

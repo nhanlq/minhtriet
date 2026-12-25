@@ -5,7 +5,9 @@ namespace Drupal\minhtriet\Controller;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\minhtriet\Catalog;
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Drupal\minhtriet\Seo;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Các trang của cửa hàng.
@@ -55,6 +57,19 @@ class ShopController extends ControllerBase {
   }
 
   /**
+   * Sơ đồ trang cho Google, tự làm mới khi sản phẩm hoặc danh mục thay đổi.
+   */
+  public function sitemap(Request $request) {
+    $cid = 'minhtriet:sitemap:' . $request->getSchemeAndHttpHost() . base_path();
+    $xml = \Drupal::cache()->get($cid)->data ?? NULL;
+    if ($xml === NULL) {
+      $xml = \Drupal::service('minhtriet.seo')->sitemap();
+      \Drupal::cache()->set($cid, $xml, \Drupal\Core\Cache\Cache::PERMANENT, Catalog::TAGS);
+    }
+    return new Response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8', 'X-Robots-Tag' => 'noindex']);
+  }
+
+  /**
    * Giới thiệu, khuyến mãi, chính sách.
    */
   public function about() {
@@ -91,7 +106,17 @@ class ShopController extends ControllerBase {
     $in = $con === '' ? [] : array_filter($list, fn($p) => in_array($con, $p['sub'], TRUE));
     $type = array_filter((array) ($request->query->all()['type'] ?? []), 'is_string');
     $list = $in ?: ($type ? array_filter($list, fn($p) => array_intersect($type, $p['type'])) : $list);
-    return $this->page('list', ['title' => $this->listTitle($request), 'cat' => $cat, 'products' => $list], ['contexts' => ['url.query_args'], 'tags' => Catalog::TAGS]);
+    // Phân trang có link thật để Google đi tới mọi sản phẩm, app.js dựng lại khi khách lọc.
+    $last = max(1, (int) ceil(count($list) / Seo::PER_PAGE));
+    $page = min($last, max(1, (int) $request->query->getString('page')));
+    $query = array_diff_key($request->query->all(), ['page' => 1]);
+    $links = [];
+    for ($i = 1; $i <= $last && $last > 1; $i++) {
+      if ($i === 1 || $i === $last || abs($i - $page) <= 2) {
+        $links[] = ['n' => $i, 'url' => $request->getPathInfo() . (($qs = http_build_query($query + ($i > 1 ? ['page' => $i] : []))) ? '?' . $qs : '')];
+      }
+    }
+    return $this->page('list', ['title' => $this->listTitle($request), 'cat' => $cat, 'products' => $list, 'from' => ($page - 1) * Seo::PER_PAGE, 'page' => $page, 'links' => $links], ['contexts' => ['url.query_args'], 'tags' => Catalog::TAGS]);
   }
 
   /**

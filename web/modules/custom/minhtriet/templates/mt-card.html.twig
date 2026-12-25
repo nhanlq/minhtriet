@@ -1,7 +1,7 @@
 <article class="card product h-100">
   {% if p.off %}<span class="sale">-{{ p.off }}%</span>{% endif %}
   <button type="button" class="btn heart" data-wish="{{ p.id }}" aria-label="Thêm vào yêu thích"><i class="bi bi-heart"></i></button>
-  <a href="{{ p.url }}" tabindex="-1" aria-hidden="true">{% if p.images %}<img src="{{ p.images|first }}" alt="" loading="lazy">{% endif %}</a>
+  <a href="{{ p.url }}" tabindex="-1" aria-hidden="true">{% if p.images %}<img src="{{ p.images|first }}" alt="{{ p.name }}" loading="lazy">{% endif %}</a>
   <div class="card-body d-flex flex-column">
     <h3 class="name"><a href="{{ p.url }}">{{ p.name }}</a></h3>
     <div class="d-flex justify-content-between align-items-end mt-auto gap-1">

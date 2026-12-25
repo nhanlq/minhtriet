@@ -1,7 +1,11 @@
 minhtriet.home:
   path: '/trang-chu'
-  defaults: { _controller: '\Drupal\minhtriet\Controller\ShopController::home', _title: 'Sách, văn phòng phẩm, in ấn tại Tân Bình' }
+  defaults: { _controller: '\Drupal\minhtriet\Controller\ShopController::home', _title: 'Sách, văn phòng phẩm, in ấn tại An Ninh, Tây Ninh' }
   requirements: { _permission: 'access content' }
+minhtriet.sitemap:
+  path: '/sitemap.xml'
+  defaults: { _controller: '\Drupal\minhtriet\Controller\ShopController::sitemap' }
+  requirements: { _access: 'TRUE' }
 minhtriet.about:
   path: '/gioi-thieu'
   defaults: { _controller: '\Drupal\minhtriet\Controller\ShopController::about', _title: 'Giới thiệu, khuyến mãi và chính sách' }

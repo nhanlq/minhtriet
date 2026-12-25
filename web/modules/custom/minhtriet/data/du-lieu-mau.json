@@ -796,7 +796,7 @@
    "ten": "Giao hàng",
    "tieude": "Giao hàng toàn quốc",
    "ma": "cs-giao-hang",
-   "html": "<ul><li>Nhận giao hàng đến tất cả tỉnh, thành trong nước, hoặc nhận trực tiếp tại cửa hàng.</li><li>Nội thành TP.HCM: [thời gian giao]. Tỉnh thành khác: [thời gian giao].</li><li>Phí giao hàng: [mức phí]. Miễn phí cho đơn từ [giá trị đơn].</li><li>Nhân viên gọi xác nhận đơn và phí giao trước khi gửi hàng.</li></ul>"
+   "html": "<ul><li>Nhận giao hàng đến tất cả tỉnh, thành trong nước, hoặc nhận trực tiếp tại cửa hàng.</li><li>Trong tỉnh Tây Ninh: [thời gian giao]. Tỉnh thành khác: [thời gian giao].</li><li>Phí giao hàng: [mức phí]. Miễn phí cho đơn từ [giá trị đơn].</li><li>Nhân viên gọi xác nhận đơn và phí giao trước khi gửi hàng.</li></ul>"
   },
   {
    "nhom": "chinh_sach",
@@ -852,7 +852,7 @@
    "ten": "Về Nhà Sách Minh Triết",
    "tieude": "",
    "ma": "",
-   "html": "<p>Công ty TNHH Giáo dục và Văn phòng phẩm Minh Triết là nhà sách kiêm cửa hàng văn phòng phẩm tại Tân Bình, TP. Hồ Chí Minh. Từ quyển tập, cây bút cho học sinh đến giấy in, máy in và vật tư cho văn phòng, bạn có thể tìm đủ ở một nơi.</p><p>Cửa hàng còn nhận in màu, in trắng đen, photocopy, scan, ép plastic và đóng gáy tài liệu.</p>"
+   "html": "<p>Công ty TNHH Giáo dục và Văn phòng phẩm Minh Triết là nhà sách kiêm cửa hàng văn phòng phẩm tại An Ninh, Tây Ninh. Từ quyển tập, cây bút cho học sinh đến giấy in, máy in và vật tư cho văn phòng, bạn có thể tìm đủ ở một nơi.</p><p>Cửa hàng còn nhận in màu, in trắng đen, photocopy, scan, ép plastic và đóng gáy tài liệu.</p>"
   }
  ]
 }

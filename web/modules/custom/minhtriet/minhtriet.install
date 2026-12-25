@@ -147,3 +147,35 @@ function minhtriet_update_10401() {
   }
   $config->save();
 }
+
+/**
+ * Đổi địa chỉ cũ thành An Ninh, Tây Ninh trong phần giới thiệu và chính sách.
+ */
+function minhtriet_update_10501() {
+  $map = [
+    'Tân Bình, TP. Hồ Chí Minh' => 'An Ninh, Tây Ninh',
+    'Tân Bình, TP.Hồ Chí Minh' => 'An Ninh, Tây Ninh',
+    'Tân Bình, Thành phố Hồ Chí Minh' => 'An Ninh, Tây Ninh',
+    'Tân Bình, Hồ Chí Minh' => 'An Ninh, Tây Ninh',
+    'Tân Bình, TP.HCM' => 'An Ninh, Tây Ninh',
+    'Tân Bình, TP. HCM' => 'An Ninh, Tây Ninh',
+    'Nội thành TP.HCM' => 'Trong tỉnh Tây Ninh',
+    'Nội thành TP. HCM' => 'Trong tỉnh Tây Ninh',
+  ];
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $done = 0;
+  foreach ($storage->loadByProperties(['type' => 'muc_noi_dung']) as $node) {
+    $old = (string) $node->get('field_mnd_noi_dung')->value;
+    $new = strtr($old, $map);
+    if ($new !== $old) {
+      $node->get('field_mnd_noi_dung')->value = $new;
+      $node->save();
+      $done++;
+    }
+  }
+  $config = \Drupal::configFactory()->getEditable('system.site');
+  if ($config->get('name') === 'Minh Triet') {
+    $config->set('name', 'Minh Triết')->save();
+  }
+  return 'Đã đổi địa chỉ trong ' . $done . ' mục nội dung.';
+}

@@ -78,7 +78,7 @@
     <article class="card product h-100">
       ${offOf(p) ? `<span class="sale">-${offOf(p)}%</span>` : ''}
       <button type="button" class="btn heart" data-wish="${p.id}"><i class="bi bi-heart"></i></button>
-      <a href="${esc(p.url)}" tabindex="-1" aria-hidden="true"><img src="${pic(p)}" alt="" loading="lazy"></a>
+      <a href="${esc(p.url)}" tabindex="-1" aria-hidden="true"><img src="${pic(p)}" alt="${esc(p.name)}" loading="lazy"></a>
       <div class="card-body d-flex flex-column">
         <h3 class="name"><a class="stretched" href="${esc(p.url)}">${esc(p.name)}</a></h3>
         <div class="d-flex justify-content-between align-items-end mt-auto gap-1">
@@ -178,12 +178,13 @@
         if (st.price !== 'all') chips.push(['price', '', PRICES.find((x) => x[0] === st.price)[1]]);
         if (st.sale) chips.push(['sale', '', 'Đang giảm giá']);
         $('#chips').innerHTML = chips.map((c) => `<button type="button" class="btn btn-sm chip" data-k="${c[0]}" data-v="${esc(c[1])}">${esc(c[2])} <i class="bi bi-x-lg" aria-label="Bỏ lọc"></i></button>`).join('');
-        $('#phan-trang').innerHTML = pagesN < 2 ? '' : Array.from({ length: pagesN }, (_, i) => i + 1).filter((i) => i === 1 || i === pagesN || Math.abs(i - st.page) <= (st.page === 1 || st.page === pagesN ? 2 : 1))
-          .map((i, x, a) => `${x && i - a[x - 1] > 1 ? '<li class="page-item disabled"><span class="page-link">…</span></li>' : ''}<li class="page-item ${i === st.page ? 'active' : ''}"><button type="button" class="page-link" data-page="${i}" aria-label="Trang ${i}"${i === st.page ? ' aria-current="page"' : ''}>${i}</button></li>`).join('');
         const u = new URLSearchParams(); if (cat) u.set('cat', cat.slug); if (q) u.set('q', q); if (con) u.set('con', con);
         keys.forEach((k) => st[k].forEach((v) => u.append(k === 'cat' ? 'nhom' : k, v)));
-        if (st.price !== 'all') u.set('price', st.price); if (st.sale) u.set('sale', '1'); if (st.sort !== 'hot') u.set('sort', st.sort); if (st.page > 1) u.set('page', st.page);
-        try { history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : '')); } catch (e) { /* mở bằng file:// */ }
+        if (st.price !== 'all') u.set('price', st.price); if (st.sale) u.set('sale', '1'); if (st.sort !== 'hot') u.set('sort', st.sort);
+        const pageUrl = (n) => { const x = new URLSearchParams(u); if (n > 1) x.set('page', n); return location.pathname + (x.toString() ? '?' + x : ''); };
+        $('#phan-trang').innerHTML = pagesN < 2 ? '' : Array.from({ length: pagesN }, (_, i) => i + 1).filter((i) => i === 1 || i === pagesN || Math.abs(i - st.page) <= (st.page === 1 || st.page === pagesN ? 2 : 1))
+          .map((i, x, a) => `${x && i - a[x - 1] > 1 ? '<li class="page-item disabled"><span class="page-link">…</span></li>' : ''}<li class="page-item ${i === st.page ? 'active' : ''}"><a class="page-link" href="${esc(pageUrl(i))}" data-page="${i}" aria-label="Trang ${i}"${i === st.page ? ' aria-current="page"' : ''}>${i}</a></li>`).join('');
+        try { history.replaceState(null, '', pageUrl(st.page)); } catch (e) { /* mở bằng file:// */ }
         badges();
       };
       const drop = (k, v) => { if (k === 'price') st.price = 'all'; else if (k === 'sale') st.sale = false; else st[k] = st[k].filter((x) => x !== v); st.page = 1; draw(); };
@@ -195,7 +196,7 @@
       $('#chips').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) drop(b.dataset.k, b.dataset.v); });
       $$('[data-clear]').forEach((b) => b.addEventListener('click', () => { keys.forEach((k) => { st[k] = []; }); st.price = 'all'; st.sale = false; st.page = 1; draw(); }));
       $('#sap-xep').addEventListener('change', (e) => { st.sort = e.target.value; st.page = 1; draw(); });
-      $('#phan-trang').addEventListener('click', (e) => { const b = e.target.closest('[data-page]'); if (b) { st.page = +b.dataset.page; draw(); $('#ket-qua').scrollIntoView(); } });
+      $('#phan-trang').addEventListener('click', (e) => { const b = e.target.closest('[data-page]'); if (b && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); st.page = +b.dataset.page; draw(); $('#ket-qua').scrollIntoView(); } });
       draw();
     },
 
@@ -239,7 +240,7 @@
       const form = $('#form-dat'), code = params.get('don');
       const done = code && store.get('orders', []).find((o) => o.code === code);
       if (done) return showDone(done);
-      $('#tinh').innerHTML = ['TP. Hồ Chí Minh', 'An Giang', 'Bắc Ninh', 'Cà Mau', 'Cao Bằng', 'Cần Thơ', 'Đà Nẵng', 'Đắk Lắk', 'Điện Biên', 'Đồng Nai', 'Đồng Tháp', 'Gia Lai', 'Hà Nội', 'Hà Tĩnh', 'Hải Phòng', 'Huế', 'Hưng Yên', 'Khánh Hòa', 'Lai Châu', 'Lạng Sơn', 'Lào Cai', 'Lâm Đồng', 'Nghệ An', 'Ninh Bình', 'Phú Thọ', 'Quảng Ngãi', 'Quảng Ninh', 'Quảng Trị', 'Sơn La', 'Tây Ninh', 'Thái Nguyên', 'Thanh Hóa', 'Tuyên Quang', 'Vĩnh Long'].map((x) => `<option>${x}</option>`).join('');
+      $('#tinh').innerHTML = ['Tây Ninh', 'TP. Hồ Chí Minh', 'An Giang', 'Bắc Ninh', 'Cà Mau', 'Cao Bằng', 'Cần Thơ', 'Đà Nẵng', 'Đắk Lắk', 'Điện Biên', 'Đồng Nai', 'Đồng Tháp', 'Gia Lai', 'Hà Nội', 'Hà Tĩnh', 'Hải Phòng', 'Huế', 'Hưng Yên', 'Khánh Hòa', 'Lai Châu', 'Lạng Sơn', 'Lào Cai', 'Lâm Đồng', 'Nghệ An', 'Ninh Bình', 'Phú Thọ', 'Quảng Ngãi', 'Quảng Ninh', 'Quảng Trị', 'Sơn La', 'Thái Nguyên', 'Thanh Hóa', 'Tuyên Quang', 'Vĩnh Long'].map((x) => `<option>${x}</option>`).join('');
       const saved = store.get('khach', {});
       ['ten', 'sdt', 'email', 'xa', 'diachi'].forEach((k) => { if (saved[k] && !form.elements[k].value) form.elements[k].value = saved[k]; });
       if (saved.tinh) form.elements.tinh.value = saved.tinh;

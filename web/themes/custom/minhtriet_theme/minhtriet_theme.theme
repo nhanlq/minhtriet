@@ -31,6 +31,10 @@ function minhtriet_theme_preprocess_page(&$variables) {
   if (!_minhtriet_theme_own_page() && $match->getRouteObject()) {
     $variables['mt_title'] = \Drupal::service('title_resolver')->getTitle($request, $match->getRouteObject());
   }
+  if (in_array($match->getRouteName(), ['system.404', 'system.403'])) {
+    $variables['mt_title'] = $match->getRouteName() === 'system.404' ? 'Không tìm thấy trang' : 'Bạn không có quyền xem trang này';
+    $variables['page']['content'] = ['#markup' => '<p>Đường dẫn có thể đã đổi hoặc sản phẩm không còn bán.</p><p><a class="btn btn-primary" href="' . \Drupal\Core\Url::fromRoute('minhtriet.list')->toString() . '">Xem tất cả sản phẩm</a> <a class="btn btn-outline-primary" href="' . \Drupal\Core\Url::fromRoute('<front>')->toString() . '">Về trang chủ</a></p>'];
+  }
   $node = $match->getParameter('node');
   $active = ['minhtriet.home' => 'home', 'minhtriet.about' => 'about'][$match->getRouteName()] ?? '';
   if ($match->getRouteName() === 'minhtriet.list') {

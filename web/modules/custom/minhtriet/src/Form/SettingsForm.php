@@ -18,6 +18,7 @@ class SettingsForm extends ConfigFormBase {
     'hours' => ['Giờ mở cửa', 'textfield', '', FALSE],
     'facebook' => ['Link Facebook', 'url', 'Bỏ trống để ẩn biểu tượng.', FALSE],
     'youtube' => ['Link YouTube', 'url', 'Bỏ trống để ẩn biểu tượng.', FALSE],
+    'google_verify' => ['Mã xác minh Google Search Console', 'textfield', 'Dán cả thẻ meta hoặc chỉ phần mã trong content="...".', FALSE],
     'notify_email' => ['Email nhận thông báo đơn mới', 'email', 'Bỏ trống nếu không cần. Máy chủ phải gửi được email.', FALSE],
   ];
 
@@ -67,6 +68,9 @@ class SettingsForm extends ConfigFormBase {
     foreach (array_keys(self::FIELDS) as $k) {
       $c->set($k, trim((string) $form_state->getValue($k)));
     }
+    // Khách dán cả thẻ thì chỉ giữ phần mã.
+    $code = (string) $c->get('google_verify');
+    $c->set('google_verify', preg_match('/content=["\']([^"\']+)/', $code, $m) ? $m[1] : preg_replace('/[^\w-]/', '', $code));
     $c->save();
     parent::submitForm($form, $form_state);
   }
