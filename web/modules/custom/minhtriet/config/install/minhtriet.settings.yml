@@ -3,6 +3,10 @@ zalo: '0987187225'
 email: info@vppminhtriet.vn
 address: '69 đường tỉnh 825, xã An Ninh, tỉnh Tây Ninh'
 hours: '[ngày và giờ mở cửa]'
+tet: true
+tet_end: '2027-02-20'
+tet_qua: 'Tặng bao lì xì'
+tet_dieu_kien: 'Cho đơn hàng trên 200.000đ'
 facebook: ''
 youtube: ''
 google_tag_manager: GTM-WFPDWZJW

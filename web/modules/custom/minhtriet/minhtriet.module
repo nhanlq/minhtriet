@@ -194,3 +194,14 @@ function minhtriet_mail($key, &$message, $params) {
   $message['subject'] = $params['subject'];
   $message['body'][] = $params['body'];
 }
+
+/**
+ * Implements hook_cron(): tự tắt giao diện Tết khi hết ngày.
+ */
+function minhtriet_cron() {
+  $config = \Drupal::configFactory()->getEditable('minhtriet.settings');
+  $end = (string) $config->get('tet_end');
+  if ($config->get('tet') && $end !== '' && Catalog::today() > $end) {
+    $config->set('tet', FALSE)->save();
+  }
+}

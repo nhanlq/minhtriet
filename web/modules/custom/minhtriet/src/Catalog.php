@@ -36,7 +36,16 @@ class Catalog {
     $s['phone_show'] = preg_replace('/^(\d{4})(\d{3})(\d{3})$/', '$1 $2 $3', $s['phone']);
     $s['zalo_url'] = 'https://zalo.me/' . $s['zalo'];
     $s['name'] = 'Nhà Sách Minh Triết';
+    $s['tet'] = !empty($s['tet']) && (empty($s['tet_end']) || self::today() <= $s['tet_end']);
+    unset($s['tet_end']);
     return $s;
+  }
+
+  /**
+   * Ngày hôm nay theo giờ Việt Nam.
+   */
+  public static function today(): string {
+    return (new \DateTime('now', new \DateTimeZone('Asia/Ho_Chi_Minh')))->format('Y-m-d');
   }
 
   /**

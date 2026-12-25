@@ -15,6 +15,10 @@ minhtriet.settings:
     email: { type: string, label: 'Email' }
     address: { type: string, label: 'Địa chỉ' }
     hours: { type: string, label: 'Giờ mở cửa' }
+    tet: { type: boolean, label: 'Bật giao diện Tết' }
+    tet_end: { type: string, label: 'Ngày tắt giao diện Tết' }
+    tet_qua: { type: string, label: 'Dòng khuyến mãi Tết' }
+    tet_dieu_kien: { type: string, label: 'Điều kiện khuyến mãi Tết' }
     facebook: { type: string, label: 'Facebook' }
     youtube: { type: string, label: 'YouTube' }
     google_tag_manager: { type: string, label: 'Mã Google Tag Manager' }

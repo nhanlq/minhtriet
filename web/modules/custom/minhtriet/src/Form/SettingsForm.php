@@ -45,6 +45,11 @@ class SettingsForm extends ConfigFormBase {
     foreach (self::FIELDS as $k => [$title, $type, $help, $required]) {
       $form[$k] = ['#type' => $type, '#title' => $title, '#description' => $help, '#required' => $required, '#default_value' => $this->config('minhtriet.settings')->get($k), '#maxlength' => in_array($k, ['google_tag_manager', 'google_analytics', 'google_verify']) ? 2000 : 250];
     }
+    $form['tet_box'] = ['#type' => 'details', '#title' => 'Giao diện Tết', '#open' => TRUE, '#weight' => -10];
+    $form['tet_box']['tet'] = ['#type' => 'checkbox', '#title' => 'Bật nhánh mai và banner Tết', '#default_value' => (bool) $this->config('minhtriet.settings')->get('tet')];
+    $form['tet_box']['tet_end'] = ['#type' => 'date', '#title' => 'Tự tắt sau ngày', '#description' => 'Hết ngày này giao diện trở lại bình thường. Bỏ trống nếu muốn tự tắt bằng tay.', '#default_value' => $this->config('minhtriet.settings')->get('tet_end')];
+    $form['tet_box']['tet_qua'] = ['#type' => 'textfield', '#title' => 'Dòng khuyến mãi', '#description' => 'Chữ lớn trên banner.', '#maxlength' => 60, '#default_value' => $this->config('minhtriet.settings')->get('tet_qua')];
+    $form['tet_box']['tet_dieu_kien'] = ['#type' => 'textfield', '#title' => 'Điều kiện', '#maxlength' => 90, '#default_value' => $this->config('minhtriet.settings')->get('tet_dieu_kien')];
     return parent::buildForm($form, $form_state);
   }
 
@@ -91,6 +96,10 @@ class SettingsForm extends ConfigFormBase {
     // Khách dán cả thẻ thì chỉ giữ phần mã.
     $code = (string) $c->get('google_verify');
     $c->set('google_verify', preg_match('/content=["\']([^"\']+)/', $code, $m) ? $m[1] : preg_replace('/[^\w-]/', '', $code));
+    $c->set('tet', (bool) $form_state->getValue('tet'));
+    foreach (['tet_end', 'tet_qua', 'tet_dieu_kien'] as $k) {
+      $c->set($k, trim((string) $form_state->getValue($k)));
+    }
     $c->save();
     parent::submitForm($form, $form_state);
   }

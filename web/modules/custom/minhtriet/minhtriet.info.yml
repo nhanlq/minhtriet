@@ -3,7 +3,7 @@ type: module
 description: 'Sản phẩm, danh mục, đơn hàng, lời nhắn và dữ liệu mẫu cho Nhà Sách Minh Triết. Bật module này sẽ bật luôn giao diện.'
 package: 'Minh Triết'
 core_version_requirement: ^10.3 || ^11
-version: 1.8.0
+version: 1.9.0
 configure: minhtriet.dashboard
 dependencies:
   - drupal:node

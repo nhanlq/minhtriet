@@ -222,3 +222,14 @@ function minhtriet_update_10801() {
 function minhtriet_update_10802() {
   return 'Đã thêm giới thiệu cho ' . (new Installer())->intros() . ' danh mục và loại sản phẩm.';
 }
+
+/**
+ * Bật giao diện Tết Đinh Mùi 2027, tự tắt sau rằm tháng Giêng.
+ */
+function minhtriet_update_10902() {
+  $config = \Drupal::configFactory()->getEditable('minhtriet.settings');
+  if ($config->get('tet') === NULL) {
+    $config->set('tet', TRUE)->set('tet_end', '2027-02-20')->set('tet_qua', 'Tặng bao lì xì')->set('tet_dieu_kien', 'Cho đơn hàng trên 200.000đ')->save();
+  }
+  return 'Đã bật giao diện Tết.';
+}

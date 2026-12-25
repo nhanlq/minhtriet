@@ -144,3 +144,20 @@ details.them summary { cursor: pointer; color: var(--mt-btn); font-weight: 700; 
 /* Nhiều danh mục: menu tự xuống hàng thay vì tràn khỏi màn hình */
 @media (min-width: 1200px) { .mainnav .navbar-nav { flex-wrap: wrap; } }
 .mega { max-height: calc(100vh - 240px); }
+
+/* Giao diện Tết: nhánh mai góc trái và banner đỏ. Bật tắt trong Thông tin cửa hàng */
+.co-tet { position: relative; }
+.tet-mai { position: absolute; top: 0; left: 0; z-index: 5; width: clamp(176px, calc((100vw - 1424px) / 2 + 30px), 330px); height: auto; pointer-events: none; }
+@media (min-width: 768px) { .co-tet { --mai: clamp(0px, calc(126px - max(0px, (100vw - 1424px) / 2)), 126px); } .co-tet .topbar .container-xxl > span:first-child { padding-left: calc(var(--mai) + 44px); } .co-tet header .logo { margin-left: var(--mai); } }
+@media (min-width: 768px) and (max-width: 1399.98px) { .co-tet header .logo { width: 270px; } .co-tet header .quick { font-size: 13px; } }
+@media (max-width: 767.98px) { .tet-mai { top: 26px; width: 104px; } }
+.slide.tet { background: #a50e15; } .tet .text { z-index: 2; }
+.tet-nho { font-weight: 700; font-size: clamp(16px, 1.5vw, 20px); color: #ffe27a; margin: 0 0 4px; }
+.tet-chuc { font: 400 clamp(36px, 4.3vw, 60px)/1.2 Lobster, cursive; color: #ffd21c; margin: 0 0 10px; text-shadow: 0 3px 0 #6d0409; }
+.tet-qua { font: 900 clamp(30px, 3.4vw, 48px)/1.15 Roboto, sans-serif; text-transform: uppercase; margin: 0 0 12px; }
+.tet-dk { display: inline-block; background: #ffd21c; color: #7f060d; font-weight: 800; font-size: clamp(17px, 1.6vw, 22px); border-radius: 9px; padding: 6px 16px; margin: 0 0 18px; }
+.tet-tranh { position: absolute; right: 0; bottom: 0; width: min(54%, 745px); height: auto; max-width: none; }
+.tet-tren { top: 0; bottom: auto; }
+@media (max-width: 1199.98px) and (min-width: 768px) { .tet-chuc { font-size: clamp(29px, 3.9vw, 42px); white-space: nowrap; } .co-tet .topbar .container-xxl { justify-content: flex-end !important; } .co-tet .topbar .container-xxl > span:first-child { display: none !important; } }
+@media (min-width: 1200px) { .tet-chuc { white-space: nowrap; } }
+@media (max-width: 767.98px) { .tet-tranh { width: 100%; } .tet-tren { top: 0; right: -18%; opacity: .95; clip-path: inset(0 0 0 52%); width: 88%; } .tet .text { padding-top: 64px; } .tet-dk { margin-bottom: 14px; } }
