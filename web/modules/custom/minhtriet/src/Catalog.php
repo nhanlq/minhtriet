@@ -66,6 +66,7 @@ class Catalog {
         'desc' => self::firstLine((string) $t->getDescription()),
         'text' => (string) $t->getDescription(),
         'img' => $this->images($t->get('field_dm_anh'), 'mt_card')[0] ?? '',
+        'banner' => $t->get('field_dm_anh')->isEmpty() ? '' : $this->images($t->get('field_dm_anh'), 'mt_card')[0],
         'menu' => (bool) $t->get('field_dm_menu')->value,
       ];
     }
