@@ -20,6 +20,10 @@
   const zaloUrl = () => SHOP.zalo_url;
   const askSi = (p, name = p.name) => `Chào ${SHOP.name}, tôi muốn hỏi giá sỉ: ${p.ma ? p.ma + ' ' : ''}${name}`;
 
+  /* ---------- Google Analytics: chỉ gửi khi đã nhập mã, không gửi tên, điện thoại, địa chỉ ---------- */
+  const track = (name, data) => { try { if (typeof window.gtag === 'function') window.gtag('event', name, data); } catch (e) { /* bị chặn thì bỏ qua */ } };
+  const gaItem = (p, price, q = 1, size = '') => ({ item_id: p.ma || p.id, item_name: p.name, item_brand: p.brand, item_category: p.catName, ...(size ? { item_variant: size } : {}), ...(price != null ? { price } : {}), quantity: q });
+
   /* ---------- Lưu trữ trong trình duyệt ---------- */
   const mem = {};
   const store = {
@@ -37,7 +41,8 @@
   const hint = (v, q) => { const t = nextTier(v, q); return t ? `Mua thêm ${num(t.qty - q)} để được giá ${vnd(t.price)} mỗi sản phẩm.` : ''; };
   const num = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
   const addCart = (id, size = '', q = 1) => {
-    const p = find(id), s = variant(p, size).name, c = getCart();
+    const p = find(id), vr = variant(p, size), s = vr.name, c = getCart();
+    track('add_to_cart', { currency: 'VND', value: unitOf(vr, q) * q, items: [gaItem(p, unitOf(vr, q), q, s)] });
     const l = c.find((x) => x.id === id && x.size === s);
     if (l) l.q = Math.min(MAX_QTY, l.q + q); else c.push({ id, size: s, q });
     setCart(c);
@@ -98,10 +103,13 @@
     const w = e.target.closest('[data-wish]');
     if (w) {
       const id = w.dataset.wish, list = getWish(), on = list.includes(id);
+      if (!on) { const wp = find(id); track('add_to_wishlist', { currency: 'VND', value: wp.price || 0, items: [gaItem(wp, wp.price)] }); }
       setWish(on ? list.filter((x) => x !== id) : [...list, id]);
       toast(on ? 'Đã bỏ khỏi yêu thích.' : 'Đã lưu vào yêu thích.', on ? null : ['Xem', URLS.wishlist]);
       document.dispatchEvent(new Event('wish'));
     }
+    const link = e.target.closest('a[href*="zalo.me/"], a[href^="tel:"]');
+    if (link) track(link.href.startsWith('tel:') ? 'bam_goi_dien' : 'bam_zalo', { trang: location.pathname });
     const z = e.target.closest('[data-zalo]');
     if (z && z.dataset.zalo) copy(z.dataset.zalo).then((ok) => toast(ok ? 'Đã chép nội dung. Dán vào khung chat Zalo để gửi.' : 'Đang mở Zalo.'));
   });
@@ -204,6 +212,7 @@
     product() {
       const p = find(root.dataset.id); if (!p) return;
       let size = variant(p, params.get('size')).name;
+      track('view_item', { currency: 'VND', value: p.price || 0, items: [gaItem(p, p.price)] });
       $('#anh').addEventListener('slide.bs.carousel', (e) => { $$('#thumbs .thumb').forEach((t, i) => t.classList.toggle('active', i === e.to)); const n = $('#dem-anh'); if (n) n.textContent = (e.to + 1) + ' / ' + p.images.length; });
       $('#yeu-thich').dataset.wish = p.id;
       const qty = $('#so-luong'), n = () => Math.min(MAX_QTY, Math.max(1, parseInt(qty.value, 10) || 1));
@@ -275,11 +284,14 @@
         b.disabled = false; b.textContent = 'Gửi đơn hàng';
         if (!res.ok) { err.textContent = res.errors.join(' '); err.hidden = false; return; }
         const o = { ...res.order, time: new Date().toISOString(), ten: d.ten.trim(), sdt: d.sdt, nhan: ship() ? 'Giao tận nơi' : 'Nhận tại cửa hàng', diachi: ship() ? res.order.diachi : SHOP.address, thanhtoan: d.tt, ghichu: d.ghichu || '' };
+        track('purchase', { transaction_id: o.code, currency: 'VND', value: o.total, items: ls.map((l) => gaItem(l.p, l.unit, l.q, l.size)) });
         store.set('orders', [o, ...store.get('orders', [])].slice(0, 50)); setCart([]);
         try { history.replaceState(null, '', location.pathname + '?don=' + o.code); } catch (x) { /* file:// */ }
         showDone(o); window.scrollTo(0, 0);
       });
       mode();
+      const first = cartLines();
+      if (first.length) track('begin_checkout', { currency: 'VND', value: total(first), items: first.map((l) => gaItem(l.p, l.unit, l.q, l.size)) });
     },
 
     /* ---------- Đơn đã đặt ---------- */
@@ -299,6 +311,7 @@
         const b = $('button.btn-lg', f), err = $('#gui-loi'); err.hidden = true; b.disabled = true;
         const res = await post(URLS.message, d); b.disabled = false;
         if (!res.ok) { err.textContent = res.errors.join(' '); err.hidden = false; return; }
+        track('generate_lead', { loai_form: quote ? 'bao_gia_si' : 'lien_he' });
         f.hidden = true; $('#lh-xong').hidden = false;
         $('#lh-tieude').textContent = quote ? 'Đã gửi yêu cầu báo giá sỉ' : 'Đã gửi lời nhắn';
         $('#lh-loi').textContent = `Cảm ơn ${d.ten}. Cửa hàng sẽ ${quote ? 'gửi báo giá sỉ' : 'liên hệ lại'} qua số ${d.sdt}.`;

@@ -18,6 +18,7 @@ class SettingsForm extends ConfigFormBase {
     'hours' => ['Giờ mở cửa', 'textfield', '', FALSE],
     'facebook' => ['Link Facebook', 'url', 'Bỏ trống để ẩn biểu tượng.', FALSE],
     'youtube' => ['Link YouTube', 'url', 'Bỏ trống để ẩn biểu tượng.', FALSE],
+    'google_analytics' => ['Mã đo lường Google Analytics', 'textfield', 'Dạng G-XXXXXXXXXX. Dán cả đoạn mã Google đưa cũng được. Bỏ trống để tắt. Không đếm lượt xem của người quản trị.', FALSE],
     'google_verify' => ['Mã xác minh Google Search Console', 'textfield', 'Dán cả thẻ meta hoặc chỉ phần mã trong content="...".', FALSE],
     'notify_email' => ['Email nhận thông báo đơn mới', 'email', 'Bỏ trống nếu không cần. Máy chủ phải gửi được email.', FALSE],
   ];
@@ -41,7 +42,7 @@ class SettingsForm extends ConfigFormBase {
    */
   public function buildForm(array $form, FormStateInterface $form_state) {
     foreach (self::FIELDS as $k => [$title, $type, $help, $required]) {
-      $form[$k] = ['#type' => $type, '#title' => $title, '#description' => $help, '#required' => $required, '#default_value' => $this->config('minhtriet.settings')->get($k), '#maxlength' => 250];
+      $form[$k] = ['#type' => $type, '#title' => $title, '#description' => $help, '#required' => $required, '#default_value' => $this->config('minhtriet.settings')->get($k), '#maxlength' => in_array($k, ['google_analytics', 'google_verify']) ? 1000 : 250];
     }
     return parent::buildForm($form, $form_state);
   }
@@ -56,6 +57,15 @@ class SettingsForm extends ConfigFormBase {
         $form_state->setErrorByName($k, 'Số điện thoại chưa đúng.');
       }
       $form_state->setValue($k, $v);
+    }
+    $ga = trim((string) $form_state->getValue('google_analytics'));
+    if ($ga !== '') {
+      if (preg_match('/\bG-[A-Z0-9]{6,14}\b/i', $ga, $m)) {
+        $form_state->setValue('google_analytics', strtoupper($m[0]));
+      }
+      else {
+        $form_state->setErrorByName('google_analytics', 'Mã Google Analytics phải có dạng G-XXXXXXXXXX.');
+      }
     }
     parent::validateForm($form, $form_state);
   }

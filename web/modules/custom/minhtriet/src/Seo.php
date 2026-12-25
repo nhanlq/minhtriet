@@ -234,6 +234,26 @@ class Seo {
   }
 
   /**
+   * Google Analytics 4, không đếm người quản trị và nhân viên.
+   */
+  public function analytics(array &$page): void {
+    $page['#cache']['contexts'][] = 'user.permissions';
+    $page['#cache']['tags'][] = 'config:minhtriet.settings';
+    $id = (string) \Drupal::config('minhtriet.settings')->get('google_analytics');
+    $user = \Drupal::currentUser();
+    foreach (['administer minhtriet', 'manage minhtriet orders', 'manage minhtriet products', 'access administration pages'] as $p) {
+      if ($user->hasPermission($p)) {
+        return;
+      }
+    }
+    if (!preg_match('/^G-[A-Z0-9]+$/', $id)) {
+      return;
+    }
+    $page['#attached']['html_head'][] = [['#tag' => 'script', '#attributes' => ['async' => TRUE, 'src' => 'https://www.googletagmanager.com/gtag/js?id=' . $id]], 'mt_ga_src'];
+    $page['#attached']['html_head'][] = [['#tag' => 'script', '#value' => Markup::create("window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','$id',{currency:'VND'});")], 'mt_ga'];
+  }
+
+  /**
    * Sơ đồ trang: trang chính, danh mục, loại sản phẩm và mọi sản phẩm.
    */
   public function sitemap(): string {

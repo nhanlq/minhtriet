@@ -3,7 +3,7 @@ type: theme
 description: 'Giao diện Nhà Sách Minh Triết, Bootstrap 5.3.'
 package: 'Minh Triết'
 core_version_requirement: ^10.3 || ^11
-version: 1.5.0
+version: 1.6.0
 base theme: false
 screenshot: screenshot.png
 dependencies:

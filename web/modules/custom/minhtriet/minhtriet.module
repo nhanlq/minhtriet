@@ -69,6 +69,7 @@ function minhtriet_page_attachments_alter(array &$page) {
     return;
   }
   \Drupal::service('minhtriet.seo')->attach($page);
+  \Drupal::service('minhtriet.seo')->analytics($page);
   // Không khoe phiên bản hệ thống.
   $page['#attached']['html_head'] = array_values(array_filter($page['#attached']['html_head'] ?? [], fn($x) => ($x[1] ?? '') !== 'system_meta_generator'));
 }
