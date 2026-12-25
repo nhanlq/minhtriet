@@ -15,6 +15,7 @@ class Seo {
 
   const PLACE = 'An Ninh, Tây Ninh';
   const PER_PAGE = 12;
+  const GUIDES = 9;
 
   public function __construct(
     protected Catalog $catalog,
@@ -29,7 +30,11 @@ class Seo {
     $route = (string) $this->match->getRouteName();
     $node = $this->match->getParameter('node');
     if ($route === 'entity.node.canonical' && $node instanceof NodeInterface) {
-      return $node->bundle() === 'san_pham' ? $this->product($node) : ['index' => FALSE];
+      return match ($node->bundle()) {
+        'san_pham' => $this->product($node),
+        'bai_viet' => $this->article($node),
+        default => ['index' => FALSE],
+      };
     }
     $shop = $this->catalog->shop();
     $call = ' Gọi hoặc nhắn Zalo ' . $shop['phone_show'] . '.';
@@ -45,6 +50,25 @@ class Seo {
 
       case 'minhtriet.list':
         return $this->listing();
+
+      case 'minhtriet.guides':
+        $q = $this->requests->getCurrentRequest()->query;
+        $slug = $q->getString('chu-de');
+        $topic = $this->catalog->topics()[$slug] ?? NULL;
+        $page = max(1, (int) $q->getString('page'));
+        $n = $topic ? $topic['n'] : count($this->catalog->guides());
+        if (($slug !== '' && !$topic) || ($page - 1) * self::GUIDES >= $n || array_diff(array_keys($q->all()), ['chu-de', 'page'])) {
+          return ['index' => FALSE];
+        }
+        $paged = $page > 1 ? ' - Trang ' . $page : '';
+        $base = $this->route('guides');
+        $path = $base . (($s = http_build_query(array_filter(['chu-de' => $slug, 'page' => $page > 1 ? $page : '']))) ? '?' . $s : '');
+        return [
+          'title' => ($topic ? 'Cẩm nang: ' . $topic['name'] : 'Cẩm nang văn phòng phẩm, đồ dùng học tập') . $paged,
+          'desc' => ($topic ? $topic['name'] . ': ' : '') . 'Kinh nghiệm chọn bút, giấy, bìa hồ sơ, con dấu, dụng cụ học tập và chuẩn bị file in từ Nhà Sách Minh Triết.' . ($page > 1 ? ' Trang ' . $page . '.' : ''),
+          'url' => $this->abs($path),
+          'ld' => [$this->crumbs(array_merge([['Cẩm nang', $base]], $topic ? [[$topic['name'], $base . '?chu-de=' . $slug]] : []))],
+        ];
 
       case 'minhtriet.about':
         $faq = [];
@@ -205,11 +229,47 @@ class Seo {
   }
 
   /**
+   * Trang đọc bài cẩm nang.
+   */
+  protected function article(NodeInterface $node): array {
+    $g = $this->catalog->guide($node);
+    $url = $this->abs($g['url']);
+    $home = $this->abs(Url::fromRoute('<front>')->toString(TRUE)->getGeneratedUrl());
+    $org = ['@type' => 'Organization', 'name' => $this->catalog->shop()['name'], 'url' => $home];
+    $trail = [['Cẩm nang', $this->route('guides')]];
+    if ($g['topic']) {
+      $trail[] = [$g['topic'], $this->route('guides') . '?chu-de=' . $g['topic_slug']];
+    }
+    return [
+      'title' => self::cut($g['title'], 90),
+      'desc' => self::cut($g['summary'] ?: self::text((string) $node->get('field_bv_noi_dung')->value), 160),
+      'url' => $url,
+      'type' => 'article',
+      'image' => $g['image'] ? $this->abs($g['image']) : NULL,
+      'ld' => [
+        array_filter([
+          '@type' => 'Article',
+          'headline' => self::cut($g['title'], 110),
+          'description' => $g['summary'],
+          'image' => $g['image'] ? [$this->abs($g['image'])] : NULL,
+          'datePublished' => date('c', $g['created']),
+          'dateModified' => date('c', max($g['created'], $g['changed'])),
+          'author' => $org,
+          'publisher' => $org,
+          'mainEntityOfPage' => $url,
+          'inLanguage' => 'vi',
+        ]),
+        $this->crumbs([...$trail, [$g['title'], $g['url']]]),
+      ],
+    ];
+  }
+
+  /**
    * Gắn thẻ vào phần đầu trang.
    */
   public function attach(array &$page): void {
     $page['#cache']['contexts'] = array_merge($page['#cache']['contexts'] ?? [], ['route', 'url.query_args', 'url.site']);
-    $page['#cache']['tags'] = array_merge($page['#cache']['tags'] ?? [], Catalog::TAGS, ['node_list:muc_noi_dung']);
+    $page['#cache']['tags'] = array_merge($page['#cache']['tags'] ?? [], Catalog::TAGS, ['node_list:muc_noi_dung', 'node_list:bai_viet']);
     $head = &$page['#attached']['html_head'];
     $meta = function (string $key, string $name, ?string $value, string $attr = 'name') use (&$head) {
       if ((string) $value !== '') {
@@ -230,7 +290,7 @@ class Seo {
     }
     $meta('robots', 'robots', 'index, follow, max-image-preview:large');
     $meta('description', 'description', $s['desc']);
-    if (!empty($s['url']) && ($s['type'] ?? '') !== 'product') {
+    if (!empty($s['url']) && !in_array($s['type'] ?? '', ['product', 'article'], TRUE)) {
       $page['#attached']['html_head_link'][] = [['rel' => 'canonical', 'href' => $s['url']]];
     }
     $image = $s['image'] ?? $this->abs(base_path() . \Drupal::service('extension.list.module')->getPath('minhtriet') . '/images/chia-se.jpg');
@@ -309,6 +369,12 @@ class Seo {
     $out = $row(Url::fromRoute('<front>')->toString(TRUE)->getGeneratedUrl());
     foreach (['list', 'about', 'contact', 'wholesale'] as $r) {
       $out .= $row($this->route($r));
+    }
+    if ($guides = $this->catalog->guides()) {
+      $out .= $row($this->route('guides'), max(array_column($guides, 'changed')));
+      foreach ($guides as $g) {
+        $out .= $row($g['url'], $g['changed'], array_filter([$g['image']]));
+      }
     }
     $groups = [];
     foreach ($products as $p) {

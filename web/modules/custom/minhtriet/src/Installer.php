@@ -24,13 +24,14 @@ class Installer {
    * Loại nội dung, danh mục, trường và kiểu ảnh.
    */
   public function structure(): void {
-    foreach (['danh_muc_sp' => 'Danh mục sản phẩm', 'loai_sp' => 'Loại sản phẩm (menu)', 'thuong_hieu' => 'Thương hiệu'] as $id => $name) {
+    foreach (['danh_muc_sp' => 'Danh mục sản phẩm', 'loai_sp' => 'Loại sản phẩm (menu)', 'thuong_hieu' => 'Thương hiệu', 'chu_de_bv' => 'Chủ đề cẩm nang'] as $id => $name) {
       if (!Vocabulary::load($id)) {
         Vocabulary::create(['vid' => $id, 'name' => $name])->save();
       }
     }
     $types = [
       'san_pham' => ['Sản phẩm', 'Sản phẩm bán tại cửa hàng.'],
+      'bai_viet' => ['Bài viết cẩm nang', 'Bài hướng dẫn, kinh nghiệm hiện ở trang Cẩm nang.'],
       'muc_noi_dung' => ['Chính sách, hỏi đáp, giới thiệu', 'Từng mục hiện trên trang Giới thiệu.'],
     ];
     foreach ($types as $id => [$name, $desc]) {
@@ -72,6 +73,11 @@ class Installer {
       [$n, 'muc_noi_dung', 'field_mnd_ma', 'string', 'Mã liên kết', 1, ['max_length' => 60], [], FALSE, 'Dùng cho link ở cuối trang, ví dụ cs-doi-tra.', 'string_textfield'],
       [$n, 'muc_noi_dung', 'field_mnd_noi_dung', 'text_long', 'Nội dung', 1, [], [], FALSE, '', 'text_textarea'],
       [$n, 'muc_noi_dung', 'field_mnd_thu_tu', 'integer', 'Thứ tự', 1, [], [], FALSE, 'Số nhỏ hiện trước.', 'number'],
+      [$n, 'bai_viet', 'field_bv_anh', 'image', 'Ảnh đại diện', 1, [], ['file_directory' => 'cam-nang'] + $img, FALSE, 'Nên dùng ảnh ngang, từ 1200 x 675 điểm ảnh.', 'image_image'],
+      [$n, 'bai_viet', 'field_bv_tom_tat', 'string_long', 'Tóm tắt', 1, [], [], TRUE, 'Một hai câu, khoảng 100 đến 160 ký tự. Hiện ở danh sách bài và trên Google.', 'string_textarea'],
+      [$n, 'bai_viet', 'field_bv_chu_de', 'entity_reference', 'Chủ đề', 1, ['target_type' => $t], $ref('chu_de_bv', TRUE), FALSE, 'Gõ tên mới để thêm chủ đề.', 'entity_reference_autocomplete'],
+      [$n, 'bai_viet', 'field_bv_noi_dung', 'text_long', 'Nội dung', 1, [], [], TRUE, 'Chia bài bằng kiểu Heading 2 để tự có mục lục.', 'text_textarea'],
+      [$n, 'bai_viet', 'field_bv_loai', 'entity_reference', 'Sản phẩm gợi ý cuối bài', -1, ['target_type' => $t], $ref('loai_sp'), FALSE, 'Gõ tên loại sản phẩm, cách nhau bằng dấu phẩy. Website tự lấy sản phẩm thuộc các loại này.', 'entity_reference_autocomplete_tags'],
       [$t, 'danh_muc_sp', 'field_dm_ma', 'string', 'Mã trên đường dẫn', 1, ['max_length' => 60], [], FALSE, 'Không dấu, ví dụ van-phong-pham.', 'string_textfield'],
       [$t, 'danh_muc_sp', 'field_dm_ten_ngan', 'string', 'Tên ngắn', 1, ['max_length' => 60], [], FALSE, 'Hiện trong ô danh mục ở trang chủ.', 'string_textfield'],
       [$t, 'danh_muc_sp', 'field_dm_anh', 'image', 'Ảnh', 1, [], ['file_directory' => 'danh-muc'] + $img, FALSE, '', 'image_image'],
@@ -213,6 +219,53 @@ class Installer {
         'field_mnd_thu_tu' => $i,
       ])->save();
     }
+  }
+
+  /**
+   * Đăng các bài cẩm nang soạn sẵn. Mỗi bài chỉ thêm một lần, bài đã xoá không tự quay lại.
+   */
+  public function articles(): int {
+    $state = \Drupal::state();
+    $done = $state->get('minhtriet.cam_nang', []);
+    $dir = \Drupal::service('extension.list.module')->getPath('minhtriet') . '/data/';
+    $format = FilterFormat::load('basic_html') ? 'basic_html' : (FilterFormat::load('restricted_html') ? 'restricted_html' : 'plain_text');
+    $aliases = \Drupal::entityTypeManager()->getStorage('path_alias');
+    $terms = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+    $to = 'public://cam-nang';
+    \Drupal::service('file_system')->prepareDirectory($to, FileSystemInterface::CREATE_DIRECTORY | FileSystemInterface::MODIFY_PERMISSIONS);
+    $topics = [];
+    $n = 0;
+    foreach (json_decode(file_get_contents($dir . 'cam-nang.json'), TRUE, 512, JSON_THROW_ON_ERROR) as $k => $a) {
+      if (in_array($a['slug'], $done, TRUE) || $aliases->loadByProperties(['alias' => '/cam-nang/' . $a['slug']])) {
+        continue;
+      }
+      $topics[$a['chu_de']] ??= $this->term('chu_de_bv', $a['chu_de'], count($topics));
+      $types = [];
+      foreach ($a['loai'] as $name) {
+        if ($found = $terms->loadByProperties(['vid' => 'loai_sp', 'name' => $name])) {
+          $types[] = (int) reset($found)->id();
+        }
+      }
+      $file = \Drupal::service('file.repository')->writeData(file_get_contents($dir . 'cam-nang/' . $a['slug'] . '.jpg'), $to . '/' . $a['slug'] . '.jpg', FileExists::Rename);
+      Node::create([
+        'type' => 'bai_viet',
+        'title' => $a['ten'],
+        'uid' => 1,
+        'status' => 1,
+        'promote' => 0,
+        'created' => \Drupal::time()->getRequestTime() - $k * 60,
+        'path' => ['alias' => '/cam-nang/' . $a['slug']],
+        'field_bv_anh' => ['target_id' => $file->id(), 'alt' => $a['ten']],
+        'field_bv_tom_tat' => $a['tom_tat'],
+        'field_bv_chu_de' => $topics[$a['chu_de']],
+        'field_bv_noi_dung' => ['value' => $a['html'], 'format' => $format],
+        'field_bv_loai' => $types,
+      ])->save();
+      $done[] = $a['slug'];
+      $state->set('minhtriet.cam_nang', $done);
+      $n++;
+    }
+    return $n;
   }
 
   /**

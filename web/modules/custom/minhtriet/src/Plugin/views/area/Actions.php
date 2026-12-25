@@ -31,6 +31,14 @@ class Actions extends AreaPluginBase {
         ];
         break;
 
+      case 'mt_bai_viet':
+        $buttons = [
+          ['Viết bài mới', Url::fromUserInput('/node/add/bai_viet', ['query' => $here]), TRUE],
+          ['Chủ đề', Url::fromRoute('entity.taxonomy_vocabulary.overview_form', ['taxonomy_vocabulary' => 'chu_de_bv'])],
+          ['Xem trang Cẩm nang', Url::fromRoute('minhtriet.guides')],
+        ];
+        break;
+
       case 'mt_don_hang':
         $buttons[] = ['Xuất CSV theo bộ lọc', Url::fromRoute('minhtriet.export_orders', [], ['query' => $q])];
         $n = \Drupal::database()->query('SELECT status, COUNT(*) FROM {minhtriet_order} GROUP BY status')->fetchAllKeyed();

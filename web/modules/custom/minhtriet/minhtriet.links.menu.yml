@@ -34,6 +34,12 @@ minhtriet.menu_brands:
   route_name: view.mt_danh_muc.page_3
   parent: minhtriet.dashboard
   weight: 4
+minhtriet.menu_guides:
+  title: 'Cẩm nang'
+  description: 'Bài viết hướng dẫn, kinh nghiệm.'
+  route_name: view.mt_bai_viet.page_1
+  parent: minhtriet.dashboard
+  weight: 5
 minhtriet.menu_import:
   title: 'Nhập / Xuất sản phẩm'
   description: 'Thêm, sửa hàng loạt bằng file CSV.'

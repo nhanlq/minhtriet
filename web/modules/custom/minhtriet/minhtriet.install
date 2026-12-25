@@ -66,6 +66,7 @@ function minhtriet_install($is_syncing) {
   $installer = new Installer();
   $installer->structure();
   $installer->sampleData();
+  $installer->articles();
   (new ViewsInstaller())->install();
   $installer->site();
 }
@@ -232,4 +233,15 @@ function minhtriet_update_10902() {
     $config->set('tet', TRUE)->set('tet_end', '2027-02-20')->set('tet_qua', 'Tặng bao lì xì')->set('tet_dieu_kien', 'Cho đơn hàng trên 200.000đ')->save();
   }
   return 'Đã bật giao diện Tết.';
+}
+
+/**
+ * Thêm mục Cẩm nang và 20 bài viết.
+ */
+function minhtriet_update_11001() {
+  $installer = new Installer();
+  $installer->structure();
+  \Drupal::service('views.views_data')->clear();
+  (new ViewsInstaller())->install();
+  return 'Đã thêm mục Cẩm nang và ' . $installer->articles() . ' bài viết.';
 }

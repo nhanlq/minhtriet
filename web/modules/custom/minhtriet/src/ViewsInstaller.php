@@ -14,7 +14,7 @@ class ViewsInstaller {
    */
   public function install(): void {
     \Drupal::service('views.views_data')->clear();
-    foreach (['products', 'orders', 'terms', 'messages'] as $m) {
+    foreach (['products', 'orders', 'terms', 'messages', 'articles'] as $m) {
       $v = $this->$m();
       if (!View::load($v['id'])) {
         View::create($v)->save();
@@ -113,6 +113,30 @@ class ViewsInstaller {
       'ban_chay' => $bool('node__field_sp_ban_chay', 'field_sp_ban_chay_value', 'ban_chay', 'Bán chạy'),
       'type' => ['table' => 'node_field_data', 'field' => 'type', 'entity_type' => 'node', 'entity_field' => 'type', 'plugin_id' => 'bundle', 'operator' => 'in', 'value' => ['san_pham' => 'san_pham'], 'exposed' => FALSE],
     ], ['changed' => ['id' => 'changed', 'table' => 'node_field_data', 'field' => 'changed', 'plugin_id' => 'date', 'entity_type' => 'node', 'entity_field' => 'changed', 'order' => 'DESC', 'relationship' => 'none', 'group_type' => 'group', 'admin_label' => '', 'granularity' => 'second']], [['path' => 'admin/minhtriet/san-pham']]);
+  }
+
+  /**
+   * Trang Cẩm nang.
+   */
+  protected function articles(): array {
+    $f = fn($name, $label, $formatter, $settings = []) => ['table' => 'node__' . $name, 'field' => $name, 'plugin_id' => 'field', 'label' => $label, 'type' => $formatter, 'settings' => $settings, 'nosort' => TRUE];
+    $n = fn($name, $label, $formatter, $settings = []) => ['table' => 'node_field_data', 'field' => $name, 'plugin_id' => 'field', 'entity_type' => 'node', 'entity_field' => $name, 'label' => $label, 'type' => $formatter, 'settings' => $settings];
+    $date = ['date_format' => 'custom', 'custom_date_format' => 'd/m/Y', 'timezone' => 'Asia/Ho_Chi_Minh', 'tooltip' => ['date_format' => '', 'custom_date_format' => ''], 'time_diff' => ['enabled' => FALSE, 'future_format' => '@interval hence', 'past_format' => '@interval ago', 'granularity' => 2, 'refresh' => 60]];
+    return $this->view('mt_bai_viet', 'Cẩm nang', 'node_field_data', 'nid', 'manage minhtriet products', [
+      'node_bulk_form' => ['table' => 'node', 'field' => 'node_bulk_form', 'plugin_id' => 'node_bulk_form', 'entity_type' => 'node', 'label' => '', 'action_title' => 'Với các dòng đã chọn', 'include_exclude' => 'include', 'selected_actions' => ['node_publish_action', 'node_unpublish_action', 'node_delete_action'], 'nosort' => TRUE],
+      'field_bv_anh' => $f('field_bv_anh', 'Ảnh', 'image', ['image_link' => '', 'image_style' => 'thumbnail', 'image_loading' => ['attribute' => 'lazy']]),
+      'title' => $n('title', 'Tên bài', 'string', ['link_to_entity' => TRUE]),
+      'field_bv_chu_de' => $f('field_bv_chu_de', 'Chủ đề', 'entity_reference_label', ['link' => FALSE]),
+      'status' => $n('status', 'Trạng thái', 'boolean', ['format' => 'custom', 'format_custom_true' => 'Đang hiện', 'format_custom_false' => 'Đang ẩn']),
+      'created' => $n('created', 'Ngày đăng', 'timestamp', $date),
+      'changed' => $n('changed', 'Cập nhật', 'timestamp', $date),
+      'operations' => ['table' => 'node', 'field' => 'operations', 'plugin_id' => 'entity_operations', 'entity_type' => 'node', 'label' => 'Thao tác', 'destination' => TRUE, 'nosort' => TRUE],
+    ], [
+      'tim' => $this->search('Tìm bài', 'Giấy A4, bút chì...', ['title']),
+      'danh_muc' => ['table' => 'node__field_bv_chu_de', 'field' => 'field_bv_chu_de_target_id', 'plugin_id' => 'taxonomy_index_tid', 'operator' => 'or', 'value' => [], 'vid' => 'chu_de_bv', 'type' => 'select', 'limit' => TRUE, 'hierarchy' => FALSE, 'error_message' => TRUE, 'reduce_duplicates' => FALSE] + $this->expose('danh_muc', 'Chủ đề', ['reduce' => FALSE]),
+      'hien_thi' => ['table' => 'node_field_data', 'field' => 'status', 'plugin_id' => 'boolean', 'operator' => '=', 'value' => 'All', 'entity_type' => 'node', 'entity_field' => 'status'] + $this->expose('hien_thi', 'Đang hiện'),
+      'type' => ['table' => 'node_field_data', 'field' => 'type', 'entity_type' => 'node', 'entity_field' => 'type', 'plugin_id' => 'bundle', 'operator' => 'in', 'value' => ['bai_viet' => 'bai_viet'], 'exposed' => FALSE],
+    ], ['created' => ['id' => 'created', 'table' => 'node_field_data', 'field' => 'created', 'plugin_id' => 'date', 'entity_type' => 'node', 'entity_field' => 'created', 'order' => 'DESC', 'relationship' => 'none', 'group_type' => 'group', 'admin_label' => '', 'granularity' => 'second']], [['path' => 'admin/minhtriet/cam-nang']]);
   }
 
   /**

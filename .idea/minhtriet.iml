@@ -39,6 +39,7 @@
       <sourceFolder url="file://$MODULE_DIR$/web/core/tests/PHPStan/ErrorFormatter" isTestSource="false" packagePrefix="Drupal\PHPStan\ErrorFormatter\" />
       <sourceFolder url="file://$MODULE_DIR$/web/core/tests/PHPStan/Rules" isTestSource="false" packagePrefix="Drupal\PHPStan\Rules\" />
       <sourceFolder url="file://$MODULE_DIR$/web/core/tests/PHPStan/tests" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/spec" isTestSource="true" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/asm89/stack-cors" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/chi-teck/drupal-code-generator" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/composer" />
@@ -48,7 +49,6 @@
       <excludeFolder url="file://$MODULE_DIR$/vendor/consolidation/log" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/consolidation/output-formatters" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/consolidation/robo" />
-      <excludeFolder url="file://$MODULE_DIR$/vendor/consolidation/self-update" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/consolidation/site-alias" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/consolidation/site-process" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/dflydev/dot-access-data" />
@@ -64,7 +64,6 @@
       <excludeFolder url="file://$MODULE_DIR$/vendor/guzzlehttp/promises" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/guzzlehttp/psr7" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/justinrainbow/json-schema" />
-      <excludeFolder url="file://$MODULE_DIR$/vendor/kevinrob/guzzle-cache-middleware" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/laravel/prompts" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/league/container" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/marc-mabe/php-enum" />
@@ -79,7 +78,6 @@
       <excludeFolder url="file://$MODULE_DIR$/vendor/phootwork/lang" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/php-tuf/composer-stager" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/phpowermove/docblock" />
-      <excludeFolder url="file://$MODULE_DIR$/vendor/psr/cache" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/psr/container" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/psr/event-dispatcher" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/psr/http-client" />
@@ -90,8 +88,6 @@
       <excludeFolder url="file://$MODULE_DIR$/vendor/ralouphie/getallheaders" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/revolt/event-loop" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/sebastian/diff" />
-      <excludeFolder url="file://$MODULE_DIR$/vendor/symfony/cache" />
-      <excludeFolder url="file://$MODULE_DIR$/vendor/symfony/cache-contracts" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/symfony/console" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/symfony/dependency-injection" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/symfony/deprecation-contracts" />
@@ -136,6 +132,7 @@
       <excludeFolder url="file://$MODULE_DIR$/web/core/modules/package_manager/tests/fixtures/fake_site/vendor/drupal/core-dev" />
       <excludeFolder url="file://$MODULE_DIR$/web/core/modules/package_manager/tests/fixtures/fake_site/vendor/drupal/core-recommended" />
       <excludeFolder url="file://$MODULE_DIR$/web/sites/default/files" />
+      <excludeFolder url="file://$MODULE_DIR$/vendor/symfony/polyfill-php82" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />

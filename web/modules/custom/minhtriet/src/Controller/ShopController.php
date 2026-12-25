@@ -53,7 +53,7 @@ class ShopController extends ControllerBase {
    */
   public function home() {
     $all = $this->catalog->products();
-    return $this->page('home', ['cats' => $this->catalog->categories(), 'hot' => array_slice(array_filter($all, fn($p) => $p['hot']), 0, 9), 'printing' => $this->printing($all)]);
+    return $this->page('home', ['cats' => $this->catalog->categories(), 'hot' => array_slice(array_filter($all, fn($p) => $p['hot']), 0, 9), 'printing' => $this->printing($all), 'guides' => $this->catalog->guides(0, 0, 4)], ['tags' => array_merge(Catalog::TAGS, ['node_list:muc_noi_dung', 'node_list:bai_viet'])]);
   }
 
   /**
@@ -64,7 +64,7 @@ class ShopController extends ControllerBase {
     $xml = \Drupal::cache()->get($cid)->data ?? NULL;
     if ($xml === NULL) {
       $xml = \Drupal::service('minhtriet.seo')->sitemap();
-      \Drupal::cache()->set($cid, $xml, \Drupal\Core\Cache\Cache::PERMANENT, Catalog::TAGS);
+      \Drupal::cache()->set($cid, $xml, \Drupal\Core\Cache\Cache::PERMANENT, array_merge(Catalog::TAGS, ['node_list:bai_viet']));
     }
     return new Response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8', 'X-Robots-Tag' => 'noindex']);
   }
@@ -129,6 +129,27 @@ class ShopController extends ControllerBase {
     $q = trim($request->query->getString('q'));
     $con = trim($request->query->getString('con'));
     return $q !== '' ? 'Kết quả cho “' . $q . '”' : ($con !== '' ? $con : NULL) ?? ($this->catalog->categories()[$request->query->getString('cat')]['name'] ?? ($request->query->get('sale') ? 'Khuyến mãi' : 'Tất cả sản phẩm'));
+  }
+
+  /**
+   * Trang Cẩm nang: danh sách bài, lọc theo chủ đề.
+   */
+  public function guides(Request $request) {
+    $topics = $this->catalog->topics();
+    $slug = $request->query->getString('chu-de');
+    $topic = $topics[$slug] ?? NULL;
+    $total = $topic ? $topic['n'] : count($this->catalog->guides());
+    $last = max(1, (int) ceil($total / Seo::GUIDES));
+    $page = min($last, max(1, (int) $request->query->getString('page')));
+    $url = fn($i) => $request->getPathInfo() . (($q = http_build_query(array_filter(['chu-de' => $topic ? $slug : '', 'page' => $i > 1 ? $i : '']))) ? '?' . $q : '');
+    return $this->page('guides', [
+      'topics' => $topics,
+      'topic' => $topic ? $slug : '',
+      'title' => $topic ? $topic['name'] : '',
+      'guides' => $this->catalog->guides($topic['tid'] ?? 0, ($page - 1) * Seo::GUIDES, Seo::GUIDES),
+      'page' => $page,
+      'links' => $last > 1 ? array_map(fn($i) => ['n' => $i, 'url' => $url($i)], range(1, $last)) : [],
+    ], ['contexts' => ['url.query_args'], 'tags' => ['node_list:bai_viet', 'taxonomy_term_list', 'config:minhtriet.settings']]);
   }
 
   /**

@@ -1,0 +1,4 @@
+<article class="card guide h-100">
+  {% if g.thumb %}<a href="{{ g.url }}" tabindex="-1" aria-hidden="true"><img src="{{ g.image }}" width="1200" height="675" alt="" loading="lazy"></a>{% endif %}
+  <div class="card-body d-flex flex-column"><p class="meta">{{ g.topic ?: 'Cẩm nang' }}</p><h3 class="name"><a href="{{ g.url }}">{{ g.title }}</a></h3><p class="mb-0 tt">{{ g.summary }}</p></div>
+</article>

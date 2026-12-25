@@ -161,3 +161,13 @@ details.them summary { cursor: pointer; color: var(--mt-btn); font-weight: 700; 
 @media (max-width: 1199.98px) and (min-width: 768px) { .tet-chuc { font-size: clamp(29px, 3.9vw, 42px); white-space: nowrap; } .co-tet .topbar .container-xxl { justify-content: flex-end !important; } .co-tet .topbar .container-xxl > span:first-child { display: none !important; } }
 @media (min-width: 1200px) { .tet-chuc { white-space: nowrap; } }
 @media (max-width: 767.98px) { .tet-tranh { width: 100%; } .tet-tren { top: 0; right: -18%; opacity: .95; clip-path: inset(0 0 0 52%); width: 88%; } .tet .text { padding-top: 64px; } .tet-dk { margin-bottom: 14px; } }
+
+/* Cẩm nang */
+.guide { border-radius: 12px; overflow: hidden; } .guide:hover { border-color: #0b6e42; box-shadow: 0 4px 14px rgba(1, 77, 59, .13); } .guide img, .bai .bia { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.guide .meta { color: #0b6e42; font-weight: 600; font-size: 14px; margin-bottom: 4px; } .guide .name { font-size: 18px; line-height: 1.35; } .guide .name a { color: #16211d; text-decoration: none; } .guide .name a:hover { color: #0b6e42; text-decoration: underline; }
+.guide .tt { font-size: 15px; color: #56635e; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.bai h1 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.2; } .bai .meta { color: #56635e; } .bai .bia { border-radius: 14px; margin-bottom: 24px; }
+.muc-luc { background: var(--mt-mint); border-radius: 12px; padding: 14px 20px; margin-bottom: 24px; } .muc-luc summary { font-weight: 700; } .muc-luc ol { margin: 8px 0 0; padding-left: 20px; } .muc-luc a { text-decoration: none; } .muc-luc a:hover { text-decoration: underline; } .muc-luc li { padding: 3px 0; }
+.noi-dung { font-size: 18px; line-height: 1.7; max-width: 760px; } .noi-dung h2 { font-size: 25px; margin: 34px 0 12px; scroll-margin-top: 70px; } .noi-dung h3 { font-size: 20px; margin: 24px 0 8px; } .noi-dung li { margin-bottom: 7px; } .noi-dung img { height: auto; border-radius: 10px; }
+.noi-dung blockquote { background: #fff8dc; border-left: 5px solid var(--mt-yellow); border-radius: 0 10px 10px 0; padding: 14px 18px; margin: 16px 0; } .noi-dung blockquote p:last-child { margin: 0; }
+.doc-tiep { display: flex; gap: 14px; align-items: center; color: #16211d; text-decoration: none; font-weight: 500; line-height: 1.4; padding: 10px 0; border-bottom: 1px solid var(--mt-line); } .doc-tiep:hover { color: #0b6e42; } .doc-tiep img { width: 116px; height: auto; border-radius: 8px; flex: none; }

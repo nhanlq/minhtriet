@@ -1,0 +1,12 @@
+<div data-mt-page="guide">
+<nav aria-label="Đường dẫn"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ path('<front>') }}">Trang chủ</a></li><li class="breadcrumb-item"><a href="{{ path('minhtriet.guides') }}">Cẩm nang</a></li>{% if g.topic %}<li class="breadcrumb-item"><a href="{{ path('minhtriet.guides') }}?chu-de={{ g.topic_slug }}">{{ g.topic }}</a></li>{% endif %}</ol></nav>
+<div class="row g-4 g-xl-5">
+<article class="col-lg-8 bai"><h1>{{ g.title }}</h1><p class="meta">Nhà Sách Minh Triết • {{ g.date }}</p>{% if g.summary %}<p class="fs-5">{{ g.summary }}</p>{% endif %}
+{% if g.image %}<img class="bia" src="{{ g.image }}" width="1200" height="675" alt="{{ g.alt ?: g.title }}" fetchpriority="high">{% endif %}
+{% if g.toc|length > 2 %}<details class="muc-luc" open><summary>Trong bài này</summary><ol>{% for m in g.toc %}<li><a href="#{{ m.id }}">{{ m.name }}</a></li>{% endfor %}</ol></details>{% endif %}
+<div class="noi-dung">{{ g.body }}</div></article>
+<aside class="col-lg-4 d-flex flex-column gap-4"><div class="promo dark"><h2 style="color:#fdce01">Cần tư vấn hoặc báo giá?</h2><p>Gửi danh sách cần mua, cửa hàng trả lời qua Zalo.</p><a class="btn btn-zalo" href="{{ shop.zalo_url }}" target="_blank" rel="noopener">Nhắn Zalo {{ shop.phone_show }}</a></div>
+{% if g.more %}<section><h2 class="title mb-3">Đọc tiếp</h2>{% for x in g.more %}<a class="doc-tiep" href="{{ x.url }}">{% if x.thumb %}<img src="{{ x.thumb }}" width="400" height="225" alt="" loading="lazy">{% endif %}<span>{{ x.title }}</span></a>{% endfor %}</section>{% endif %}</aside>
+</div>
+{% if g.products %}<section class="mt-5"><h2 class="title mb-3">Sản phẩm liên quan</h2><div class="row row-cols-2 row-cols-lg-4 g-3">{% for p in g.products %}<div class="col">{% include '@minhtriet/mt-card.html.twig' with { p: p, shop: shop } only %}</div>{% endfor %}</div></section>{% endif %}
+</div>

@@ -24,5 +24,7 @@
     <div class="col-md-6 col-xl-12"><div class="promo gold h-100 d-flex flex-column justify-content-between"><h2 style="color:#c40f0f;font-size:38px">Khuyến Mãi Hấp Dẫn</h2><div class="d-flex justify-content-between align-items-end"><a class="btn btn-danger" style="background:#c40f0f" href="{{ path('minhtriet.list') }}?sale=1">Xem ngay</a><img src="{{ assets }}/cut-qua.webp" alt="" width="160" style="margin:0 -8px -20px 0"></div></div></div>
     <div class="col-12"><div class="promo dark"><h2 style="color:#fdce01">Báo giá sỉ cho trường học, công ty</h2><p>Gửi danh sách cần mua qua Zalo, nhân viên lập báo giá và hóa đơn.</p><a class="btn btn-zalo " href="{{ shop.zalo_url }}" target="_blank" rel="noopener">Gửi danh sách qua Zalo</a></div></div>
   </div></div>
-</div></div>
+</div>{% if data.guides %}<section class="mt-3 d-flex flex-column gap-3"><div class="d-flex justify-content-between align-items-center"><h2 class="title">Cẩm nang</h2><a class="text-decoration-none" href="{{ path('minhtriet.guides') }}">Xem tất cả <i class="bi bi-chevron-right small"></i></a></div>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">{% for g in data.guides %}<div class="col">{% include '@minhtriet/mt-guide-card.html.twig' with { g: g } only %}</div>{% endfor %}</div></section>{% endif %}
+</div>
 </div>

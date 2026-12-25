@@ -364,6 +364,100 @@ class Catalog {
   }
 
   /**
+   * Bài cẩm nang đang hiện, mới nhất trước.
+   */
+  public function guides(int $topic = 0, int $from = 0, int $limit = 0): array {
+    $storage = $this->etm->getStorage('node');
+    $q = $storage->getQuery()->accessCheck(TRUE)->condition('type', 'bai_viet')->condition('status', 1)->sort('created', 'DESC')->sort('nid', 'DESC');
+    if ($topic) {
+      $q->condition('field_bv_chu_de', $topic);
+    }
+    if ($limit) {
+      $q->range($from, $limit);
+    }
+    return array_map(fn($n) => $this->guide($n), array_values($storage->loadMultiple($q->execute())));
+  }
+
+  /**
+   * Một bài cẩm nang dạng mảng.
+   */
+  public function guide(NodeInterface $n): array {
+    $topic = $n->get('field_bv_chu_de')->entity;
+    $has = !$n->get('field_bv_anh')->isEmpty();
+    return [
+      'id' => (int) $n->id(),
+      'title' => $n->label(),
+      'url' => $n->toUrl()->toString(TRUE)->getGeneratedUrl(),
+      'summary' => trim((string) $n->get('field_bv_tom_tat')->value),
+      'topic' => $topic ? $topic->label() : '',
+      'topic_slug' => $topic ? self::slug($topic->label()) : '',
+      'thumb' => $has ? $this->images($n->get('field_bv_anh'), 'mt_card')[0] : '',
+      'image' => $has ? $this->images($n->get('field_bv_anh'), 'mt_large')[0] : '',
+      'alt' => (string) $n->get('field_bv_anh')->alt,
+      'created' => (int) $n->getCreatedTime(),
+      'changed' => (int) $n->getChangedTime(),
+      'date' => mb_substr(self::date((int) $n->getCreatedTime()), 0, 10),
+    ];
+  }
+
+  /**
+   * Chủ đề cẩm nang đang có bài, khoá là phần trên đường dẫn.
+   */
+  public function topics(): array {
+    $out = [];
+    foreach ($this->terms('chu_de_bv') as $t) {
+      $n = (int) $this->etm->getStorage('node')->getQuery()->accessCheck(TRUE)->condition('type', 'bai_viet')->condition('status', 1)->condition('field_bv_chu_de', $t->id())->count()->execute();
+      if ($n) {
+        $out[self::slug($t->label())] = ['tid' => (int) $t->id(), 'name' => $t->label(), 'n' => $n];
+      }
+    }
+    return $out;
+  }
+
+  /**
+   * Phần chỉ cần ở trang đọc bài: nội dung, mục lục, bài cùng chủ đề, sản phẩm gợi ý.
+   */
+  public function guideDetail(NodeInterface $n): array {
+    $g = $this->guide($n);
+    $types = array_map(fn($t) => $t->label(), $n->get('field_bv_loai')->referencedEntities());
+    $products = [];
+    if ($types) {
+      // Lần lượt mỗi loại một sản phẩm để gợi ý không bị lặp một loại.
+      $by = array_fill_keys($types, []);
+      foreach ($this->products() as $p) {
+        foreach (array_intersect($types, [...$p['sub'], ...$p['type']]) as $t) {
+          $by[$t][] = $p;
+          break;
+        }
+      }
+      for ($i = 0; $i < 4 && count($products) < 4; $i++) {
+        foreach ($by as $list) {
+          if (isset($list[$i]) && count($products) < 4) {
+            $products[$list[$i]['id']] = $list[$i];
+          }
+        }
+      }
+    }
+    $all = array_filter($this->guides(), fn($x) => $x['id'] !== $g['id']);
+    usort($all, fn($a, $b) => ($b['topic'] === $g['topic']) <=> ($a['topic'] === $g['topic']));
+    $html = (string) $n->get('field_bv_noi_dung')->processed;
+    $toc = [];
+    $html = preg_replace_callback('/<h2(?: [^>]*)?>(.*?)<\/h2>/su', function ($m) use (&$toc) {
+      $name = trim(html_entity_decode(strip_tags($m[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+      $toc[] = ['id' => 'muc-' . (count($toc) + 1), 'name' => $name];
+      return '<h2 id="muc-' . count($toc) . '">' . $m[1] . '</h2>';
+    }, $html);
+    return $g + ['body' => \Drupal\Core\Render\Markup::create($html), 'toc' => $toc, 'products' => array_values($products), 'more' => array_slice($all, 0, 3)];
+  }
+
+  /**
+   * Chữ không dấu nối bằng gạch ngang, dùng trên đường dẫn.
+   */
+  public static function slug(string $s): string {
+    return trim(preg_replace('/[^a-z0-9]+/', '-', self::plain($s)), '-');
+  }
+
+  /**
    * Tên dòng hàng kèm size.
    */
   public static function lineName(array $p, string $size): string {

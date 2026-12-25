@@ -13,7 +13,7 @@ function _minhtriet_theme_own_page(): bool {
   $name = (string) $match->getRouteName();
   $node = $match->getParameter('node');
   return (str_starts_with($name, 'minhtriet.') && !str_starts_with($name, 'minhtriet.admin'))
-    || ($name === 'entity.node.canonical' && is_object($node) && $node->bundle() === 'san_pham');
+    || ($name === 'entity.node.canonical' && is_object($node) && in_array($node->bundle(), ['san_pham', 'bai_viet']));
 }
 
 /**
@@ -36,12 +36,15 @@ function minhtriet_theme_preprocess_page(&$variables) {
     $variables['page']['content'] = ['#markup' => '<p>Đường dẫn có thể đã đổi hoặc sản phẩm không còn bán.</p><p><a class="btn btn-primary" href="' . \Drupal\Core\Url::fromRoute('minhtriet.list')->toString() . '">Xem tất cả sản phẩm</a> <a class="btn btn-outline-primary" href="' . \Drupal\Core\Url::fromRoute('<front>')->toString() . '">Về trang chủ</a></p>'];
   }
   $node = $match->getParameter('node');
-  $active = ['minhtriet.home' => 'home', 'minhtriet.about' => 'about'][$match->getRouteName()] ?? '';
+  $active = ['minhtriet.home' => 'home', 'minhtriet.about' => 'about', 'minhtriet.guides' => 'guides'][$match->getRouteName()] ?? '';
   if ($match->getRouteName() === 'minhtriet.list') {
     $active = $request->query->getString('cat') ?: ($request->query->get('sale') ? 'about' : '');
   }
   elseif (is_object($node) && $node->bundle() === 'san_pham' && ($term = $node->get('field_sp_danh_muc')->entity)) {
     $active = $term->get('field_dm_ma')->value;
+  }
+  elseif (is_object($node) && $node->bundle() === 'bai_viet') {
+    $active = 'guides';
   }
   $variables['mt_active'] = $active;
   $variables['#cache']['contexts'][] = 'route';

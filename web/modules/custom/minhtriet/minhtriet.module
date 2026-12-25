@@ -17,7 +17,7 @@ use Drupal\node\NodeInterface;
  */
 function minhtriet_theme() {
   $out = [];
-  foreach (['home', 'about', 'list', 'checkout', 'orders', 'contact', 'wholesale', 'wishlist'] as $k) {
+  foreach (['home', 'about', 'list', 'checkout', 'orders', 'contact', 'wholesale', 'wishlist', 'guides'] as $k) {
     $out['mt_' . $k] = ['variables' => ['shop' => [], 'assets' => '', 'data' => []]];
   }
   return $out;
@@ -61,6 +61,20 @@ function minhtriet_preprocess_node(&$variables) {
     $variables['p'] = $catalog->detail($node);
     $variables['shop'] = $catalog->shop();
     $variables['#cache']['tags'] = array_merge($variables['#cache']['tags'] ?? [], Catalog::TAGS);
+  }
+  if ($node->bundle() === 'bai_viet' && $variables['view_mode'] === 'full') {
+    $catalog = \Drupal::service('minhtriet.catalog');
+    $variables['g'] = $catalog->guideDetail($node);
+    $variables['shop'] = $catalog->shop();
+  }
+}
+
+/**
+ * Implements hook_entity_view_alter(): giữ thẻ làm mới bộ nhớ đệm cho trang bài viết.
+ */
+function minhtriet_node_view_alter(array &$build, NodeInterface $node, $display) {
+  if ($node->bundle() === 'bai_viet') {
+    $build['#cache']['tags'] = array_merge($build['#cache']['tags'] ?? [], Catalog::TAGS, ['node_list:bai_viet']);
   }
 }
 
@@ -160,14 +174,15 @@ function minhtriet_node_presave(NodeInterface $node) {
 }
 
 /**
- * Implements hook_ENTITY_TYPE_insert(): tự tạo đường dẫn đẹp cho sản phẩm mới.
+ * Implements hook_ENTITY_TYPE_insert(): tự tạo đường dẫn đẹp cho sản phẩm và bài viết mới.
  */
 function minhtriet_node_insert(NodeInterface $node) {
-  if ($node->bundle() !== 'san_pham' || !empty($node->path->alias)) {
+  $prefix = ['san_pham' => '/san-pham/', 'bai_viet' => '/cam-nang/'][$node->bundle()] ?? '';
+  if ($prefix === '' || !empty($node->path->alias)) {
     return;
   }
-  $slug = trim(preg_replace('/[^a-z0-9]+/', '-', Catalog::plain($node->label())), '-') ?: 'sp-' . $node->id();
-  $alias = '/san-pham/' . mb_substr($slug, 0, 90);
+  $slug = trim(preg_replace('/[^a-z0-9]+/', '-', Catalog::plain($node->label())), '-') ?: 'bai-' . $node->id();
+  $alias = $prefix . mb_substr($slug, 0, 90);
   $storage = \Drupal::entityTypeManager()->getStorage('path_alias');
   if ($storage->loadByProperties(['alias' => $alias])) {
     $alias .= '-' . $node->id();

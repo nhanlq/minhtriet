@@ -1,0 +1,8 @@
+<div data-mt-page="guides">
+<nav aria-label="Đường dẫn"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ path('<front>') }}">Trang chủ</a></li>{% if data.title %}<li class="breadcrumb-item"><a href="{{ path('minhtriet.guides') }}">Cẩm nang</a></li><li class="breadcrumb-item active" aria-current="page">{{ data.title }}</li>{% else %}<li class="breadcrumb-item active" aria-current="page">Cẩm nang</li>{% endif %}</ol></nav>
+<h1 class="h2">{{ data.title ? 'Cẩm nang: ' ~ data.title : 'Cẩm nang văn phòng phẩm, đồ dùng học tập' }}</h1>
+<p class="fs-5 text-secondary">Kinh nghiệm chọn và dùng đồ dùng học tập, văn phòng phẩm, con dấu và in ấn.</p>
+{% if data.topics|length > 1 %}<div class="d-flex flex-wrap gap-2 mb-4"><a class="btn btn-sm {{ data.topic ? 'btn-outline-primary' : 'btn-primary' }}" href="{{ path('minhtriet.guides') }}">Tất cả</a>{% for k, t in data.topics %}<a class="btn btn-sm {{ data.topic == k ? 'btn-primary' : 'btn-outline-primary' }}" href="{{ path('minhtriet.guides') }}?chu-de={{ k }}"{% if data.topic == k %} aria-current="true"{% endif %}>{{ t.name }} ({{ t.n }})</a>{% endfor %}</div>{% endif %}
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">{% for g in data.guides %}<div class="col">{% include '@minhtriet/mt-guide-card.html.twig' with { g: g } only %}</div>{% else %}<div class="col"><p>Chưa có bài viết.</p></div>{% endfor %}</div>
+{% if data.links %}<nav class="mt-4" aria-label="Phân trang"><ul class="pagination justify-content-center">{% for l in data.links %}<li class="page-item{{ l.n == data.page ? ' active' }}"><a class="page-link" href="{{ l.url }}"{% if l.n == data.page %} aria-current="page"{% endif %}>{{ l.n }}</a></li>{% endfor %}</ul></nav>{% endif %}
+</div>

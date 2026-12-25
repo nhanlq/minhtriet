@@ -50,6 +50,7 @@ class AdminController extends ControllerBase {
         ['Sản phẩm', 'Tìm theo mã, tên; lọc theo danh mục, thương hiệu, giá', $page('san-pham')],
         ['Thêm sản phẩm', 'Nhập tay từng sản phẩm', Url::fromUserInput('/node/add/san_pham', ['query' => ['destination' => Url::fromUserInput('/admin/minhtriet/san-pham')->toString()]])],
         ['Danh mục', 'Danh mục, loại sản phẩm, thương hiệu', $page('danh-muc')],
+        ['Cẩm nang', 'Viết, sửa, ẩn bài hướng dẫn', $page('cam-nang')],
         ['Nhập / Xuất sản phẩm', 'Thêm và sửa hàng loạt bằng file CSV', $page('nhap-xuat')],
       );
     }
