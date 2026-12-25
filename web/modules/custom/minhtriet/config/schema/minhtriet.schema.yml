@@ -17,6 +17,7 @@ minhtriet.settings:
     hours: { type: string, label: 'Giờ mở cửa' }
     facebook: { type: string, label: 'Facebook' }
     youtube: { type: string, label: 'YouTube' }
+    google_tag_manager: { type: string, label: 'Mã Google Tag Manager' }
     google_analytics: { type: string, label: 'Mã Google Analytics' }
     google_verify: { type: string, label: 'Mã xác minh Google' }
     notify_email: { type: string, label: 'Email nhận thông báo đơn' }

@@ -179,3 +179,14 @@ function minhtriet_update_10501() {
   }
   return 'Đã đổi địa chỉ trong ' . $done . ' mục nội dung.';
 }
+
+/**
+ * Bật Google Tag Manager của cửa hàng.
+ */
+function minhtriet_update_10701() {
+  $config = \Drupal::configFactory()->getEditable('minhtriet.settings');
+  if ((string) $config->get('google_tag_manager') === '') {
+    $config->set('google_tag_manager', 'GTM-WFPDWZJW')->save();
+  }
+  return 'Đã bật Google Tag Manager.';
+}

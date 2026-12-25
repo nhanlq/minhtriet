@@ -234,23 +234,50 @@ class Seo {
   }
 
   /**
-   * Google Analytics 4, không đếm người quản trị và nhân viên.
+   * Mã đo lường đang bật cho người đang xem. Người quản trị và nhân viên không bị đếm.
+   */
+  protected function trackingId(string $key, string $pattern): string {
+    $user = \Drupal::currentUser();
+    foreach (['administer minhtriet', 'manage minhtriet orders', 'manage minhtriet products', 'access administration pages'] as $p) {
+      if ($user->hasPermission($p)) {
+        return '';
+      }
+    }
+    $id = (string) \Drupal::config('minhtriet.settings')->get($key);
+    return preg_match($pattern, $id) ? $id : '';
+  }
+
+  /**
+   * Google Tag Manager và Google Analytics 4 trong phần đầu trang.
    */
   public function analytics(array &$page): void {
     $page['#cache']['contexts'][] = 'user.permissions';
     $page['#cache']['tags'][] = 'config:minhtriet.settings';
-    $id = (string) \Drupal::config('minhtriet.settings')->get('google_analytics');
-    $user = \Drupal::currentUser();
-    foreach (['administer minhtriet', 'manage minhtriet orders', 'manage minhtriet products', 'access administration pages'] as $p) {
-      if ($user->hasPermission($p)) {
-        return;
-      }
+    $gtm = $this->trackingId('google_tag_manager', '/^GTM-[A-Z0-9]+$/');
+    $ga = $this->trackingId('google_analytics', '/^G-[A-Z0-9]+$/');
+    $head = &$page['#attached']['html_head'];
+    if ($gtm || $ga) {
+      $head[] = [['#tag' => 'script', '#value' => Markup::create('window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}' . ($gtm ? 'window.mtGtm=1;' : '') . ($ga ? 'window.mtGa=1;' : '') . "gtag('js',new Date());")], 'mt_layer'];
     }
-    if (!preg_match('/^G-[A-Z0-9]+$/', $id)) {
-      return;
+    if ($gtm) {
+      $head[] = [['#tag' => 'script', '#value' => Markup::create("dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});")], 'mt_gtm'];
+      $head[] = [['#tag' => 'script', '#attributes' => ['async' => TRUE, 'src' => 'https://www.googletagmanager.com/gtm.js?id=' . $gtm]], 'mt_gtm_src'];
     }
-    $page['#attached']['html_head'][] = [['#tag' => 'script', '#attributes' => ['async' => TRUE, 'src' => 'https://www.googletagmanager.com/gtag/js?id=' . $id]], 'mt_ga_src'];
-    $page['#attached']['html_head'][] = [['#tag' => 'script', '#value' => Markup::create("window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','$id',{currency:'VND'});")], 'mt_ga'];
+    if ($ga) {
+      $head[] = [['#tag' => 'script', '#attributes' => ['async' => TRUE, 'src' => 'https://www.googletagmanager.com/gtag/js?id=' . $ga]], 'mt_ga_src'];
+      $head[] = [['#tag' => 'script', '#value' => Markup::create("gtag('config','$ga',{currency:'VND'});")], 'mt_ga'];
+    }
+  }
+
+  /**
+   * Phần Tag Manager cho trình duyệt tắt JavaScript, đặt ngay sau thẻ body.
+   */
+  public function noscript(): array {
+    $gtm = $this->trackingId('google_tag_manager', '/^GTM-[A-Z0-9]+$/');
+    return [
+      '#cache' => ['contexts' => ['user.permissions'], 'tags' => ['config:minhtriet.settings']],
+      '#markup' => $gtm ? Markup::create('<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=' . $gtm . '" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>') : '',
+    ];
   }
 
   /**

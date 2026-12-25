@@ -32,7 +32,7 @@ class Catalog {
    */
   public function shop(): array {
     $s = $this->config->get('minhtriet.settings')->getRawData();
-    unset($s['_core'], $s['notify_email'], $s['google_verify'], $s['google_analytics']);
+    unset($s['_core'], $s['notify_email'], $s['google_verify'], $s['google_analytics'], $s['google_tag_manager']);
     $s['phone_show'] = preg_replace('/^(\d{4})(\d{3})(\d{3})$/', '$1 $2 $3', $s['phone']);
     $s['zalo_url'] = 'https://zalo.me/' . $s['zalo'];
     $s['name'] = 'Nhà Sách Minh Triết';

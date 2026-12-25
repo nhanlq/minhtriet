@@ -20,8 +20,12 @@
   const zaloUrl = () => SHOP.zalo_url;
   const askSi = (p, name = p.name) => `Chào ${SHOP.name}, tôi muốn hỏi giá sỉ: ${p.ma ? p.ma + ' ' : ''}${name}`;
 
-  /* ---------- Google Analytics: chỉ gửi khi đã nhập mã, không gửi tên, điện thoại, địa chỉ ---------- */
-  const track = (name, data) => { try { if (typeof window.gtag === 'function') window.gtag('event', name, data); } catch (e) { /* bị chặn thì bỏ qua */ } };
+  /* ---------- Google Analytics, Tag Manager: chỉ gửi khi đã nhập mã, không gửi tên, điện thoại, địa chỉ ---------- */
+  const track = (name, data) => { try { 
+      if (window.mtGa || window.mtGtm) window.gtag('event', name, data);
+      // Bản sao theo mẫu dataLayer, dùng cho thẻ khác đặt trong Tag Manager.
+      if (window.mtGtm) { window.dataLayer.push({ ecommerce: null }); window.dataLayer.push(data.items ? { event: name, ecommerce: data } : { event: name, ...data }); }
+    } catch (e) { /* bị chặn thì bỏ qua */ } };
   const gaItem = (p, price, q = 1, size = '') => ({ item_id: p.ma || p.id, item_name: p.name, item_brand: p.brand, item_category: p.catName, ...(size ? { item_variant: size } : {}), ...(price != null ? { price } : {}), quantity: q });
 
   /* ---------- Lưu trữ trong trình duyệt ---------- */

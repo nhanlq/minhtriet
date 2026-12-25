@@ -18,7 +18,8 @@ class SettingsForm extends ConfigFormBase {
     'hours' => ['Giờ mở cửa', 'textfield', '', FALSE],
     'facebook' => ['Link Facebook', 'url', 'Bỏ trống để ẩn biểu tượng.', FALSE],
     'youtube' => ['Link YouTube', 'url', 'Bỏ trống để ẩn biểu tượng.', FALSE],
-    'google_analytics' => ['Mã đo lường Google Analytics', 'textfield', 'Dạng G-XXXXXXXXXX. Dán cả đoạn mã Google đưa cũng được. Bỏ trống để tắt. Không đếm lượt xem của người quản trị.', FALSE],
+    'google_tag_manager' => ['Mã Google Tag Manager', 'textfield', 'Dạng GTM-XXXXXXX. Dán cả đoạn mã Google đưa cũng được. Bỏ trống để tắt.', FALSE],
+    'google_analytics' => ['Mã đo lường Google Analytics', 'textfield', 'Dạng G-XXXXXXXXXX. Dán cả đoạn mã Google đưa cũng được. Bỏ trống được nếu Tag Manager đã có Google Analytics. Không đếm lượt xem của người quản trị.', FALSE],
     'google_verify' => ['Mã xác minh Google Search Console', 'textfield', 'Dán cả thẻ meta hoặc chỉ phần mã trong content="...".', FALSE],
     'notify_email' => ['Email nhận thông báo đơn mới', 'email', 'Bỏ trống nếu không cần. Máy chủ phải gửi được email.', FALSE],
   ];
@@ -42,7 +43,7 @@ class SettingsForm extends ConfigFormBase {
    */
   public function buildForm(array $form, FormStateInterface $form_state) {
     foreach (self::FIELDS as $k => [$title, $type, $help, $required]) {
-      $form[$k] = ['#type' => $type, '#title' => $title, '#description' => $help, '#required' => $required, '#default_value' => $this->config('minhtriet.settings')->get($k), '#maxlength' => in_array($k, ['google_analytics', 'google_verify']) ? 1000 : 250];
+      $form[$k] = ['#type' => $type, '#title' => $title, '#description' => $help, '#required' => $required, '#default_value' => $this->config('minhtriet.settings')->get($k), '#maxlength' => in_array($k, ['google_tag_manager', 'google_analytics', 'google_verify']) ? 2000 : 250];
     }
     return parent::buildForm($form, $form_state);
   }
@@ -57,6 +58,15 @@ class SettingsForm extends ConfigFormBase {
         $form_state->setErrorByName($k, 'Số điện thoại chưa đúng.');
       }
       $form_state->setValue($k, $v);
+    }
+    $gtm = trim((string) $form_state->getValue('google_tag_manager'));
+    if ($gtm !== '') {
+      if (preg_match('/\bGTM-[A-Z0-9]{4,12}\b/i', $gtm, $m)) {
+        $form_state->setValue('google_tag_manager', strtoupper($m[0]));
+      }
+      else {
+        $form_state->setErrorByName('google_tag_manager', 'Mã Google Tag Manager phải có dạng GTM-XXXXXXX.');
+      }
     }
     $ga = trim((string) $form_state->getValue('google_analytics'));
     if ($ga !== '') {

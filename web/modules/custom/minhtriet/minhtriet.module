@@ -75,6 +75,15 @@ function minhtriet_page_attachments_alter(array &$page) {
 }
 
 /**
+ * Implements hook_page_top(): Google Tag Manager khi tắt JavaScript.
+ */
+function minhtriet_page_top(array &$page_top) {
+  if (!\Drupal::service('router.admin_context')->isAdminRoute()) {
+    $page_top['mt_gtm'] = \Drupal::service('minhtriet.seo')->noscript();
+  }
+}
+
+/**
  * Implements hook_preprocess_HOOK() cho html: ngôn ngữ và tiêu đề trang.
  */
 function minhtriet_preprocess_html(&$variables) {
