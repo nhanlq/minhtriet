@@ -2,14 +2,13 @@
 
 namespace Drupal\minhtriet\Controller;
 
-use Drupal\Core\Cache\CacheableJsonResponse;
-use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Database\IntegrityConstraintViolationException;
 use Drupal\minhtriet\Catalog;
 use Drupal\node\NodeInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Dữ liệu cho app.js và nơi nhận đơn hàng, lời nhắn.
@@ -19,9 +18,18 @@ class ApiController extends ControllerBase {
   /**
    * Sản phẩm dạng JSON.
    */
-  public function catalog() {
-    $response = new CacheableJsonResponse(\Drupal::service('minhtriet.catalog')->products());
-    $response->addCacheableDependency((new CacheableMetadata())->setCacheTags(Catalog::TAGS)->setCacheContexts(['user.permissions']));
+  public function catalog(Request $request) {
+    $feed = \Drupal::service('minhtriet.catalog')->feed();
+    $gzip = str_contains((string) $request->headers->get('Accept-Encoding'), 'gzip');
+    if ($gzip) {
+      ini_set('zlib.output_compression', '0');
+    }
+    $response = new Response($gzip ? $feed['gz'] : gzdecode($feed['gz']), 200, ['Content-Type' => 'application/json', 'Vary' => 'Accept-Encoding', 'X-Robots-Tag' => 'noindex']);
+    if ($gzip) {
+      $response->headers->set('Content-Encoding', 'gzip');
+    }
+    // Đường dẫn có mã phiên bản nên trình duyệt được giữ lâu, sửa sản phẩm là mã đổi.
+    $response->headers->set('Cache-Control', $request->query->getString('v') === $feed['v'] ? 'public, max-age=31536000, immutable' : 'private, no-cache');
     return $response;
   }
 

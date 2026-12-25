@@ -217,7 +217,7 @@
       const p = find(root.dataset.id); if (!p) return;
       let size = variant(p, params.get('size')).name;
       track('view_item', { currency: 'VND', value: p.price || 0, items: [gaItem(p, p.price)] });
-      $('#anh').addEventListener('slide.bs.carousel', (e) => { $$('#thumbs .thumb').forEach((t, i) => t.classList.toggle('active', i === e.to)); const n = $('#dem-anh'); if (n) n.textContent = (e.to + 1) + ' / ' + p.images.length; });
+      $('#anh').addEventListener('slide.bs.carousel', (e) => { $$('#thumbs .thumb').forEach((t, i) => t.classList.toggle('active', i === e.to)); const n = $('#dem-anh'); if (n) n.textContent = (e.to + 1) + ' / ' + Math.max(1, $$('#thumbs .thumb').length); });
       $('#yeu-thich').dataset.wish = p.id;
       const qty = $('#so-luong'), n = () => Math.min(MAX_QTY, Math.max(1, parseInt(qty.value, 10) || 1));
       const draw = () => {
@@ -386,7 +386,12 @@
   }
 
   try { PRODUCTS = await (await fetch(URLS.catalog)).json(); } catch (e) { return; }
-  PRODUCTS.forEach((p) => { p.tiers = p.tiers || []; p.sizes.forEach((z) => { z.tiers = z.tiers || []; }); });
+  PRODUCTS.forEach((p) => {
+    // Máy chủ bỏ ô trống cho nhẹ, điền lại giá trị mặc định.
+    ['type', 'sub', 'images', 'sizes', 'tiers'].forEach((k) => { p[k] = p[k] || []; });
+    ['old', 'off', 'reviews'].forEach((k) => { p[k] = p[k] || 0; });
+    p.catName = (catOf(p.cat) || {}).name || ''; p.cat = p.cat || ''; p.ma = p.ma || '';
+    p.sizes.forEach((z) => { z.tiers = z.tiers || []; }); });
   initShared();
   const page = root && pages[root.dataset.mtPage]; if (page) page();
   badges();

@@ -91,13 +91,44 @@ class Installer {
         $view->setComponent($name, ['weight' => $w + 1, 'label' => 'inline'])->save();
       }
     }
-    foreach (['mt_card' => ['Minh Triết: ảnh nhỏ', 520], 'mt_large' => ['Minh Triết: ảnh lớn', 1200]] as $id => [$label, $size]) {
+    foreach (['mt_card' => ['Minh Triết: ảnh nhỏ', 400], 'mt_large' => ['Minh Triết: ảnh lớn', 1200]] as $id => [$label, $size]) {
       if (!ImageStyle::load($id)) {
         $style = ImageStyle::create(['name' => $id, 'label' => $label]);
         $style->addImageEffect(['id' => 'image_scale', 'weight' => 1, 'data' => ['width' => $size, 'height' => $size, 'upscale' => FALSE]]);
+        if (self::webp()) {
+          $style->addImageEffect(['id' => 'image_convert', 'weight' => 2, 'data' => ['extension' => 'webp']]);
+        }
         $style->save();
       }
     }
+  }
+
+  /**
+   * Máy chủ tạo được ảnh WebP hay không.
+   */
+  public static function webp(): bool {
+    return in_array('webp', \Drupal::service('image.factory')->getSupportedExtensions(), TRUE);
+  }
+
+  /**
+   * Điền bài giới thiệu cho danh mục và loại sản phẩm đang để trống mô tả.
+   */
+  public function intros(): int {
+    $file = \Drupal::service('extension.list.module')->getPath('minhtriet') . '/data/gioi-thieu-danh-muc.json';
+    $format = \Drupal\filter\Entity\FilterFormat::load('basic_html') ? 'basic_html' : (\Drupal\filter\Entity\FilterFormat::load('restricted_html') ? 'restricted_html' : 'plain_text');
+    $done = 0;
+    foreach (json_decode(file_get_contents($file), TRUE, 512, JSON_THROW_ON_ERROR) as $vid => $texts) {
+      foreach (\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties(['vid' => $vid]) as $t) {
+        $key = mb_strtolower(preg_replace('/\s+/u', ' ', trim($t->label())));
+        if (isset($texts[$key]) && trim(strip_tags((string) $t->getDescription())) === '') {
+          $t->setDescription(implode('', array_map(fn($x) => '<p>' . htmlspecialchars($x, ENT_NOQUOTES) . '</p>', array_filter($texts[$key]))));
+          $t->setFormat($format);
+          $t->save();
+          $done++;
+        }
+      }
+    }
+    return $done;
   }
 
   /**

@@ -116,7 +116,10 @@ class ShopController extends ControllerBase {
         $links[] = ['n' => $i, 'url' => $request->getPathInfo() . (($qs = http_build_query($query + ($i > 1 ? ['page' => $i] : []))) ? '?' . $qs : '')];
       }
     }
-    return $this->page('list', ['title' => $this->listTitle($request), 'cat' => $cat, 'products' => $list, 'from' => ($page - 1) * Seo::PER_PAGE, 'page' => $page, 'links' => $links], ['contexts' => ['url.query_args'], 'tags' => Catalog::TAGS]);
+    $one = $con !== '' ? $con : (count($type) === 1 ? reset($type) : '');
+    $plain = !array_diff(array_keys(array_filter($request->query->all())), ['cat', 'type', 'con']);
+    $intro = $cat && $plain ? $this->catalog->intro($cat, $one) : [];
+    return $this->page('list', ['intro' => $intro, 'title' => $this->listTitle($request), 'cat' => $cat, 'products' => $list, 'from' => ($page - 1) * Seo::PER_PAGE, 'page' => $page, 'links' => $links], ['contexts' => ['url.query_args'], 'tags' => Catalog::TAGS]);
   }
 
   /**

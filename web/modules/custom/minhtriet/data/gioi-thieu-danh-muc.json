@@ -1,0 +1,838 @@
+{
+ "danh_muc_sp": {
+  "bút viết": [
+   "Bút bi, bút gel, bút chì, bút lông và họa cụ cho học tập, văn phòng và nhà xưởng.",
+   "Bạn chọn theo bề mặt cần viết: giấy thường dùng bút bi, bút gel; bảng trắng dùng bút lông bảng; nhựa, kim loại dùng bút lông dầu hoặc bút sơn. Người vẽ có thêm bút nét cố định, chì màu, màu nước và cọ. Cần mua cho lớp học hoặc cả công ty, hãy gửi danh sách để cửa hàng báo giá sỉ."
+  ],
+  "văn phòng phẩm": [
+   "Bìa hồ sơ, bấm kim, băng keo, dao kéo, sổ và đồ dùng bàn làm việc.",
+   "Để mua một lần đủ dùng, bạn có thể lập danh sách theo ba nhóm: lưu trữ (bìa còng, bìa nhựa, kẹp), xử lý giấy tờ (bấm kim, bấm lỗ, dao kéo) và vật tư hao mòn (kim bấm, băng keo, pin). Các món tiêu hao nên mua theo hộp hoặc lốc."
+  ],
+  "dấu đóng các loại": [
+   "Dấu liền mực, dấu ngày tháng, dấu số, dấu ghép và mực dấu.",
+   "Khi đặt, bạn cho biết nội dung, kích thước và bề mặt cần đóng. Giấy thường dùng mực gốc nước, nhựa và kim loại cần mực riêng. Nên giữ lại mã thân dấu để lần sau mua đúng thẻ mực thay."
+  ],
+  "giấy văn phòng": [
+   "Giấy in A4, giấy màu, giấy mỹ thuật, decal nhãn và giấy ghi chú.",
+   "Hai điều cần xem là khổ giấy và định lượng (gsm). In hằng ngày thường dùng 70 đến 80 gsm, làm bìa và thiệp cần giấy dày hơn. Trước khi in số lượng lớn trên giấy mỹ thuật, bạn nên in thử một tờ."
+  ],
+  "thiết bị văn phòng": [
+   "Máy tính, bảng, máy in nhãn, ru-băng và tủ chìa khoá.",
+   "Với vật tư như ru-băng, băng nhãn, mã sản phẩm phải khớp với máy đang dùng, bạn có thể chụp hình vật tư cũ gửi qua Zalo để được đối chiếu. Với bảng và tủ, hãy đo trước chỗ đặt."
+  ],
+  "vật phẩm quảng cáo": [
+   "Kệ mica, khung bằng khen, bảng chức danh, bìa menu và thùng phiếu.",
+   "Các món này giúp quầy lễ tân, nhà hàng và gian hàng hội chợ trình bày gọn gàng. Bạn xem khổ giấy cần lồng (A4, A5, A6) và chiều ngang hoặc dọc trước khi chọn."
+  ],
+  "sản phẩm 3m": [
+   "Băng keo, keo dán và vật tư thương hiệu 3M cho xưởng, thi công và văn phòng.",
+   "Mỗi mã 3M dành cho vật liệu và nhiệt độ khác nhau. Bạn cho biết hai bề mặt cần dán, môi trường trong nhà hay ngoài trời và tải trọng để chọn đúng mã. Bề mặt sạch và khô quyết định phần lớn độ bền mối dán."
+  ]
+ },
+ "loai_sp": {
+  "bút các loại": [
+   "Bút viết hằng ngày cho học sinh, văn phòng và xưởng sản xuất, từ bút bi, bút gel đến bút lông và bút chì.",
+   "Xác định bề mặt cần viết trước: giấy thì chọn bút bi, gel; nhựa, kim loại thì chọn bút lông dầu; bảng trắng thì chọn bút lông bảng."
+  ],
+  "họa cụ": [
+   "Dụng cụ vẽ và tô màu cho bé tập vẽ, học sinh mỹ thuật và người vẽ chuyên.",
+   "Nên chọn màu theo loại giấy đang có: màu nước cần giấy dày, bút màu và sáp dùng được trên giấy tập thông thường."
+  ],
+  "vẽ kỹ thuật": [
+   "Dụng cụ cho bản vẽ cần nét đều và đúng kích thước, dùng trong kiến trúc, cơ khí và môn công nghệ.",
+   "Bộ cơ bản gồm bút nét cố định, thước, compa và gôm mềm; chuẩn bị ít nhất ba cỡ nét để phân biệt đường bao, đường khuất và đường kích thước."
+  ],
+  "bút số": [
+   "Bút nét cố định dùng cho bản vẽ kỹ thuật, truyện tranh, ghi chú nhỏ và đi nét tranh.",
+   "Con số trên thân cho biết cỡ ngòi: 0.05 đến 0.1 cho chi tiết nhỏ, 0.3 đến 0.5 cho nét chính, 0.8 trở lên để nhấn. Đặt bút gần thẳng đứng và ấn nhẹ để đầu ngòi lâu mòn."
+  ],
+  "bút chì gỗ / bút chì đen": [
+   "Bút chì thân gỗ để viết, vẽ phác và tô trắc nghiệm.",
+   "Ký hiệu H càng cao ruột càng cứng và nhạt, B càng cao ruột càng mềm và đậm. Viết hằng ngày hợp HB, tô trắc nghiệm hợp 2B, đánh bóng tranh nên có từ 4B trở lên."
+  ],
+  "bút dạ quang": [
+   "Bút tô nổi dòng chữ quan trọng trong sách, tài liệu và hợp đồng.",
+   "Đầu vát tô được cả nét to lẫn nét mảnh. Nếu tô lên chữ vừa in phun hoặc viết gel, hãy chờ mực khô hẳn để không bị lem."
+  ],
+  "bút lông kính": [
+   "Bút viết trên phim trong, kính và mặt nhựa phẳng.",
+   "Có loại xoá được bằng nước và loại khó xoá; hãy xem kỹ trước khi viết lên bề mặt cần giữ sạch. Nét nhỏ hợp ghi chú, nét lớn hợp đánh dấu từ xa."
+  ],
+  "bút lông kim": [
+   "Bút đầu kim ra mực đều, nét mảnh, hợp viết chữ nhỏ, ghi sổ và đi nét.",
+   "Ngòi mảnh dễ tà nếu ấn mạnh, nên viết nhẹ tay. Đậy nắp ngay sau khi dùng vì mực nước mau khô."
+  ],
+  "bút sơn - paint marker": [
+   "Bút mực sơn viết được trên kim loại, kính, nhựa, gỗ, gốm và cao su.",
+   "Lắc đều, ấn ngòi vài lần cho sơn xuống rồi mới viết. Lau sạch dầu và bụi trên bề mặt để nét bám chắc, và dùng ở nơi thoáng khí."
+  ],
+  "bút vẽ trang trí": [
+   "Bút màu để trang trí thiệp, sổ, bảng giới thiệu và đồ thủ công.",
+   "Thử màu trên giấy nháp cùng loại trước, vì giấy bóng và giấy sậm màu cho sắc độ khác nhau. Màu sáng nên tô trước, màu đậm tô sau."
+  ],
+  "bút bi": [
+   "Bút bi dùng hằng ngày cho ghi chép, ký nhận và điền biểu mẫu.",
+   "Nét 0.5 mm gọn chữ, 0.7 mm viết trơn tay, 1.0 mm rõ và đậm. Mua cho cả phòng nên lấy theo hộp và thống nhất một màu mực để dễ quản lý."
+  ],
+  "bút bi tẩy xóa": [
+   "Bút viết xong có thể tẩy bằng đầu gôm trên thân, tiện cho bản nháp và lịch làm việc.",
+   "Mực mờ đi khi gặp nóng, nên không dùng để ký hợp đồng, viết hoá đơn hay giấy tờ cần lưu, và không để tài liệu trong xe phơi nắng."
+  ],
+  "bút chì": [
+   "Bút chì chuyên cho vẽ phác và vẽ kỹ thuật.",
+   "Chuẩn bị vài độ cứng khác nhau: ruột cứng để dựng hình, ruột mềm để nhấn và đánh bóng."
+  ],
+  "bút chì bấm": [
+   "Bút chì thay ruột, nét luôn đều, không cần chuốt.",
+   "Chọn cỡ ngòi theo việc: 0.3 mm cho vẽ chi tiết, 0.5 mm để viết, 0.7 mm cho người nhấn tay, 2.0 mm để phác. Mua ruột đúng cỡ ghi trên thân bút."
+  ],
+  "bút chì màu": [
+   "Bút chì màu để tô tranh, học mỹ thuật và ghi chú bằng màu.",
+   "Tô nhiều lớp mỏng sẽ mịn hơn ấn mạnh một lớp. Chuốt bằng lưỡi sắc và xoay chậm để ruột không gãy."
+  ],
+  "bút chì màu nước": [
+   "Bút chì màu tan trong nước, vừa tô khô vừa loang được như màu nước.",
+   "Tô trước rồi dùng cọ ẩm quét nhẹ để màu loang. Nên vẽ trên giấy dày, giấy mỏng dễ nhăn."
+  ],
+  "bút có dấu tên": [
+   "Bút kèm con dấu nhỏ mang tên hoặc thông tin cá nhân, tiện cho người ký xác nhận thường xuyên.",
+   "Chuẩn bị nội dung ngắn vì mặt dấu nhỏ, kiểm tra kỹ chính tả trước khi đặt làm, và hỏi trước thời gian khắc."
+  ],
+  "bút gel - bút nước": [
+   "Bút mực gel hoặc mực nước cho nét đậm, trơn, đỡ mỏi tay khi viết nhiều.",
+   "Mực cần vài giây để khô nên người thuận tay trái hãy ưu tiên loại khô nhanh. Giấy quá mỏng có thể bị thấm sang mặt sau."
+  ],
+  "bút ký tên": [
+   "Bút cho chữ ký và văn bản quan trọng, kiểu dáng lịch sự, hợp làm quà.",
+   "Ký hồ sơ lưu lâu nên hỏi loại mực bền màu, chống nước. Cầm thử để chọn trọng lượng vừa tay."
+  ],
+  "bút lông bảng": [
+   "Bút viết bảng trắng, lau được bằng khăn khô hoặc đồ bôi bảng.",
+   "Đọc kỹ chữ trên thân để không nhầm với bút lông dầu. Cất bút nằm ngang để mực đều hai đầu; nét mờ thì thay mực hoặc thay bút sớm."
+  ],
+  "bút lông dầu": [
+   "Bút mực dầu ghi được trên thùng carton, nhựa, kim loại, gỗ và bao bì.",
+   "Đầu tròn viết đều, đầu vát kẻ được nét lớn. Bề mặt phải khô và sạch; đậy nắp kín sau khi dùng vì dung môi bay hơi nhanh."
+  ],
+  "bút nhiều ngòi": [
+   "Một cây bút gộp nhiều màu mực, có loại kèm bút chì bấm, gọn khi đi họp.",
+   "Xem số màu và loại ruột thay thế trước khi mua, vì mỗi hãng dùng cỡ ruột riêng."
+  ],
+  "bút nhũ, bút kim tuyến": [
+   "Bút ánh kim để viết thiệp, trang trí album và làm nổi chữ trên giấy sậm màu.",
+   "Màu lên đẹp nhất trên giấy đen hoặc giấy màu đậm, mặt láng. Để khô hẳn trước khi chồng giấy lên nhau."
+  ],
+  "bút thư pháp": [
+   "Bút đầu cọ hoặc đầu vát để viết chữ nghệ thuật, thiệp cưới và câu đối.",
+   "Người mới nên bắt đầu với đầu cọ cứng, dễ điều khiển độ đậm nhạt. Giấy mặt mịn giúp đầu cọ lâu xơ."
+  ],
+  "bút tô màu trang trí": [
+   "Bút lông màu để tô tranh, làm báo tường và trang trí bài học.",
+   "Đầu lớn tô mảng, đầu nhỏ viền chi tiết. Lót một tờ giấy phía dưới để màu không thấm sang trang sau."
+  ],
+  "bút viết lên vải": [
+   "Bút viết và vẽ trên áo, túi vải, khăn, đồng phục.",
+   "Giặt sạch hồ vải trước khi vẽ, để màu khô rồi làm theo hướng dẫn cố định màu của hãng. Thử trên góc khuất trước."
+  ],
+  "bút xóa nước, xóa kéo": [
+   "Dụng cụ che chỗ viết sai trên giấy.",
+   "Xoá nước hợp chữ nhỏ và chỗ hẹp nhưng phải chờ khô; xoá kéo che thẳng dòng và viết lại được ngay. Không dùng cho chứng từ không cho phép tẩy xoá."
+  ],
+  "bút đặc biệt khác": [
+   "Các loại bút cho nhu cầu riêng mà bút thường không đáp ứng.",
+   "Hãy nói rõ bề mặt cần viết, nhiệt độ và yêu cầu giữ hay xoá nét để chọn đúng loại mực."
+  ],
+  "chuốt chì": [
+   "Đồ chuốt bút chì cầm tay hoặc quay tay cho học sinh, lớp học và phòng vẽ.",
+   "Kiểm tra lỗ chuốt có vừa thân bút không, nhất là bút tam giác và bút thân to. Loại có hộp chứa giúp bàn sạch vụn."
+  ],
+  "compa": [
+   "Compa vẽ đường tròn và cung tròn cho môn toán, công nghệ và bản vẽ.",
+   "Xem bán kính lớn nhất và cách gắn ruột chì. Bé nhỏ nên dùng loại đầu kim có nắp che và người lớn trông khi sử dụng."
+  ],
+  "cọ vẽ": [
+   "Cọ cho màu nước, màu acrylic và sơn trang trí.",
+   "Cọ tròn đi nét, cọ dẹt tô mảng. Rửa ngay sau khi vẽ, vuốt lại đầu lông rồi để nằm hoặc treo cho khô, không ngâm cọ trong nước."
+  ],
+  "gôm tẩy": [
+   "Gôm xoá nét chì trên giấy vở, giấy vẽ và bản kỹ thuật.",
+   "Gôm mềm hợp giấy mỏng, gôm dạng bút xoá được chi tiết nhỏ. Tẩy theo một chiều và phủi vụn trước khi viết lại."
+  ],
+  "miếng lót cắt": [
+   "Tấm lót giữ mặt bàn khi cắt giấy, da, vải bằng dao.",
+   "Chọn khổ lớn hơn vật cần cắt. Để tấm nằm phẳng, tránh nắng và nước nóng vì dễ cong."
+  ],
+  "màu nước": [
+   "Màu pha với nước cho tranh minh hoạ, bài mỹ thuật và làm thủ công.",
+   "Dùng giấy từ khoảng 200 gsm trở lên để đỡ nhăn. Pha loãng trước rồi tăng dần độ đậm, và để lớp dưới khô mới chồng màu."
+  ],
+  "phấn - viết sáp": [
+   "Phấn và bút sáp để viết bảng, đánh dấu gỗ, vải, kim loại hoặc bề mặt thô.",
+   "Cho biết bề mặt cần viết và có cần xoá không, vì phấn lau dễ còn sáp bám lâu hơn."
+  ],
+  "phấn màu": [
+   "Phấn vẽ cho mảng màu mềm, dễ tán và hoà sắc.",
+   "Vẽ trên giấy có vân để phấn bám. Tranh xong nên xịt cố định và lót giấy mỏng khi cất."
+  ],
+  "ruột bút - mực bút máy": [
+   "Ruột thay và mực bơm giúp dùng tiếp cây bút đang có thay vì mua mới.",
+   "Đối chiếu mã ruột hoặc tên bút trước khi mua. Với bút máy, chỉ dùng mực dành cho bút máy để không nghẹt ngòi."
+  ],
+  "sáp tô màu": [
+   "Sáp màu dễ cầm, lên màu nhanh, hợp với bé mới tập tô.",
+   "Bé nhỏ nên dùng cây to, khó gãy; xem độ tuổi khuyên dùng trên hộp và trông bé khi tô."
+  ],
+  "sổ vẽ - tập vỡ vẽ": [
+   "Sổ và tập giấy trắng để phác thảo, học vẽ và lưu bài.",
+   "Xem định lượng giấy: giấy mỏng hợp bút chì, giấy dày mới dùng được với màu nước. Gáy lò xo dễ lật phẳng."
+  ],
+  "shachihata japan": [
+   "Dấu và mực của hãng Shachihata, Nhật Bản, cho văn phòng và nhà xưởng.",
+   "Mỗi dòng dấu đi với một loại mực riêng, nên ghi lại mã dấu và mã mực để mua đúng lần sau."
+  ],
+  "dấu bộ - dấu ghép": [
+   "Bộ chữ và số rời để tự ghép nội dung đóng dấu, thay đổi được nhiều lần.",
+   "Đếm số ký tự và chiều cao chữ cần dùng trước khi chọn bộ. Kẹp chữ bằng nhíp và đóng thử trên giấy nháp."
+  ],
+  "dấu liền mực - dấu lật": [
+   "Con dấu có sẵn mực bên trong, ấn là đóng, không cần hộp mực rời.",
+   "Chọn theo kích thước vùng chữ. Khi dấu mờ, thay thẻ mực đúng mã thay vì nhỏ mực lạ."
+  ],
+  "dấu số - đóng số nhảy": [
+   "Dấu số cho phiếu, hoá đơn, mã hàng và hồ sơ cần đánh thứ tự.",
+   "Xác định số chữ số, chiều cao số và có cần tự nhảy số hay không."
+  ],
+  "mực dấu": [
+   "Mực bổ sung cho hộp mực và con dấu.",
+   "Chọn theo bề mặt: mực gốc nước cho giấy thường, mực gốc dầu hoặc mực khô nhanh cho nhựa và kim loại. Không trộn hai loại mực trong cùng một tampon."
+  ],
+  "dấu chuyên dụng cao cấp": [
+   "Dấu khung chắc cho nơi đóng dấu liên tục trong ngày.",
+   "Ước lượng số lần đóng mỗi ngày và cỡ mặt dấu để chọn khung phù hợp."
+  ],
+  "nguyên liệu làm dấu": [
+   "Cán và vật tư cho thợ khắc dấu.",
+   "Chọn cán theo cỡ mặt cao su sẽ dán."
+  ],
+  "cán dấu không mực": [
+   "Cán dấu rời để dán mặt cao su, dùng cùng hộp mực ngoài.",
+   "Đo mặt cao su trước, chọn cán có đế bằng hoặc lớn hơn một chút để lực ấn đều."
+  ],
+  "dater stamp": [
+   "Dấu ngày tháng có thể kèm nội dung, dùng ghi ngày nhận, ngày xuất hoặc hạn dùng.",
+   "Kiểm tra thứ tự ngày tháng năm và số năm còn lại trên dây số."
+  ],
+  "dấu shiny": [
+   "Dấu của hãng Shiny, Đài Loan, có nhiều cỡ cho chữ ký tên, địa chỉ và thông tin công ty.",
+   "Chọn cỡ theo số dòng chữ, đừng nhồi quá nhiều chữ vào mặt dấu nhỏ. Ghi lại mã thân dấu để mua đúng thẻ mực."
+  ],
+  "dấu tdstamp": [
+   "Dấu liền mực TDstamp cho nhu cầu đóng dấu văn phòng thông thường.",
+   "So kích thước mặt dấu với nội dung cần khắc trước khi đặt."
+  ],
+  "dấu trodat printy": [
+   "Dấu lật dòng Printy của Trodat, Áo, gọn nhẹ, đóng nhanh cho quầy và văn phòng.",
+   "Mã số trên thân ứng với cỡ mặt dấu và thẻ mực; giữ lại mã này để thay mực."
+  ],
+  "dấu xstamper quix": [
+   "Dấu Xstamper làm nhanh, mực thấm sẵn trong mặt dấu, nét gọn.",
+   "Hợp nội dung ngắn. Ấn nhẹ và thẳng, dấu tự ra mực nên không cần đè mạnh."
+  ],
+  "dấu xstamper dùng mực tat": [
+   "Dấu dùng cùng mực TAT để đóng trên bề mặt không thấm như nhựa, kim loại, màng phim.",
+   "Chọn đúng mã mực TAT cho vật liệu cần đóng và thử độ bám trước khi làm số lượng lớn."
+  ],
+  "dấu bỏ túi - handy stamp": [
+   "Dấu nhỏ có nắp, mang theo khi giao hàng, đi công trình hoặc gặp khách.",
+   "Đóng nắp kỹ sau khi dùng để mực không dính vào đồ trong túi."
+  ],
+  "dấu bộ d-i-y set": [
+   "Bộ dấu tự ghép chữ tại chỗ, tiện khi nội dung thay đổi thường xuyên.",
+   "Xem số dòng và số ký tự tối đa mỗi dòng. Ghép chữ theo chiều ngược rồi đóng thử."
+  ],
+  "dấu chữ ký của người nhật": [
+   "Dấu tên kiểu Nhật cho nhân viên làm việc với công ty Nhật.",
+   "Cung cấp đúng chữ Hán hoặc Katakana và đường kính dấu công ty yêu cầu."
+  ],
+  "dấu cán không mực": [
+   "Dấu có cán, dùng với hộp mực rời, đổi màu mực dễ dàng.",
+   "Mua kèm tampon đúng loại mực với bề mặt cần đóng, và lau mặt dấu sau khi dùng."
+  ],
+  "dấu dập chữ nổi": [
+   "Kìm dập tạo hình nổi trên giấy, không dùng mực.",
+   "Hợp giấy có độ dày vừa phải. Cần cho biết khoảng cách từ mép giấy đến chỗ dập."
+  ],
+  "dấu ghép toyoda": [
+   "Bộ chữ số rời thương hiệu Toyoda để ghép mã hàng, ngày và số lô.",
+   "Chọn theo cỡ chữ và bộ ký tự số, chữ hoa hoặc chữ thường."
+  ],
+  "dấu ghép việt nam": [
+   "Bộ dấu chữ, số sản xuất trong nước, hợp ghi nhãn và đánh mã đơn giản.",
+   "Kiểm tra có đủ dấu tiếng Việt cần dùng hay không."
+  ],
+  "dấu ghép xtensions": [
+   "Các con chữ, số móc nối với nhau thành dòng, thêm bớt ký tự nhanh.",
+   "Mua cùng một cỡ chữ để móc khớp, và mua dư các số hay lặp lại."
+  ],
+  "dấu ngày tháng": [
+   "Dấu xoay ngày tháng năm, dùng cho phiếu nhập xuất, công văn đến và hạn sử dụng.",
+   "Xem chiều cao chữ, kiểu ngày Việt hay Anh, và có cần khung nội dung đi kèm không."
+  ],
+  "dấu số liền mực xoay tay": [
+   "Dấu số có mực sẵn, xoay dây để đổi số.",
+   "Đếm số cột cần dùng. Xoay bằng núm hoặc que, tránh chạm tay vào mặt số còn mực."
+  ],
+  "dấu số xoay tay không mực": [
+   "Dấu số xoay dây, chấm với hộp mực rời.",
+   "Chọn chiều cao số theo khoảng trống trên phiếu và số cột theo mã cần đóng."
+  ],
+  "dấu tự in mực": [
+   "Dấu tự lên mực sau mỗi lần ấn, đóng liên tục mà không phải chấm mực.",
+   "Đặt giấy trên mặt phẳng, ấn dứt khoát một lần. Thay thẻ mực khi nét nhạt."
+  ],
+  "hộp mực dấu": [
+   "Tampon chứa mực cho dấu cán rời.",
+   "Khổ hộp phải lớn hơn mặt dấu. Đóng nắp sau khi dùng và chỉ châm thêm đúng loại mực ban đầu."
+  ],
+  "mực chuyên dụng tat": [
+   "Mực TAT của Shachihata đóng được trên nhựa, kim loại, kính, vải hoặc giấy bóng tuỳ mã.",
+   "Tra đúng mã theo vật liệu. Thử trên mẫu, chờ khô rồi kiểm tra độ bám trước khi đóng hàng loạt."
+  ],
+  "mực gốc dầu": [
+   "Mực dầu khô chậm trên tampon, bám được các bề mặt ít thấm.",
+   "Chỉ dùng với tampon và dấu chịu dầu. Để nơi thoáng, đậy kín và tránh lửa."
+  ],
+  "mực đóng lên giấy": [
+   "Mực cho dấu đóng trên giấy văn phòng, có các màu thông dụng xanh, đỏ, đen.",
+   "Châm từng ít một và chờ thấm đều, đổ nhiều làm chữ bị nhoè."
+  ],
+  "mực đóng lên vải": [
+   "Mực đánh dấu quần áo, đồng phục và khăn.",
+   "Đóng trên vải khô, phẳng rồi để mực khô theo hướng dẫn của hãng trước khi giặt."
+  ],
+  "number stamp": [
+   "Dấu số dùng đánh mã và số thứ tự.",
+   "Kiểm tra số cột và chiều cao chữ số cần đóng."
+  ],
+  "shiny essential line - heavy duty": [
+   "Dòng dấu Shiny khung kim loại cho cường độ đóng cao.",
+   "Hợp kho, ngân hàng, phòng kế toán. Chọn cỡ mặt dấu và mã thẻ mực đi kèm."
+  ],
+  "tampon mực tat": [
+   "Tampon dùng riêng với mực TAT.",
+   "Mỗi loại mực nên có một tampon riêng, đậy kín ngay sau khi đóng vì mực khô nhanh."
+  ],
+  "thẻ mực cho dấu liền mực": [
+   "Thẻ mực thay cho dấu lật và dấu tự lên mực.",
+   "Đọc mã in trên thẻ cũ hoặc thân dấu để chọn đúng, và lấy đúng màu đang dùng."
+  ],
+  "trodat professional": [
+   "Dòng dấu khung thép của Trodat cho nơi đóng nhiều.",
+   "Chọn theo cỡ mặt dấu và có cần dòng ngày tháng ở giữa hay không."
+  ],
+  "đóng số nhảy": [
+   "Máy đóng số tự nhảy cho hoá đơn, phiếu, vé và hồ sơ.",
+   "Xem số bánh số, chiều cao số và chế độ lặp. Chỉ dùng mực dành cho máy đóng số để cơ cấu kim loại không kẹt."
+  ],
+  "decal - nhãn": [
+   "Giấy dán sẵn keo để in nhãn hàng, địa chỉ, mã vạch và ghi chú.",
+   "Kiểm tra số tem mỗi tờ và kích thước tem trước khi canh file in, và chọn loại hợp với máy in laser hay in phun."
+  ],
+  "giấy can": [
+   "Giấy trong mờ để can bản vẽ, làm bìa lót và trang trí thiệp.",
+   "Mực lâu khô hơn trên mặt giấy này. Khi in laser nên chọn loại chịu nhiệt và đưa từng tờ."
+  ],
+  "giấy fax - giấy in bill": [
+   "Giấy cuộn cho máy fax và máy in hoá đơn.",
+   "Đo khổ rộng và đường kính cuộn tối đa của máy. Giấy nhiệt phai dần theo thời gian, chứng từ cần lưu nên photo lại."
+  ],
+  "giấy ford": [
+   "Giấy trắng thông dụng cho in ấn, photo và làm ruột sổ.",
+   "Chọn định lượng theo việc: mỏng để in thường, dày hơn khi in hai mặt."
+  ],
+  "giấy in cuộn khổ lớn": [
+   "Giấy cuộn cho máy in khổ lớn, bản vẽ và poster.",
+   "Xem khổ rộng, chiều dài cuộn và đường kính lõi có khớp trục máy không."
+  ],
+  "giấy kraft": [
+   "Giấy nâu bền, dùng gói hàng, làm túi, bìa và thiệp kiểu mộc.",
+   "Loại mỏng để gói, loại dày để làm hộp và bìa. Màu nâu nền làm màu in trầm hơn, nên in thử trước."
+  ],
+  "giấy nylon": [
+   "Giấy và màng nhựa để bọc, lót hoặc in trên bề mặt trong.",
+   "Hỏi rõ có in được bằng máy của bạn không, vì màng không chịu nhiệt có thể chảy trong máy laser."
+  ],
+  "giấy vân gỗ": [
+   "Giấy mỹ thuật giả vân gỗ cho bìa, thiệp và trang trí.",
+   "Đặt các tờ cùng chiều vân khi ghép để bề mặt liền mạch."
+  ],
+  "giấy bìa màu": [
+   "Bìa màu làm bìa hồ sơ, tài liệu đóng gáy và đồ thủ công.",
+   "Dùng mỗi màu cho một loại hồ sơ để tìm nhanh. Kiểm tra độ dày máy in nhận được nếu định in lên bìa."
+  ],
+  "giấy in a4": [
+   "Giấy A4 cho máy in, máy photocopy và ghi chép hằng ngày.",
+   "70 gsm hợp in nội bộ, 80 gsm đứng giấy và ít hằn mặt sau hơn. Cất nơi khô, chỉ mở ram khi dùng để giấy không cong gây kẹt máy."
+  ],
+  "giấy in màu, in ảnh": [
+   "Giấy in ảnh và tài liệu màu, mặt giấy giữ màu tốt hơn giấy thường.",
+   "Chọn đúng loại cho máy in phun hoặc laser, và chỉnh loại giấy trong phần cài đặt in."
+  ],
+  "giấy khác": [
+   "Các loại giấy cho nhu cầu riêng.",
+   "Cho biết mục đích, khổ và loại máy in để chọn đúng."
+  ],
+  "giấy liên tục": [
+   "Giấy liên có lỗ hai bên cho máy in kim, dùng in phiếu và hoá đơn nhiều liên.",
+   "Xem số liên, khổ giấy và có đường xé giữa hay không."
+  ],
+  "giấy màu": [
+   "Giấy màu cho thủ công, in thông báo và phân loại tài liệu.",
+   "Màu nhạt dễ đọc khi in chữ đen, màu đậm hợp cắt dán và làm bìa."
+  ],
+  "giấy màu có ánh kim": [
+   "Giấy mỹ thuật ánh nhũ cho thiệp cưới, danh thiếp, hộp quà và bìa cao cấp.",
+   "Sắc nhũ đổi theo góc nhìn nên xem mẫu dưới ánh sáng thật. Loại dày cần cấn đường gấp trước để không nứt."
+  ],
+  "giấy màu đen": [
+   "Giấy đen cho album ảnh, thiệp, lót hộp và nền trang trí.",
+   "Viết bằng bút nhũ, bút trắng hoặc sơn sẽ nổi rõ. Chọn loại nhuộm đen cả ruột nếu cần thấy cạnh cắt."
+  ],
+  "giấy màu đặc biệt": [
+   "Giấy mỹ thuật có màu và bề mặt lạ cho thiết kế và quà tặng.",
+   "Lấy dư vài tờ cùng đợt để màu đồng nhất, và in thử trước khi chạy số lượng."
+  ],
+  "giấy note, phân trang": [
+   "Giấy ghi chú dán được và nhãn đánh dấu trang.",
+   "Gỡ tờ giấy theo chiều ngang để không cong mép. Dùng màu khác nhau cho việc gấp, việc chờ và việc xong."
+  ],
+  "giấy than": [
+   "Giấy than sao chép chữ viết tay sang tờ dưới.",
+   "Đặt mặt mực úp xuống tờ cần sao, viết bằng bút bi và đủ lực."
+  ],
+  "giấy": [
+   "Các loại giấy cho in ấn, sao chép, làm bìa và thủ công.",
+   "Chọn theo khổ, định lượng và loại máy in đang dùng."
+  ],
+  "băng keo 1 mặt": [
+   "Băng keo một mặt cho dán nền, che sơn, bảo vệ bề mặt và đánh dấu khu vực.",
+   "Xem lớp nền, độ dày và nhiệt độ chịu được. Lau sạch bụi, dầu trước khi dán và miết đều tay."
+  ],
+  "băng keo 2 mặt siêu dính": [
+   "Băng keo hai mặt mỏng, lực dính cao để ghép tấm, dán biển và chi tiết nhẹ.",
+   "Bề mặt phẳng, khô, sạch cho kết quả tốt nhất. Ép chặt và để ổn định trước khi treo vật nặng."
+  ],
+  "băng keo cường lực vhb": [
+   "Băng keo xốp acrylic dán kim loại, kính, nhựa cứng, thay cho đinh vít ở nhiều vị trí.",
+   "Tính diện tích dán theo trọng lượng vật. Vệ sinh bề mặt, ép mạnh và chờ đủ thời gian để keo đạt lực dính. Vật trên cao hoặc nguy hiểm khi rơi phải có thêm điểm giữ cơ khí."
+  ],
+  "băng keo điện 3m": [
+   "Băng keo cách điện quấn mối nối, bọc dây và phân màu pha.",
+   "Chỉ quấn khi đã ngắt điện. Kéo căng vừa phải, quấn chồng nửa bề rộng và kiểm tra điện áp cho phép ghi trên cuộn."
+  ],
+  "keo 2 thành phần": [
+   "Keo trộn hai phần, sau khi đông tạo mối dán cứng cho kim loại, nhựa, gốm và composite.",
+   "Trộn đúng tỉ lệ và dùng hết trong thời gian làm việc của keo. Đeo găng, làm nơi thoáng khí và giữ cố định đến khi keo cứng."
+  ],
+  "keo dán 3m": [
+   "Keo dán của 3M cho xưởng, thi công và sửa chữa.",
+   "Đối chiếu vật liệu hai mặt cần dán với hướng dẫn trên bao bì. Dùng ở nơi thoáng, tránh lửa."
+  ],
+  "sản phẩm 3m khác": [
+   "Vật tư 3M cho vệ sinh, bảo dưỡng và bảo hộ.",
+   "Đọc kỹ hướng dẫn trên bao bì và thử ở góc khuất trước khi dùng trên diện rộng."
+  ],
+  "bảng": [
+   "Bảng viết, bảng ghim và bảng trình bày cho lớp học, phòng họp và cửa hàng.",
+   "Đo khoảng tường hoặc lối đi trước, và chọn loại bút hoặc phấn đi kèm đúng mặt bảng."
+  ],
+  "bảng flipchart": [
+   "Bảng giá kẹp giấy khổ lớn cho họp nhóm, đào tạo và thuyết trình.",
+   "Kiểm tra khổ giấy kẹp được và chân có chỉnh cao thấp không."
+  ],
+  "bảng có chân": [
+   "Bảng đứng di chuyển được giữa các phòng.",
+   "Chọn chân có bánh xe khoá nếu hay di chuyển, và đo bề ngang cửa ra vào."
+  ],
+  "bảng mica, từ": [
+   "Bảng trắng viết bút lông, loại có từ gắn thêm được nam châm.",
+   "Lau bằng khăn mềm, không để nét mực qua nhiều ngày. Cần ghim giấy thì chọn bảng có từ."
+  ],
+  "bảng nỉ, nhung, bần": [
+   "Bảng ghim thông báo, hình ảnh và lịch làm việc bằng đinh ghim.",
+   "Mặt bần tự khép lỗ ghim, mặt nỉ có nhiều màu trang trí. Treo nơi khô ráo."
+  ],
+  "bảng viết phấn": [
+   "Bảng phấn cho lớp học, quán ăn và ghi việc hằng ngày.",
+   "Dùng phấn ít bụi và khăn ẩm để giữ mặt bảng sạch."
+  ],
+  "các dung cụ khác": [
+   "Dụng cụ nhỏ hỗ trợ công việc văn phòng.",
+   "Xem kích thước và cách dùng trong bảng thông số."
+  ],
+  "máy in nhãn": [
+   "Máy và băng nhãn để in tên hồ sơ, dây cáp, kệ hàng và tài sản.",
+   "Băng nhãn phải đúng dòng máy và đúng bề rộng. Với nơi ẩm hoặc nóng, chọn băng có lớp phủ bền."
+  ],
+  "máy tính": [
+   "Máy tính tay cho kế toán, cửa hàng và học sinh.",
+   "Chọn theo số chữ số hiển thị và việc cần làm: tính tiền, in giấy hay tính hàm."
+  ],
+  "máy tính bỏ túi": [
+   "Máy tính nhỏ mang theo khi bán hàng hoặc đi chợ, đi kho.",
+   "Xem số chữ số hiển thị và nguồn pin, loại có pin mặt trời đỡ phải thay."
+  ],
+  "máy tính in bill": [
+   "Máy tính in phép tính ra giấy để đối chiếu sổ sách.",
+   "Mua kèm đúng khổ giấy cuộn và ru-băng mực của máy."
+  ],
+  "máy tính khoa học": [
+   "Máy tính có hàm cho học sinh, sinh viên và kỹ thuật.",
+   "Đi thi cần kiểm tra danh sách máy được phép mang vào phòng thi của năm đó."
+  ],
+  "máy tính để bàn": [
+   "Máy tính phím lớn cho kế toán và thu ngân.",
+   "Màn hình nghiêng và 12 chữ số dễ nhìn khi cộng số tiền lớn."
+  ],
+  "mực in": [
+   "Mực cho máy in văn phòng.",
+   "Đối chiếu mã hộp mực đang dùng với tên máy in trước khi đặt."
+  ],
+  "mực in - ribbon": [
+   "Mực và ru-băng cho máy in, máy tính tiền.",
+   "Đọc mã trên hộp cũ hoặc tên máy để chọn đúng."
+  ],
+  "ribbon - băng mực": [
+   "Ru-băng cho máy in kim, máy chấm công và máy tính in giấy.",
+   "Mỗi mã dùng cho một nhóm máy; chụp lại băng cũ khi đặt hàng để đối chiếu."
+  ],
+  "tủ đựng chìa khóa": [
+   "Tủ treo tường giữ chìa khoá có số thứ tự cho toà nhà, khách sạn và bãi xe.",
+   "Đếm số chìa hiện có rồi cộng thêm phần dự phòng, và dán bảng tên theo số móc."
+  ],
+  "tủ đựng giấy a4": [
+   "Tủ ngăn kéo phân loại giấy tờ khổ A4 trên bàn.",
+   "Tính số ngăn theo số loại hồ sơ, và đo chiều cao kệ nơi đặt."
+  ],
+  "đồng hồ bấm giây": [
+   "Đồng hồ bấm giờ cho thể thao, thí nghiệm và đo thao tác.",
+   "Xem độ chia nhỏ nhất và số mốc thời gian lưu được."
+  ],
+  "kẹp hồ sơ": [
+   "Kẹp giữ giấy tờ, bản vẽ và tài liệu tạm.",
+   "Chọn cỡ theo độ dày xấp giấy, đừng kẹp quá sức vì dễ gãy lò xo."
+  ],
+  "acco": [
+   "Kẹp acco giữ giấy đã đục lỗ trong bìa hồ sơ.",
+   "Đục lỗ đúng khoảng cách của kẹp, loại nhựa không gỉ hợp hồ sơ lưu lâu."
+  ],
+  "bao thư": [
+   "Phong bì gửi thư, hoá đơn, tiền lương và quà.",
+   "Đo khổ giấy sau khi gấp, và chọn loại dày hoặc có lót nếu nội dung cần kín."
+  ],
+  "bìa đựng hồ sơ - file": [
+   "Bìa và hộp giữ hồ sơ gọn, dễ tìm cho kế toán, nhân sự và lớp học.",
+   "Quy định mỗi màu cho một loại hồ sơ và ghi nhãn gáy ngay từ đầu."
+  ],
+  "bìa 2,3,4 còng bọc kiếng": [
+   "Bìa còng có lớp nhựa trong bên ngoài để lồng tờ bìa tự thiết kế.",
+   "Chọn số còng khớp với máy đục lỗ đang có và cỡ còng theo số tờ."
+  ],
+  "bìa 3 dây": [
+   "Bìa cột dây chứa hồ sơ dày, thường dùng lưu trữ.",
+   "Ghi năm và tên hồ sơ lên gáy trước khi xếp lên kệ."
+  ],
+  "bìa còng bật": [
+   "Bìa còng có cần gạt, chứa được nhiều giấy và thêm bớt tờ nhanh.",
+   "Gáy 5 cm hợp hồ sơ vừa, 7 cm hợp chứng từ kế toán theo tháng."
+  ],
+  "bìa còng nhựa": [
+   "Bìa còng vỏ nhựa nhẹ, lau được, hợp mang theo khi họp.",
+   "Xem đường kính còng và số lỗ để hợp với giấy đã đục."
+  ],
+  "bìa còng óng": [
+   "Bìa còng ống giữ khối giấy lớn, tháo rời hai mặt để lấy tài liệu bên dưới.",
+   "Hợp hồ sơ lưu nhiều năm; chọn theo độ dày gáy và khổ kệ."
+  ],
+  "bìa giấy": [
+   "Bìa giấy cứng phân loại hồ sơ, chi phí thấp.",
+   "Dùng cho hồ sơ luân chuyển, chỗ ẩm nên đổi sang bìa nhựa."
+  ],
+  "bìa hộp - box file": [
+   "Hộp đứng chứa tài liệu, tạp chí và hồ sơ rời.",
+   "Đo chiều cao kệ và chọn mặt có ô ghi nhãn."
+  ],
+  "bìa kẹp - bìa lò xo": [
+   "Bìa giữ giấy bằng thanh kẹp hoặc lò xo, không cần đục lỗ.",
+   "Xem số tờ tối đa ghi trên bìa để giấy không tuột."
+  ],
+  "bìa nhiều lá, clearbook": [
+   "Bìa có sẵn nhiều lá nhựa trong để trưng bày báo giá, chứng chỉ, thực đơn.",
+   "Đếm số trang, mỗi lá chứa được hai mặt. Loại thay lá linh hoạt hơn khi tài liệu hay đổi."
+  ],
+  "bìa nhựa": [
+   "Bìa nhựa giữ giấy khỏi ướt và nhàu khi mang đi.",
+   "Loại nút hoặc dây kéo hợp đi đường, loại lá hợp chia hồ sơ trong tủ."
+  ],
+  "bìa treo": [
+   "Bìa có móc treo trong tủ hồ sơ, kéo ra là thấy tên.",
+   "Kiểm tra khổ tủ và khoảng cách thanh ray trước khi mua."
+  ],
+  "card case": [
+   "Bìa nhựa cứng trong để trưng bảng giá, nội quy và tài liệu cần giữ phẳng.",
+   "Chọn khổ bằng khổ giấy, loại có từ gắn được lên bề mặt sắt."
+  ],
+  "cặp đựng tài liệu": [
+   "Cặp nhiều ngăn mang tài liệu đi họp, đi học.",
+   "Đếm số nhóm giấy tờ để chọn số ngăn và xem kiểu khoá."
+  ],
+  "phân trang": [
+   "Tờ phân trang chia hồ sơ theo số, chữ hoặc màu.",
+   "Đặt mục lục ở trang đầu và chọn bộ có số lỗ khớp bìa còng."
+  ],
+  "trình ký": [
+   "Bìa trình ký có kẹp để ký duyệt và ghi chép khi đứng.",
+   "Loại đôi che được nội dung, loại đơn mở nhanh. Xem khổ A4 hoặc A5."
+  ],
+  "băng keo - keo dán": [
+   "Băng keo và keo cho đóng gói, văn phòng và thủ công.",
+   "Chọn theo vật liệu hai mặt và mối dán cần gỡ ra hay giữ lâu."
+  ],
+  "băng keo 2 mặt": [
+   "Băng keo dính hai mặt để dán ảnh, bìa, thảm mỏng và đồ trang trí.",
+   "Loại mỏng cho giấy, loại xốp cho bề mặt không phẳng. Gỡ lớp lót từ từ để không bong keo."
+  ],
+  "băng keo nitto": [
+   "Băng keo Nitto, Nhật Bản, cho điện, che sơn và kỹ thuật.",
+   "Đối chiếu mã, bề rộng và khả năng chịu nhiệt với việc cần làm."
+  ],
+  "băng keo dán thùng": [
+   "Băng keo đóng thùng carton khi gửi hàng và lưu kho.",
+   "Thùng nặng nên dán hình chữ H ở nắp và đáy. Xem bề rộng và số mét thật của cuộn."
+  ],
+  "băng keo giấy": [
+   "Băng keo giấy che sơn, đánh dấu và ghi chú, xé được bằng tay.",
+   "Gỡ sớm sau khi sơn, kéo xiên góc để mép sơn sắc nét và không để lại keo."
+  ],
+  "băng keo phản quang": [
+   "Băng keo sáng lên khi có đèn chiếu, dùng cho xe, bậc thềm và khu vực cần cảnh báo.",
+   "Dán trên nền sạch, khô và thay khi bề mặt mờ hoặc bong."
+  ],
+  "cắt keo các loại": [
+   "Dụng cụ giữ và cắt băng keo tại bàn hoặc khi đóng thùng.",
+   "Kiểm tra bề rộng cuộn và đường kính lõi. Lưỡi răng cưa sắc, để xa tầm tay trẻ nhỏ."
+  ],
+  "keo dán chuyên dụng": [
+   "Keo cho vật liệu riêng như nhựa, gỗ, da, kim loại.",
+   "Đọc hướng dẫn về thời gian khô và làm nơi thoáng khí. Dán thử ở mẫu nhỏ trước."
+  ],
+  "keo dán thông thường": [
+   "Hồ và keo cho giấy, thủ công và lớp học.",
+   "Keo khô sạch tay, hồ nước dán được diện rộng. Đậy nắp ngay để không khô đầu."
+  ],
+  "bảng tên": [
+   "Thẻ, bao thẻ và dây đeo cho nhân viên, khách và sự kiện.",
+   "Đo thẻ cần lồng và chọn kiểu ngang hoặc dọc."
+  ],
+  "bảng tên bộ": [
+   "Bộ bảng tên gồm khung và giấy hoặc kẹp cài.",
+   "Xem số bộ mỗi hộp và khổ giấy in tên."
+  ],
+  "dây đeo - kẹp": [
+   "Dây và kẹp giữ thẻ tên.",
+   "Chọn móc hợp lỗ thẻ; loại có chốt nhả an toàn hơn khi làm gần máy móc."
+  ],
+  "thẻ tên": [
+   "Bao thẻ nhựa đựng thẻ nhân viên, thẻ khách.",
+   "Khớp khổ thẻ và chiều lồng, loại cứng giữ thẻ phẳng hơn."
+  ],
+  "bấm kim - bấm lỗ": [
+   "Bấm kim, bấm lỗ và kim thay cho văn phòng.",
+   "Kiểm tra số tờ tối đa và cỡ kim trước khi mua."
+  ],
+  "bấm kim 10": [
+   "Bấm kim nhỏ dùng kim số 10 cho bài tập, hoá đơn và giấy tờ mỏng.",
+   "Hợp khoảng chục đến hai chục tờ tuỳ máy. Dùng đúng kim số 10, bấm quá dày dễ kẹt."
+  ],
+  "bấm kim 3": [
+   "Bấm kim cỡ vừa dùng kim số 3, khoẻ hơn loại số 10.",
+   "Xem số tờ tối đa của máy và chọn chiều dài chân kim tương ứng."
+  ],
+  "bấm kim đại": [
+   "Bấm kim cỡ lớn cho tập tài liệu dày.",
+   "Chọn chân kim theo độ dày xấp giấy: dài quá sẽ cong, ngắn quá không khép. Đặt máy trên mặt bàn chắc."
+  ],
+  "bấm lỗ": [
+   "Bấm lỗ cho giấy đưa vào bìa còng.",
+   "Xem số lỗ, khoảng cách và số tờ mỗi lần. Đổ khay vụn thường xuyên để lưỡi không kẹt."
+  ],
+  "kim bấm": [
+   "Kim thay cho bấm giấy.",
+   "Đọc cỡ kim in trên máy, ví dụ số 10 hoặc 24/6, rồi chọn đúng cỡ đó."
+  ],
+  "kim bấm chuyên dụng": [
+   "Kim cho bấm đại, súng bắn gỗ và máy đóng thùng.",
+   "Khớp cả bề rộng lẫn chiều dài chân kim với tên máy."
+  ],
+  "sản phẩm max": [
+   "Dụng cụ của hãng MAX, Nhật Bản, gồm bấm kim, kim và máy văn phòng.",
+   "Dùng kim đúng cỡ máy yêu cầu để không kẹt."
+  ],
+  "súng bắn gỗ": [
+   "Súng bấm ghim lên gỗ, vải bọc và bảng thông báo.",
+   "Xem cỡ ghim nhận được. Luôn hướng miệng súng vào vật cần bắn và khoá lại khi nghỉ."
+  ],
+  "dao - kéo - thước": [
+   "Dụng cụ cắt và đo cho văn phòng, xưởng và thủ công.",
+   "Chọn lưỡi theo vật liệu và cất nơi trẻ nhỏ không với tới."
+  ],
+  "dao": [
+   "Dao rọc giấy, carton và vật liệu mỏng.",
+   "Lưỡi 9 mm cho chi tiết, 18 mm cho carton. Bẻ lưỡi cùn bằng kìm hoặc hộp bẻ lưỡi, và khoá lưỡi sau khi dùng."
+  ],
+  "dao nt cutter japan": [
+   "Dao và lưỡi NT Cutter, Nhật Bản, cho cắt chính xác.",
+   "Mua lưỡi thay đúng dòng dao. Dùng cùng miếng lót cắt để lưỡi lâu cùn."
+  ],
+  "olfa cutter tool": [
+   "Dao, lưỡi và dụng cụ cắt OLFA, Nhật Bản, cho thủ công, may mặc và thi công.",
+   "Đối chiếu mã dao với mã lưỡi thay. Thu lưỡi vào ngay khi ngừng cắt."
+  ],
+  "kéo": [
+   "Kéo cắt giấy, vải và vật liệu văn phòng.",
+   "Chọn chiều dài theo tay và việc cần cắt. Bé nhỏ dùng kéo đầu tròn; tránh cắt băng keo bằng kéo vải."
+  ],
+  "thước": [
+   "Thước đo và kẻ cho học tập, may mặc và kỹ thuật.",
+   "Thước kim loại hợp khi cắt bằng dao, thước nhựa trong dễ canh dòng."
+  ],
+  "sổ - tập - biểu mẫu": [
+   "Sổ ghi chép, tập học sinh và biểu mẫu in sẵn.",
+   "Xem số trang, khổ và kiểu kẻ trước khi mua số lượng."
+  ],
+  "các biểu mẫu khác": [
+   "Biểu mẫu in sẵn cho bán hàng, kho và hành chính.",
+   "Kiểm tra số liên và nội dung cột có đúng quy định đơn vị đang áp dụng."
+  ],
+  "chứng từ kế toán": [
+   "Mẫu chứng từ in sẵn cho thu chi và sổ sách.",
+   "Đối chiếu mẫu với quy định kế toán đang áp dụng trước khi dùng."
+  ],
+  "phiếu xuất nhập kho": [
+   "Phiếu ghi hàng vào ra kho, có liên để đối chiếu.",
+   "Xem số liên và khổ phiếu, đánh số thứ tự để dễ tra."
+  ],
+  "sổ bìa da - sổ tay": [
+   "Sổ bìa da hoặc giả da ghi công việc, hợp làm quà tặng.",
+   "Hỏi về ép tên lên bìa nếu đặt số lượng, và xem kiểu giấy kẻ hay trơn."
+  ],
+  "sổ caro": [
+   "Sổ kẻ ô cho ghi số liệu, vẽ sơ đồ và ghi sổ thu chi.",
+   "Chọn cỡ ô và số trang theo nhu cầu ghi hằng ngày."
+  ],
+  "sổ lò xo": [
+   "Sổ gáy lò xo lật phẳng, xé trang gọn.",
+   "Khổ A5 mang theo tiện, A4 hợp ghi họp."
+  ],
+  "tập": [
+   "Tập học sinh cho viết bài hằng ngày.",
+   "Xem kiểu kẻ theo lớp học và định lượng giấy để không thấm mực."
+  ],
+  "hộp namecard": [
+   "Hộp giữ danh thiếp trên bàn hoặc trong túi.",
+   "Tính số thẻ cần chứa và chọn hộp có nắp nếu mang theo."
+  ],
+  "sổ namecard": [
+   "Sổ lồng danh thiếp theo trang, dễ tra cứu.",
+   "Xem số thẻ chứa được và xếp theo tên công ty."
+  ],
+  "đựng namecard": [
+   "Sổ và hộp giữ danh thiếp gọn gàng.",
+   "Ước lượng số danh thiếp hiện có rồi chọn dư ra."
+  ],
+  "đĩa trắng - usb": [
+   "Đĩa và USB lưu, chuyển dữ liệu.",
+   "Xem dung lượng và luôn giữ thêm một bản sao cho dữ liệu quan trọng."
+  ],
+  "kệ bút": [
+   "Hộp, ống cắm bút và đồ nhỏ trên bàn.",
+   "Đo khoảng trống trên bàn, loại nhiều ngăn chứa được cả kẹp và giấy note."
+  ],
+  "kệ nhiều ngăn": [
+   "Kệ chia ngăn đứng cho hồ sơ và tạp chí.",
+   "Xem bề rộng ngăn có lọt bìa còng đang dùng không."
+  ],
+  "kệ nhiều tầng": [
+   "Khay tầng xếp giấy A4 theo việc đến, việc đang làm và việc xong.",
+   "Chọn số tầng theo số nhóm giấy và khoảng cách đủ để đưa tay vào."
+  ],
+  "kim kẹp": [
+   "Kim kẹp giữ vài tờ giấy mà không làm thủng.",
+   "Cỡ lớn cho xấp dày; để lâu nên dùng loại phủ nhựa để không để lại vết gỉ."
+  ],
+  "kẹp bướm": [
+   "Kẹp bướm giữ xấp giấy dày, tháo ra không để lỗ.",
+   "Chọn bề ngang theo độ dày xấp, gập tay kẹp lại khi cất hồ sơ."
+  ],
+  "lò xo": [
+   "Lò xo đóng gáy cho tài liệu, sổ và giáo trình.",
+   "Đường kính phải lớn hơn độ dày xấp giấy một chút, và đúng số lỗ của máy đục."
+  ],
+  "pin -đèn pin": [
+   "Pin và đèn cho thiết bị văn phòng, gia đình.",
+   "Kiểm tra cỡ pin và điện áp thiết bị yêu cầu."
+  ],
+  "các pin khác": [
+   "Pin các cỡ cho đồng hồ, điều khiển và thiết bị nhỏ.",
+   "Đọc mã trên pin cũ. Pin cúc áo phải để xa trẻ em vì nuốt phải rất nguy hiểm."
+  ],
+  "máy sạc pin": [
+   "Bộ sạc cho pin sạc AA, AAA và cỡ khác.",
+   "Chỉ sạc pin ghi là sạc được, đúng loại hoá học và không để sạc qua đêm nơi dễ cháy."
+  ],
+  "pin 2a, 3a": [
+   "Pin AA và AAA cho điều khiển, chuột, đồ chơi và đồng hồ.",
+   "Pin kiềm dùng lâu với máy tốn điện. Thay cả bộ cùng lúc, không trộn pin cũ với pin mới."
+  ],
+  "máy bấm giá": [
+   "Máy in và dán nhãn giá cho cửa hàng, siêu thị.",
+   "Mua giấy nhãn và mực đúng dòng máy, và xem số dòng, số ký tự in được."
+  ],
+  "các loại khác": [
+   "Đồ dùng văn phòng ngoài các nhóm chính.",
+   "Xem kích thước và chất liệu trong bảng thông số để chọn đúng."
+  ],
+  "chức danh - bảng tên": [
+   "Bảng chức danh để bàn, bảng tên phòng và quầy.",
+   "Chuẩn bị nội dung và kích thước, kiểm tra chính tả bản duyệt trước khi làm."
+  ],
+  "các kiểu mica khác": [
+   "Sản phẩm mica cho trưng bày và quầy hàng.",
+   "Lau bằng khăn mềm ẩm, tránh cồn và chất tẩy mạnh vì mica dễ rạn."
+  ],
+  "mica để giấy 1 mặt": [
+   "Kệ mica nghiêng trưng một mặt giấy, dùng cho bảng giá, thông báo và mã QR.",
+   "Chọn theo khổ giấy và chiều ngang hoặc dọc, đặt tránh nắng gắt."
+  ],
+  "thùng phiếu": [
+   "Thùng bỏ phiếu, góp ý và bốc thăm có khoá.",
+   "Xem cỡ khe so với phiếu đã gấp, chọn loại trong suốt nếu cần nhìn thấy bên trong."
+  ],
+  "thực đơn - menu": [
+   "Bìa menu cho nhà hàng, quán cà phê và khách sạn.",
+   "Đếm số trang và khổ giấy, chọn bìa lau được cho quán đông khách."
+  ],
+  "đựng name card": [
+   "Hộp mica trưng danh thiếp ở quầy và gian hàng.",
+   "Kiểm tra khổ danh thiếp và số ngăn cần dùng."
+  ],
+  "đựng tờ rơi - brochure": [
+   "Kệ trưng tờ rơi, brochure cho lễ tân và hội chợ.",
+   "Đo tờ rơi sau khi gấp, chọn loại nhiều tầng nếu có nhiều mẫu."
+  ],
+  "khung hình - khung bằng khen": [
+   "Khung cho ảnh, bằng khen và giấy chứng nhận.",
+   "Đo khổ giấy bên trong khung và xem kiểu treo ngang, dọc hoặc để bàn."
+  ]
+ }
+}

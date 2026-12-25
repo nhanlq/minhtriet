@@ -54,12 +54,41 @@ class Catalog {
         'slug' => $slug,
         'name' => $t->label(),
         'short' => $t->get('field_dm_ten_ngan')->value ?: $t->label(),
-        'desc' => trim(strip_tags((string) $t->getDescription())),
+        'desc' => self::firstLine((string) $t->getDescription()),
+        'text' => (string) $t->getDescription(),
         'img' => $this->images($t->get('field_dm_anh'), 'mt_card')[0] ?? '',
         'menu' => (bool) $t->get('field_dm_menu')->value,
       ];
     }
     return $this->cats;
+  }
+
+  /**
+   * Câu giới thiệu ngắn: đoạn đầu của phần mô tả.
+   */
+  protected static function firstLine(string $html): string {
+    $first = preg_split('/<\/p>|<br ?\/?>|\R/iu', trim($html), 2)[0] ?? '';
+    return trim(html_entity_decode(strip_tags($first), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+  }
+
+  /**
+   * Bài giới thiệu của danh mục hoặc loại sản phẩm, đặt dưới danh sách.
+   */
+  public function intro(array $cat, string $type = ''): array {
+    $term = NULL;
+    if ($type === '') {
+      $term = $this->etm->getStorage('taxonomy_term')->load($cat['tid']);
+    }
+    else {
+      foreach ($this->etm->getStorage('taxonomy_term')->loadByProperties(['vid' => 'loai_sp', 'name' => $type]) as $t) {
+        $top = $t->get('parent')->entity ?: $t;
+        if (!$term || $top->get('field_loai_dm')->target_id == $cat['tid']) {
+          $term = $t;
+        }
+      }
+    }
+    $text = $term ? trim((string) $term->getDescription()) : '';
+    return $text === '' ? [] : ['title' => $term->label(), 'body' => ['#type' => 'processed_text', '#text' => $text, '#format' => $term->getFormat() ?: 'basic_html']];
   }
 
   /**
@@ -106,6 +135,28 @@ class Catalog {
       $menu[] = $c + ['cols' => $cols];
     }
     return $menu;
+  }
+
+  /**
+   * Danh sách sản phẩm cho app.js: bỏ ô trống, chỉ giữ ảnh đầu, nén sẵn.
+   *
+   * @return array{v: string, gz: string}
+   */
+  public function feed(): array {
+    $cid = 'minhtriet:feed:' . base_path();
+    if ($cache = \Drupal::cache()->get($cid)) {
+      return $cache->data;
+    }
+    $rows = [];
+    foreach ($this->products() as $p) {
+      $p['images'] = array_slice($p['images'], 0, 1);
+      unset($p['catName']);
+      $rows[] = array_filter($p, fn($v, $k) => $k === 'price' || ($v !== [] && $v !== 0 && $v !== NULL && $v !== '' && $v !== FALSE), ARRAY_FILTER_USE_BOTH);
+    }
+    $json = json_encode($rows, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+    $data = ['v' => substr(hash('sha256', $json), 0, 12), 'gz' => gzencode($json, 9)];
+    \Drupal::cache()->set($cid, $data, \Drupal\Core\Cache\Cache::PERMANENT, self::TAGS);
+    return $data;
   }
 
   /**

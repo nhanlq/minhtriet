@@ -27,6 +27,9 @@ function minhtriet_theme() {
  * Implements hook_page_attachments().
  */
 function minhtriet_page_attachments(array &$page) {
+  if (\Drupal::service('router.admin_context')->isAdminRoute()) {
+    return;
+  }
   $catalog = \Drupal::service('minhtriet.catalog');
   $url = fn($r) => Url::fromRoute('minhtriet.' . $r)->toString(TRUE)->getGeneratedUrl();
   $cats = array_map(fn($c) => array_intersect_key($c, ['slug' => 1, 'name' => 1, 'desc' => 1]), $catalog->categories());
@@ -35,7 +38,7 @@ function minhtriet_page_attachments(array &$page) {
     'categories' => array_values($cats),
     'user' => \Drupal::currentUser()->isAuthenticated(),
     'urls' => [
-      'catalog' => $url('catalog'),
+      'catalog' => $url('catalog') . '?v=' . $catalog->feed()['v'],
       'order' => $url('submit_order'),
       'message' => $url('submit_message'),
       'list' => $url('list'),
@@ -44,7 +47,7 @@ function minhtriet_page_attachments(array &$page) {
       'wholesale' => $url('wholesale'),
     ],
   ];
-  $page['#cache']['tags'] = array_merge($page['#cache']['tags'] ?? [], ['taxonomy_term_list', 'config:minhtriet.settings']);
+  $page['#cache']['tags'] = array_merge($page['#cache']['tags'] ?? [], Catalog::TAGS);
   $page['#cache']['contexts'][] = 'user.roles:authenticated';
 }
 

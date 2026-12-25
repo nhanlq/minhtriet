@@ -138,13 +138,24 @@ class Seo {
     $items = array_slice(array_values($items), ($page - 1) * self::PER_PAGE, self::PER_PAGE);
     return [
       'title' => $name === '' ? 'Tất cả văn phòng phẩm' . $paged : $name . ($sub && mb_strtolower($sub) !== mb_strtolower($cat['name']) ? ' | ' . $cat['name'] : ' giá lẻ, giá sỉ') . $paged,
-      'desc' => ($cat && !$sub && $cat['desc'] !== '' ? rtrim($cat['desc'], '. ') . '. ' : '') . ($name === '' ? 'Văn phòng phẩm' : $name) . ' tại Nhà Sách Minh Triết: ' . number_format($n, 0, ',', '.') . ' sản phẩm' . ($brands ? ' của ' . $brands : '') . '. Giao hàng toàn quốc, có giá sỉ.' . ($page > 1 ? ' Trang ' . $page . '.' : ''),
+      'desc' => ($page === 1 && ($line = $this->line($cat, $sub)) !== '' ? $line . ' ' : '') . ($name === '' ? 'Văn phòng phẩm' : $name) . ' tại Nhà Sách Minh Triết: ' . number_format($n, 0, ',', '.') . ' sản phẩm' . ($brands ? ' của ' . $brands : '') . '. Giao hàng toàn quốc, có giá sỉ.' . ($page > 1 ? ' Trang ' . $page . '.' : ''),
       'url' => $this->abs($path),
       'ld' => [
         $this->crumbs($trail),
         ['@type' => 'ItemList', 'itemListElement' => array_map(fn($p, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'url' => $this->abs($p['url'])], $items, array_keys($items))],
       ],
     ];
+  }
+
+  /**
+   * Câu giới thiệu đầu tiên của danh mục hoặc loại.
+   */
+  protected function line(?array $cat, string $sub): string {
+    if (!$cat) {
+      return '';
+    }
+    $text = $sub === '' ? $cat['desc'] : self::text(preg_split('/<\/p>/i', (string) ($this->catalog->intro($cat, $sub)['body']['#text'] ?? ''), 2)[0]);
+    return $text === '' ? '' : rtrim($text, '. ') . '.';
   }
 
   /**

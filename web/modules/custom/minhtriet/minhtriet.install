@@ -190,3 +190,35 @@ function minhtriet_update_10701() {
   }
   return 'Đã bật Google Tag Manager.';
 }
+
+/**
+ * Ảnh WebP nhẹ hơn cho danh sách và trang sản phẩm.
+ */
+function minhtriet_update_10801() {
+  $webp = Installer::webp();
+  foreach (['mt_card' => 400, 'mt_large' => 1200] as $id => $size) {
+    $style = \Drupal\image\Entity\ImageStyle::load($id);
+    if (!$style) {
+      continue;
+    }
+    $has = FALSE;
+    foreach ($style->getEffects() as $effect) {
+      $has = $has || $effect->getPluginId() === 'image_convert';
+      if ($effect->getPluginId() === 'image_scale' && $id === 'mt_card') {
+        $effect->setConfiguration(['data' => ['width' => $size, 'height' => $size, 'upscale' => FALSE]] + $effect->getConfiguration());
+      }
+    }
+    if (!$has && $webp) {
+      $style->addImageEffect(['id' => 'image_convert', 'weight' => 50, 'data' => ['extension' => 'webp']]);
+    }
+    $style->save();
+  }
+  return $webp ? 'Đã chuyển ảnh sang WebP.' : 'Máy chủ chưa hỗ trợ WebP, giữ định dạng ảnh cũ.';
+}
+
+/**
+ * Thêm bài giới thiệu cho danh mục và loại sản phẩm chưa có mô tả.
+ */
+function minhtriet_update_10802() {
+  return 'Đã thêm giới thiệu cho ' . (new Installer())->intros() . ' danh mục và loại sản phẩm.';
+}
